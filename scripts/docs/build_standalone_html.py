@@ -76,6 +76,7 @@ TOKENS = """
   --cds-surface-popover: #222824; --cds-border: #353d38; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .45);
   --cds-text-secondary: #9aa49d; color-scheme: dark;
 }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px; }
 #dash-root { max-width: 78rem; margin-inline: auto; padding-block: 1.75rem 2.5rem;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
