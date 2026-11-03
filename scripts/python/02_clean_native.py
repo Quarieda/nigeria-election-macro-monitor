@@ -150,10 +150,18 @@ add("omo_repay_daily", ops.omoRepay.map(num), label="OMO repayments (CBN daily o
     unit="NGN million", freq="D", source="CBN API GetAllFinancialData", block="Monetary")
 
 # ---------------------------------------------------------------- 5. Fiscal, monthly (QSB 2024Q4)
+def header_month(c) -> pd.Timestamp | None:
+    """Header cells are datetimes, but a few are text such as 'Dec-19' or 'Jul-21 2' (footnote)."""
+    if isinstance(c, dt.datetime):
+        return month_start(c)
+    m = re.match(r"^\s*([A-Za-z]{3})-(\d{2})\b", str(c or ""))
+    return pd.Timestamp(dt.datetime.strptime(m.group(1) + m.group(2), "%b%y")) if m else None
+
+
 def monthly_table(sheet: str) -> dict[str, pd.Series]:
     rows = sheet_rows("qsb2024q4_tables.xlsx", sheet)
     hdr_i = next(i for i, r in enumerate(rows) if sum(isinstance(c, dt.datetime) for c in r) > 12)
-    cols = {j: month_start(c) for j, c in enumerate(rows[hdr_i]) if isinstance(c, dt.datetime)}
+    cols = {j: header_month(c) for j, c in enumerate(rows[hdr_i]) if header_month(c) is not None}
     out = {}
     for r in rows[hdr_i + 1:]:
         if r[0] is None:
@@ -180,7 +188,9 @@ fiscal_m = [
 ]
 for sid, tbl, prefix, label, t in fiscal_m:
     add(sid, pick(tbl, prefix), label=label, unit="NGN million", freq="M",
-        source=QSB.format(t), block="Fiscal", notes="2022-2024 provisional.")
+        source=QSB.format(t), block="Fiscal",
+        notes="2022-2024 provisional. Kept as published: Oct 2011 total expenditure is negative and "
+              "Mar/Dec 2017 are unusually large (2017 monthly sum exceeds the annual table).")
 
 # ---------------------------------------------------------------- 6. Fiscal, annual (ASB 2023)
 def annual_table(sheet: str, block_start: int = 0) -> dict[str, pd.Series]:
@@ -218,7 +228,7 @@ for sid, prefix, label in fiscal_a:
 b33 = annual_table("B.3.3")
 add("faac_total_a", b33["Total"] * 1000, label="FAAC allocation to all tiers, total",
     unit="NGN million", freq="A", source=ASB.format("B.3.3"), block="Fiscal",
-    notes="Converted from NGN billion. Gaps in source table (no 2018-2020).")
+    notes="Converted from NGN billion. 2022-2023 provisional.")
 add("faac_fgn_a", b33["Federal Government"] * 1000, label="FAAC allocation to Federal Government",
     unit="NGN million", freq="A", source=ASB.format("B.3.3"), block="Fiscal",
     notes="Converted from NGN billion.")
