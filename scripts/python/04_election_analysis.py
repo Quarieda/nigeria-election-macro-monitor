@@ -35,7 +35,7 @@ VARS = {
     "fii": ("FII", "level", "Fiscal Injection Index", "sd"),
     "lii": ("LII", "level", "Liquidity Injection Index", "sd"),
 }
-K = range(-12, 7)
+K = range(-12, 13)
 BASE_K = -7
 
 
@@ -50,13 +50,13 @@ def change(series: pd.Series, how: str, t0: pd.Timestamp, t1: pd.Timestamp) -> f
 rows = []
 in_any_span = pd.Series(False, index=P.index)
 for d in elections:
-    in_any_span |= (P.index >= d + pd.DateOffset(months=-12)) & (P.index <= d + pd.DateOffset(months=6))
+    in_any_span |= (P.index >= d + pd.DateOffset(months=-12)) & (P.index <= d + pd.DateOffset(months=12))
 
 normal_anchors = [t for t in P.index
                   if not in_any_span[(P.index >= t + pd.DateOffset(months=-12)) &
-                                     (P.index <= t + pd.DateOffset(months=6))].any()
+                                     (P.index <= t + pd.DateOffset(months=12))].any()
                   and t + pd.DateOffset(months=-12) >= P.index[0]
-                  and t + pd.DateOffset(months=6) <= P.index[-1]]
+                  and t + pd.DateOffset(months=12) <= P.index[-1]]
 
 for key, (col, how, label, unit) in VARS.items():
     s = P[col]
@@ -78,27 +78,30 @@ for key, (col, how, label, unit) in VARS.items():
 event = pd.DataFrame(rows)
 event.to_csv(OUT / "event_paths.csv", index=False, float_format="%.4f")
 
-# window summary: change from k=-7 to election month (k=0) and to k=+2
+# window summary: run-up (k=-7 -> 0) and aftermath (k=0 -> +6), elections vs normal times
+SEGMENTS = {"build_up": (BASE_K, 0, "Run-up to the vote (7 months)"),
+            "after_vote": (0, 6, "Six months after the vote")}
 summ = []
 for key, (col, how, label, unit) in VARS.items():
     s = P[col]
-    for end_k, name in [(0, "build_up"), (2, "full_window")]:
-        el = pd.Series({yr: change(s, how, d + pd.DateOffset(months=BASE_K), d + pd.DateOffset(months=end_k))
+    for seg, (k0, k1, seg_label) in SEGMENTS.items():
+        el = pd.Series({yr: change(s, how, d + pd.DateOffset(months=k0), d + pd.DateOffset(months=k1))
                         for yr, d in cycles.items()}).dropna()
-        nm = pd.Series([change(s, how, a + pd.DateOffset(months=BASE_K), a + pd.DateOffset(months=end_k))
+        nm = pd.Series([change(s, how, a + pd.DateOffset(months=k0), a + pd.DateOffset(months=k1))
                         for a in normal_anchors]).dropna()
         excess = el.mean() - nm.mean()
         se = np.sqrt(el.var(ddof=1) / len(el) + nm.var(ddof=1) / len(nm))
-        summ.append({"variable": key, "label": label, "unit": unit, "window": name,
-                     "months": end_k - BASE_K, "election_avg": el.mean(), "normal_avg": nm.mean(),
-                     "excess": excess, "t_stat": excess / se,
-                     "cycles_above_normal": int((el > nm.mean()).sum()), "cycles": len(el)})
+        summ.append({"variable": key, "segment": seg, "segment_label": seg_label, "cycle": "All",
+                     "election_change": el.mean(), "normal_change": nm.mean(), "excess": excess,
+                     "t_stat": excess / se, "cycles_above_normal": int((el > nm.mean()).sum()),
+                     "cycles": len(el), "unit": unit})
         for yr, v in el.items():
-            summ.append({"variable": key, "label": label, "unit": unit, "window": f"{name}_{yr}",
-                         "months": end_k - BASE_K, "election_avg": v, "normal_avg": nm.mean(),
-                         "excess": v - nm.mean(), "t_stat": np.nan,
-                         "cycles_above_normal": np.nan, "cycles": 1})
+            summ.append({"variable": key, "segment": seg, "segment_label": seg_label, "cycle": str(yr),
+                         "election_change": v, "normal_change": nm.mean(), "excess": v - nm.mean(),
+                         "t_stat": np.nan, "cycles_above_normal": np.nan, "cycles": 1, "unit": unit})
 pd.DataFrame(summ).to_csv(OUT / "window_summary.csv", index=False, float_format="%.4f")
+pd.DataFrame({"cycle": [str(y) for y in cycles], "vote_month": [d.strftime("%Y-%m-%d") for d in cycles.values()],
+              "n_normal_anchors": len(normal_anchors)}).to_csv(OUT / "elections.csv", index=False)
 
 # ---------------------------------------------------------------- 2. VARX counterfactual
 ENDOG = ["inflation_yoy", "fx_depreciation_yoy", "FII", "LII"]
@@ -174,7 +177,7 @@ t5 = []
 for nm in NAMES:
     a = cf.loc[win, f"{nm}_actual"].mean(); c = cf.loc[win, f"{nm}_no_election"].mean()
     t5.append({"variable": nm, "baseline_with_elections": a, "counterfactual_no_elections": c,
-               "difference": a - c, "peak_contribution": cf.loc[win, f"{nm}_election_contribution"].max()})
+               "difference": a - c})
 pd.DataFrame(t5).to_csv(OUT / "table5_counterfactual.csv", index=False, float_format="%.4f")
 
 with open(OUT / "varx_model_info.txt", "w") as f:
@@ -187,7 +190,7 @@ pd.set_option("display.width", 200)
 print(f"VARX lag order (BIC) = {p}, obs = {len(Y)}")
 print("\nWindow summary (pooled):")
 s = pd.DataFrame(summ)
-print(s[s.window.isin(["build_up", "full_window"])].round(2).to_string(index=False))
+print(s[s.cycle == "All"].drop(columns=["segment_label"]).round(2).to_string(index=False))
 print("\nVARX: impact and cumulative responses to a unit ESI impulse")
 ir = pd.DataFrame(irf_rows)
 print(ir[ir.h.isin([0, 1, 2, 3, 6, 12])].round(3).to_string(index=False))
