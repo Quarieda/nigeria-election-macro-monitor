@@ -48,13 +48,15 @@ def change(series: pd.Series, how: str, t0: pd.Timestamp, t1: pd.Timestamp) -> f
 
 # ---------------------------------------------------------------- 1. event study
 rows = []
-in_any_span = pd.Series(False, index=P.index)
-for d in elections:
-    in_any_span |= (P.index >= d + pd.DateOffset(months=-12)) & (P.index <= d + pd.DateOffset(months=12))
+
+
+# "Normal times": anchor months at least 12 months away from any vote (elections are 48 months
+# apart, so a span fully clear of elections hardly exists; this keeps ~half of all months).
+def months_to_nearest_vote(t: pd.Timestamp) -> int:
+    return min(abs((t.year - d.year) * 12 + t.month - d.month) for d in elections)
 
 normal_anchors = [t for t in P.index
-                  if not in_any_span[(P.index >= t + pd.DateOffset(months=-12)) &
-                                     (P.index <= t + pd.DateOffset(months=12))].any()
+                  if months_to_nearest_vote(t) >= 12
                   and t + pd.DateOffset(months=-12) >= P.index[0]
                   and t + pd.DateOffset(months=12) <= P.index[-1]]
 
