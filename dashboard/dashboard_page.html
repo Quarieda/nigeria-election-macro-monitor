@@ -1,0 +1,700 @@
+<meta name="dash-one-writer">
+<style>
+  /* Layout: masthead + lede, tab rail, then 2x2 signal cards; every other page is a stack of cards. */
+  .em { --em-window: color-mix(in srgb, var(--color-warn) 9%, transparent); display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .em-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 62rem; }
+  .em-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .em-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.15; text-wrap: balance; }
+  .em-lede { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 68ch; color: var(--color-fg); }
+  .em .em-lede b, .em .em-num b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .em-rail { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
+  .em-tab { appearance: none; border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+  .em-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--em-c0, var(--color-fg)); font-weight: var(--cds-font-weight-medium); }
+  .em-tab:hover { color: var(--color-fg); }
+  .em-tab:focus-visible, .em-pill:focus-visible, .em-select:focus-visible { outline: 2px solid var(--em-c0, var(--color-fg)); outline-offset: 2px; }
+
+  .em-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .em-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+  .em-toolbar-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .em-pills { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+  .em-pill { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+  .em-pill[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+  .em-select { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); }
+
+  .em-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--cds-gap-md); }
+  .em-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .em-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+  .em-h { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .em-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; max-width: 70ch; }
+  .em-section-h { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .em-section { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+
+  .em-chip { display: inline-flex; align-items: center; gap: .4em; font-size: var(--cds-font-size-caption); padding: 2px var(--cds-pad-sm); border-radius: 999px; background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); color: var(--color-fg-muted); white-space: nowrap; }
+  .em-chip::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+  .em-chip[data-tone="pressure"] { background: color-mix(in srgb, var(--color-warn) 14%, transparent); color: var(--color-warn); }
+  .em-chip[data-tone="easing"] { background: color-mix(in srgb, var(--color-ok) 14%, transparent); color: var(--color-ok); }
+
+  .em-figs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cds-gap-md); padding-block: var(--cds-pad-xs); border-block: 1px solid var(--color-border-line); }
+  .em-fig { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .em-fig-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .em-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .em-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+
+  .em-chart { position: relative; min-height: 220px; }
+  .em-chart.em-short { min-height: 170px; }
+  .em-chart.em-tall { min-height: 360px; }
+  .em-svg { display: block; overflow: visible; }
+  .em-svg text { font-family: var(--font-anthropic-sans); }
+  .em-tick { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .em-grid-line { stroke: var(--cds-chart-grid); stroke-width: 1; }
+  .em-zero { stroke: var(--cds-chart-axis); stroke-width: 1; }
+  .em-vote { stroke: var(--cds-chart-reference); stroke-width: 1; stroke-dasharray: 3 3; }
+  .em-win { fill: var(--em-window); }
+  .em-win-label { fill: var(--color-warn); font-size: var(--cds-font-size-caption); }
+
+  .em-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+  .em-legend li { display: inline-flex; align-items: center; gap: .4em; }
+  .em-sw { display: inline-block; width: 1.1rem; height: 0; border-top: 2px solid; }
+  .em-sw.c0 { border-color: var(--em-c0); }
+  .em-sw.c1 { border-color: var(--em-c1); }
+  .em-sw.muted { border-top: 2px dashed var(--cds-chart-muted); }
+  .em-sw.band { height: .6rem; border: 0; background: color-mix(in srgb, var(--em-c0) 18%, transparent); }
+  .em-sw.win { height: .6rem; border: 0; background: var(--em-window); }
+
+  .em-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .em-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+  .em-tip-row { display: flex; align-items: center; gap: .4em; }
+  .em-tip-sw { width: .55rem; height: .55rem; border-radius: 2px; }
+
+  .em-table-wrap { overflow-x: auto; }
+  .em-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .em-table th, .em-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .em-table thead th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .em-table th:first-child, .em-table td:first-child { text-align: left; }
+  .em-table tbody th { font-weight: 400; text-align: left; }
+  .em-table td.em-all { font-weight: 600; border-left: 1px solid var(--color-border-line); }
+
+  .em-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--cds-gap-md); }
+  .em-defs dl { margin: 0; display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .em-defs dt { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .em-defs dd { margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
+  .em-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; max-width: 80ch; }
+  .em-fail { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .em-dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+
+  .em [data-dash-source-state=empty] { color: transparent; }
+  .em [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  @media (max-width: 30rem) { .em-figs { grid-template-columns: 1fr; } }
+</style>
+
+<div class="em">
+  <header class="em-head" id="top">
+    <p class="em-eyebrow">Election-cycle macro surveillance · Nigeria · monthly data, 2000–2024</p>
+    <h1 class="em-title">Nigeria Election Macro Monitor</h1>
+    <p class="em-lede">Across the six general elections from 2003 to 2023, measured against normal times, the six months after the vote bring inflation of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="pp">—</b>, a naira move of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="pct">—</b> per dollar, fiscal injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b> and liquidity injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b>. In the run-up itself, fiscal injection is the indicator that moves ahead of the vote.</p>
+  </header>
+
+  <nav class="em-rail" aria-label="Pages">
+    <button class="em-tab" type="button" data-page="window" aria-selected="true">Election window</button>
+    <button class="em-tab" type="button" data-page="cycles" aria-selected="false">Cycle by cycle</button>
+    <button class="em-tab" type="button" data-page="history" aria-selected="false">History 2000–2024</button>
+    <button class="em-tab" type="button" data-page="model" aria-selected="false">Model counterfactual</button>
+    <button class="em-tab" type="button" data-page="method" aria-selected="false">Method and data</button>
+  </nav>
+
+  <!-- ===================================================== Election window -->
+  <section class="em-page" id="window">
+    <div class="em-toolbar">
+      <span class="em-toolbar-label">Highlight a cycle</span>
+      <div class="em-pills" role="group" aria-label="Election cycle">
+        <button class="em-pill em-cycle" type="button" data-cycle="All" aria-pressed="true">All cycles</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2003" aria-pressed="false">2003</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2007" aria-pressed="false">2007</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2011" aria-pressed="false">2011</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2015" aria-pressed="false">2015</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2019" aria-pressed="false">2019</button>
+        <button class="em-pill em-cycle" type="button" data-cycle="2023" aria-pressed="false">2023</button>
+      </div>
+    </div>
+    <p class="em-note">Each path is the change since seven months before the vote, so every cycle starts from zero. The shaded band is the election window (six months before the vote to two months after). Figures compare elections with normal times: the same calendar span anchored on months at least a year from any vote.</p>
+
+    <div class="em-grid">
+      <article class="em-card" id="sig-inflation">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year. Change in percentage points.</p></div>
+          <span class="em-chip" data-draw="verdict" data-source="signals" data-field="verdict" data-where="variable=inflation">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Run-up to the vote, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=inflation&amp;segment=build_up&amp;cycle=All" data-fmt="pp">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=inflation&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=inflation&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+          <div class="em-fig"><span class="em-fig-label">Six months after, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="pp">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+        </div>
+        <div class="em-chart" id="ev-inflation" data-draw="event" data-var="inflation" data-source="events">—</div>
+      </article>
+
+      <article class="em-card" id="sig-fx">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Exchange rate</h2><p class="em-note">Official naira per US dollar. Change in percent; above zero means the naira weakened.</p></div>
+          <span class="em-chip" data-draw="verdict" data-source="signals" data-field="verdict" data-where="variable=fx">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Run-up to the vote, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=fx&amp;segment=build_up&amp;cycle=All" data-fmt="pct">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fx&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fx&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+          <div class="em-fig"><span class="em-fig-label">Six months after, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="pct">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+        </div>
+        <div class="em-chart" id="ev-fx" data-draw="event" data-var="fx" data-source="events">—</div>
+      </article>
+
+      <article class="em-card" id="sig-fii">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Fiscal injection</h2><p class="em-note">Fiscal Injection Index (FGN recurrent spending growth). Change in standard deviations.</p></div>
+          <span class="em-chip" data-draw="verdict" data-source="signals" data-field="verdict" data-where="variable=fii">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Run-up to the vote, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+          <div class="em-fig"><span class="em-fig-label">Six months after, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+        </div>
+        <div class="em-chart" id="ev-fii" data-draw="event" data-var="fii" data-source="events">—</div>
+      </article>
+
+      <article class="em-card" id="sig-lii">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Liquidity injection</h2><p class="em-note">Liquidity Injection Index (M2 growth, net OMO and Treasury bill injection). Change in standard deviations.</p></div>
+          <span class="em-chip" data-draw="verdict" data-source="signals" data-field="verdict" data-where="variable=lii">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Run-up to the vote, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=lii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=lii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=lii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+          <div class="em-fig"><span class="em-fig-label">Six months after, vs normal</span><span class="em-big" data-draw="stat" data-follow-cycle data-source="windows" data-field="excess" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</span><span class="em-sub em-when-all"><b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="int">—</span> cycles above normal</span></div>
+        </div>
+        <div class="em-chart" id="ev-lii" data-draw="event" data-var="lii" data-source="events">—</div>
+      </article>
+    </div>
+
+    <ul class="em-legend" aria-label="Chart key">
+      <li><span class="em-sw c0"></span>Average of election cycles</li>
+      <li><span class="em-sw band"></span>Range across cycles</li>
+      <li><span class="em-sw muted"></span>Normal times</li>
+      <li><span class="em-sw c1"></span>Highlighted cycle</li>
+      <li><span class="em-sw win"></span>Election window</li>
+    </ul>
+    <p class="em-note">A verdict needs at least four of the six cycles on the same side of normal times. With six elections, single cycles can dominate an average: see Cycle by cycle before drawing conclusions from one figure.</p>
+  </section>
+
+  <!-- ===================================================== Cycle by cycle -->
+  <section class="em-page" id="cycles" hidden>
+    <article class="em-card" id="matrix-card">
+      <div><h2 class="em-h">Each election against normal times</h2>
+        <p class="em-note">Change in each cycle minus the normal-times change over the same span. Warm cells mean more pressure than usual (higher inflation, a weaker naira, more injection); cool cells mean less. Shading is scaled within each row.</p></div>
+      <div class="em-table-wrap">
+        <table class="em-table" data-source="cycle_matrix" data-row-key="key">
+          <thead><tr>
+            <th data-field="key" scope="col">Indicator and segment</th>
+            <th data-field="c2003" scope="col">2003</th><th data-field="c2007" scope="col">2007</th><th data-field="c2011" scope="col">2011</th>
+            <th data-field="c2015" scope="col">2015</th><th data-field="c2019" scope="col">2019</th><th data-field="c2023" scope="col">2023</th>
+            <th data-field="cAll" scope="col">Average</th>
+          </tr></thead>
+          <tbody data-draw="matrix"></tbody>
+        </table>
+      </div>
+      <p class="em-note">Units: inflation in percentage points, exchange rate in percent change of naira per dollar, indices in standard deviations. Run-up covers seven months before the vote to the vote; after covers the vote to six months later.</p>
+    </article>
+
+    <article class="em-card" id="context-card">
+      <h2 class="em-h">What sits behind the large cells</h2>
+      <ul class="em-list">
+        <li>2003: the June 2003 increase in pump prices lifted inflation sharply in the months after the vote.</li>
+        <li>2015: the naira was devalued in November 2014 and February 2015, inside the run-up to the March 2015 vote.</li>
+        <li>2023: the exchange-rate windows were unified in June 2023, four months after the February vote, and inflation rose through the second half of the year.</li>
+        <li>2007 and 2019: the naira was held close to its pre-election level in both windows.</li>
+      </ul>
+      <p class="em-note">These are policy events that coincide with the electoral calendar. The monitor cannot tell whether the election caused them or whether adjustments were timed around the vote; both readings point to the period just after an election as the time of greatest risk.</p>
+    </article>
+  </section>
+
+  <!-- ===================================================== History -->
+  <section class="em-page" id="history" hidden>
+    <p class="em-note">Monthly values from January 2000 to December 2024. Shaded bands are election windows; hover for values.</p>
+    <div class="em-grid">
+      <article class="em-card" id="h-inflation"><div><h2 class="em-h">Inflation, year-on-year</h2><p class="em-note">Percent</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="inflation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
+      <article class="em-card" id="h-fx"><div><h2 class="em-h">Naira depreciation, year-on-year</h2><p class="em-note">Percent change in naira per US dollar; above zero means the naira weakened</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="fx_depreciation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
+      <article class="em-card" id="h-fii"><div><h2 class="em-h">Fiscal Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history">—</div></article>
+      <article class="em-card" id="h-lii"><div><h2 class="em-h">Liquidity Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history">—</div></article>
+    </div>
+  </section>
+
+  <!-- ===================================================== Model -->
+  <section class="em-page" id="model" hidden>
+    <div class="em-section">
+      <h2 class="em-section-h">Response to an election-spending impulse</h2>
+      <p class="em-note">VARX estimates: inflation, naira depreciation, fiscal and liquidity injection respond to the Election Spending Index, with exchange-rate regime dummies. The impulse raises the index from zero to its peak for one month. Shaded bands are 90% bootstrap intervals; a band that spans zero means the response is not statistically distinguishable from no effect.</p>
+      <div class="em-toolbar">
+        <span class="em-toolbar-label">Show</span>
+        <div class="em-pills" role="group" aria-label="Response type">
+          <button class="em-pill em-mode" type="button" data-mode="response" aria-pressed="true">Month by month</button>
+          <button class="em-pill em-mode" type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+        </div>
+      </div>
+      <div class="em-grid">
+        <article class="em-card" id="irf-inflation"><div><h3 class="em-h">Inflation</h3><p class="em-note">Percentage points</p></div><div class="em-chart em-short" data-draw="irf" data-var="inflation" data-fmt="pp" data-source="irf">—</div></article>
+        <article class="em-card" id="irf-fx"><div><h3 class="em-h">Naira depreciation</h3><p class="em-note">Percentage points of year-on-year depreciation</p></div><div class="em-chart em-short" data-draw="irf" data-var="fx" data-fmt="pp" data-source="irf">—</div></article>
+        <article class="em-card" id="irf-fii"><div><h3 class="em-h">Fiscal injection</h3><p class="em-note">Standard deviations</p></div><div class="em-chart em-short" data-draw="irf" data-var="fii" data-fmt="sd" data-source="irf">—</div></article>
+        <article class="em-card" id="irf-lii"><div><h3 class="em-h">Liquidity injection</h3><p class="em-note">Standard deviations</p></div><div class="em-chart em-short" data-draw="irf" data-var="lii" data-fmt="sd" data-source="irf">—</div></article>
+      </div>
+    </div>
+
+    <article class="em-card" id="cf-card">
+      <div class="em-card-top">
+        <div><h2 class="em-h">With and without elections</h2>
+          <p class="em-note">The no-election path removes the estimated election-spending contribution and keeps every other historical shock. Bars show the contribution itself.</p></div>
+        <label class="em-toolbar"><span class="em-toolbar-label">Indicator</span>
+          <select class="em-select em-cfvar" id="cf-var">
+            <option value="inflation">Inflation</option>
+            <option value="fx">Naira depreciation</option>
+            <option value="fii">Fiscal injection</option>
+            <option value="lii">Liquidity injection</option>
+          </select></label>
+      </div>
+      <div class="em-chart em-tall" data-draw="cf" data-source="cf_paths history">—</div>
+      <ul class="em-legend" aria-label="Chart key">
+        <li><span class="em-sw c0"></span>Actual (with elections)</li>
+        <li><span class="em-sw c1"></span>Counterfactual (no elections)</li>
+        <li><span class="em-sw win"></span>Election window</li>
+      </ul>
+    </article>
+
+    <article class="em-card" id="cf-table-card">
+      <div><h2 class="em-h">Average over election windows</h2>
+        <p class="em-note">Mean level across all election-window months, 2003–2023. Inflation and depreciation in percent, indices in standard deviations.</p></div>
+      <div class="em-table-wrap">
+        <table class="em-table" data-source="cf_table" data-row-key="variable">
+          <thead><tr>
+            <th data-field="variable" scope="col">Indicator</th>
+            <th data-field="baseline_with_elections" scope="col">With elections</th>
+            <th data-field="counterfactual_no_elections" scope="col">No elections</th>
+            <th data-field="difference" scope="col">Election effect</th>
+          </tr></thead>
+          <tbody data-draw="cftable"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================================================== Method -->
+  <section class="em-page" id="method" hidden>
+    <article class="em-card" id="defs-card">
+      <h2 class="em-h">How to read this monitor</h2>
+      <div class="em-defs">
+        <dl>
+          <dt>Election window</dt><dd>Six months before the first general-election vote of each cycle to two months after it. Votes covered: <span data-draw="votes" data-source="elections">—</span>.</dd>
+          <dt>Normal times</dt><dd>The same calendar span anchored on months at least twelve months from any vote (<b data-draw="stat" data-source="elections" data-field="n_normal_anchors" data-row="0" data-fmt="int">—</b> anchor months). The difference between an election cycle and normal times is the excess change shown on every card.</dd>
+          <dt>Verdict</dt><dd>An indicator rises (or eases) in a segment when at least four of the six cycles sit above (or at most two above, with a negative average) the normal-times change.</dd>
+        </dl>
+        <dl>
+          <dt>Election Spending Index (ESI)</dt><dd>A simulated 0–1 profile: rises evenly from six months before the vote, equals 1 in the month before and the month of the vote, then 0.5 and 0.25 in the two months after.</dd>
+          <dt>Fiscal Injection Index (FII)</dt><dd>Standardised year-on-year growth of FGN recurrent expenditure (three-month average). Fuel subsidies are excluded because no consistent series exists for 2000–2024.</dd>
+          <dt>Liquidity Injection Index (LII)</dt><dd>Average of standardised M2 growth, net OMO injection and net Treasury bill injection (maturities less new sales over twelve months, as a share of M2).</dd>
+        </dl>
+        <dl>
+          <dt>Model</dt><dd>VARX with lag length chosen by BIC, estimated on 2000–2024; the ESI enters as an exogenous variable with regime dummies for June 2016, June 2023 and February 2024. The counterfactual sets the ESI to zero. Bands come from 500 residual-bootstrap replications.</dd>
+          <dt>Data</dt><dd>Central Bank of Nigeria statistical bulletins and data portal (CPI from NBS; fiscal data from the Office of the Accountant-General). Fiscal series before 2010 are interpolated from annual totals.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="em-card" id="caveats-card">
+      <h2 class="em-h">Limits of the evidence</h2>
+      <ul class="em-list">
+        <li>Six elections are a small sample; a single cycle (2003 inflation, 2015 and 2023 exchange rate) can move the average.</li>
+        <li>The ESI is simulated from the electoral calendar, not measured spending, so the model captures what typically happens around elections rather than spending itself.</li>
+        <li>Fiscal data for 2022–2024 are provisional, and pre-2010 monthly fiscal values are interpolated.</li>
+        <li>The official exchange rate is used throughout; parallel-market pressure before 2023 is not captured.</li>
+      </ul>
+    </article>
+  </section>
+</div>
+
+<script>
+  /* ---------- shared helpers (on window: scripts run in their own scope) ---------- */
+  const EM = (window.EM = window.EM || {});
+  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection' };
+  EM.SEG = { build_up: 'run-up', after_vote: 'after the vote' };
+  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd' };
+  EM.rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  EM.failed = (id) => ['error', 'missing'].includes(dash.data(id).status);
+  EM.num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  EM.fmtVal = (v, fmt) => {
+    const n = EM.num(v);
+    if (Number.isNaN(n)) return '—';
+    switch (fmt) {
+      case 'pp': return d3.format('+.1f')(n) + ' pp';
+      case 'pct': return d3.format('+.1f')(n) + '%';
+      case 'sd': return d3.format('+.2f')(n) + ' sd';
+      case 'int': return d3.format(',')(Math.round(n));
+      case 'lvlpct': return d3.format('.1f')(n) + '%';
+      case 'lvlsd': return d3.format('.2f')(n) + ' sd';
+      default: return d3.format('.2f')(n);
+    }
+  };
+  EM.tick = (fmt) => (fmt === 'sd' || fmt === 'lvlsd') ? d3.format('.1f') : d3.format('~f');
+  EM.color = (i) => dash.colors[i % dash.colors.length];
+  EM.reset = (el) => { el.replaceChildren(); };
+  EM.placeholder = (el, ids) => {
+    el.replaceChildren();
+    if (ids.some(EM.failed)) {
+      const w = document.createElement('div'); w.className = 'em-fail';
+      const dot = document.createElement('span'); dot.className = 'em-dot';
+      w.append(dot, document.createTextNode('Failed to load')); el.append(w);
+    } else { el.textContent = '—'; }
+  };
+  /* y-axis with margin measured from the widest tick label */
+  EM.frame = (el, height, yDomain, fmtTick, nTicks) => {
+    const W = Math.max(280, el.clientWidth || 600);
+    const svg = d3.create('svg').attr('class', 'em-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${height}`);
+    el.replaceChildren(svg.node());
+    const m = { t: 22, r: 14, b: 24, l: 0 };
+    const y = d3.scaleLinear(yDomain, [height - m.b, m.t]).nice(nTicks);
+    const ticks = y.ticks(nTicks);
+    const gGrid = svg.append('g'); const gWin = svg.insert('g', ':first-child');
+    const labels = svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em').attr('y', (d) => y(d)).text(fmtTick);
+    m.l = (d3.max(labels.nodes(), (n) => n.getComputedTextLength()) || 18) + 10;
+    labels.attr('x', m.l - 6);
+    gGrid.selectAll('line').data(ticks).join('line').attr('class', (d) => d === 0 ? 'em-zero' : 'em-grid-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+    return { svg, y, m, W, H: height, gWin };
+  };
+  EM.tip = (el) => {
+    const tip = document.createElement('div'); tip.className = 'em-tip'; tip.hidden = true; el.append(tip);
+    return {
+      show(px, py, head, lines) {
+        tip.replaceChildren();
+        const h = document.createElement('div'); h.className = 'em-tip-h'; h.textContent = head; tip.append(h);
+        for (const [color, name, val] of lines) {
+          const r = document.createElement('div'); r.className = 'em-tip-row';
+          if (color) { const s = document.createElement('span'); s.className = 'em-tip-sw'; s.style.background = color; r.append(s); }
+          r.append(document.createTextNode(`${name}: ${val}`)); tip.append(r);
+        }
+        tip.hidden = false;
+        const w = tip.offsetWidth, ew = el.clientWidth;
+        tip.style.left = Math.max(0, Math.min(ew - w, px + 12)) + 'px';
+        tip.style.top = Math.max(0, py - tip.offsetHeight - 8) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  };
+  EM.windowRuns = (hist) => {
+    const runs = []; let s = null;
+    hist.forEach((r, i) => {
+      const on = +r.election_window === 1;
+      if (on && s === null) s = i;
+      if ((!on || i === hist.length - 1) && s !== null) { runs.push([hist[s].date, hist[on ? i : i - 1].date]); s = null; }
+    });
+    return runs.map(([a, b]) => [new Date(a), d3.utcMonth.offset(new Date(b), 1)]);
+  };
+</script>
+
+<script>
+  /* ---------- calculations ---------- */
+  dash.calc('signals', {
+    inputs: ['windows'],
+    title: 'Election-window verdicts',
+    description: 'Labels each indicator by whether at least 4 of 6 cycles sit above normal times before or after the vote.',
+    fn: (windows) => ['inflation', 'fx', 'fii', 'lii'].map((v) => {
+      const get = (seg) => windows.find((r) => r.variable === v && r.segment === seg && r.cycle === 'All');
+      const b = get('build_up'), a = get('after_vote');
+      const part = (e, c, when) => (c >= 4 && e > 0 ? 'rises ' + when : c <= 2 && e < 0 ? 'eases ' + when : null);
+      const bp = part(+b.excess, +b.cycles_above_normal, 'before the vote');
+      const ap = part(+a.excess, +a.cycles_above_normal, 'after the vote');
+      const parts = [bp, ap].filter(Boolean);
+      const text = parts.length ? parts.join(', ') : 'no consistent pattern';
+      const tone = [bp, ap].some((p) => p && p.startsWith('rises')) ? 'pressure' : parts.length ? 'easing' : 'neutral';
+      return { variable: v, verdict: text[0].toUpperCase() + text.slice(1), tone };
+    }),
+  });
+
+  dash.calc('cycle_matrix', {
+    inputs: ['windows'],
+    title: 'Excess change by cycle',
+    description: 'Each cycle’s change minus the normal-times change, one row per indicator and segment.',
+    fn: (windows) => {
+      const m = new Map();
+      for (const r of windows) {
+        const key = r.variable + '|' + r.segment;
+        if (!m.has(key)) m.set(key, { key, variable: r.variable, segment: r.segment });
+        m.get(key)['c' + r.cycle] = +r.excess;
+      }
+      return [...m.values()];
+    },
+  });
+</script>
+
+<script>
+  /* ---------- controls: tabs, cycle, response mode, counterfactual indicator ---------- */
+  (() => {
+    document.querySelectorAll('.em').forEach((e) => dash.colors.slice(0, 2).forEach((c, i) => e.style.setProperty('--em-c' + i, c)));
+    const show = (id) => {
+      document.querySelectorAll('.em-page').forEach((s) => { s.hidden = s.id !== id; });
+      document.querySelectorAll('.em-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.page === id ? 'true' : 'false'));
+      dash.setLink(id);
+    };
+    document.querySelectorAll('.em-tab').forEach((t) => t.addEventListener('click', () => show(t.dataset.page)));
+    const named = document.getElementById(location.hash.slice(1));
+    if (named && named.classList.contains('em-page')) show(named.id);
+
+    document.querySelectorAll('.em-cycle').forEach((b) => b.addEventListener('click', () => dash.setParams({ cycle: b.dataset.cycle })));
+    document.querySelectorAll('.em-mode').forEach((b) => b.addEventListener('click', () => dash.setParams({ irf_mode: b.dataset.mode })));
+    document.querySelectorAll('.em-cfvar').forEach((s) => s.addEventListener('change', () => dash.setParams({ cf_var: s.value })));
+
+    dash.onData(() => {
+      const p = dash.params();
+      const cycle = p.cycle || 'All', mode = p.irf_mode || 'response', cf = p.cf_var || 'inflation';
+      document.querySelectorAll('.em-cycle').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cycle === cycle ? 'true' : 'false'));
+      document.querySelectorAll('.em-mode').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
+      document.querySelectorAll('.em-cfvar').forEach((s) => { s.value = cf; });
+      document.querySelectorAll('.em-when-all').forEach((e) => { e.hidden = cycle !== 'All'; });
+    });
+  })();
+</script>
+
+<script>
+  /* ---------- small drawings: figures, verdicts, vote list, tables ---------- */
+  dash.draw('stat', (el) => {
+    const rows = EM.rows(el.dataset.source);
+    if (!rows) { el.textContent = '—'; return; }
+    let row;
+    if (el.dataset.row !== undefined) row = rows[+el.dataset.row];
+    else {
+      let where = el.dataset.where || '';
+      if (el.hasAttribute('data-follow-cycle')) {
+        where = where.replace(/cycle=[^&]*/, 'cycle=' + encodeURIComponent(dash.params().cycle || 'All'));
+        el.dataset.where = where;
+      }
+      const q = [...new URLSearchParams(where)];
+      row = rows.find((r) => q.every(([k, v]) => String(r[k]) === v));
+    }
+    el.textContent = row ? EM.fmtVal(row[el.dataset.field], el.dataset.fmt) : '—';
+  });
+
+  dash.draw('verdict', (el) => {
+    const rows = EM.rows('signals');
+    const v = new URLSearchParams(el.dataset.where).get('variable');
+    const r = rows && rows.find((x) => x.variable === v);
+    el.textContent = r ? r.verdict : '—';
+    el.dataset.tone = r ? r.tone : '';
+  });
+
+  dash.draw('votes', (el) => {
+    const rows = EM.rows('elections');
+    el.textContent = rows ? rows.map((r) => d3.utcFormat('%b %Y')(new Date(r.vote_month))).join(', ') : '—';
+  });
+
+  dash.draw('matrix', (tb) => {
+    const rows = EM.rows('cycle_matrix');
+    tb.replaceChildren();
+    if (!rows) return;
+    const cols = ['c2003', 'c2007', 'c2011', 'c2015', 'c2019', 'c2023', 'cAll'];
+    for (const r of rows) {
+      const tr = document.createElement('tr'); tr.dataset.key = r.key;
+      const th = document.createElement('th'); th.scope = 'row';
+      th.textContent = `${EM.LABEL[r.variable]}, ${EM.SEG[r.segment]}`; tr.append(th);
+      const mx = d3.max(cols.slice(0, 6), (c) => Math.abs(r[c])) || 1;
+      for (const c of cols) {
+        const td = document.createElement('td'); const v = r[c];
+        td.textContent = EM.fmtVal(v, EM.UNIT[r.variable]);
+        const share = Math.round(Math.min(1, Math.abs(v) / mx) * 30);
+        td.style.background = `color-mix(in srgb, var(${v > 0 ? '--color-warn' : '--color-ok'}) ${share}%, transparent)`;
+        if (c === 'cAll') td.className = 'em-all';
+        tr.append(td);
+      }
+      tb.append(tr);
+    }
+  });
+
+  dash.draw('cftable', (tb) => {
+    const rows = EM.rows('cf_table');
+    tb.replaceChildren();
+    if (!rows) return;
+    const lvl = { inflation: 'lvlpct', fx: 'lvlpct', fii: 'lvlsd', lii: 'lvlsd' };
+    const diff = { inflation: 'pp', fx: 'pp', fii: 'sd', lii: 'sd' };
+    for (const r of rows) {
+      const tr = document.createElement('tr'); tr.dataset.key = r.variable;
+      const cells = [EM.LABEL[r.variable] + (r.variable === 'fx' ? ' (depreciation)' : ''),
+        EM.fmtVal(r.baseline_with_elections, lvl[r.variable]), EM.fmtVal(r.counterfactual_no_elections, lvl[r.variable]),
+        EM.fmtVal(r.difference, diff[r.variable])];
+      cells.forEach((t, i) => { const c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.append(c); });
+      tb.append(tr);
+    }
+  });
+</script>
+
+<script>
+  /* ---------- event-window chart ---------- */
+  dash.draw('event', (el) => {
+    const rows = EM.rows('events');
+    if (!rows) { EM.placeholder(el, ['events']); return; }
+    const v = el.dataset.var, fmt = EM.UNIT[v];
+    const R = rows.filter((r) => r.variable === v).map((r) => ({ k: +r.k, s: r.series, y: EM.num(r.value) })).filter((d) => !Number.isNaN(d.y));
+    const by = d3.group(R, (d) => d.s);
+    const cycle = dash.params().cycle || 'All';
+    const avg = by.get('Election average') || [], lo = by.get('Election min') || [], hi = by.get('Election max') || [], nor = by.get('Normal times') || [];
+    const sel = cycle !== 'All' ? by.get(cycle) || [] : null;
+    const band = lo.map((d) => ({ k: d.k, lo: d.y, hi: (hi.find((h) => h.k === d.k) || d).y }));
+    const vals = [...lo, ...hi, ...nor, ...(sel || [])].map((d) => d.y).concat(0);
+    const tickFmt = EM.tick(fmt);
+    const f = EM.frame(el, 220, d3.extent(vals), tickFmt, 4);
+    const { svg, y, m, W, H } = f;
+    const x = d3.scaleLinear([-12, 12], [m.l, W - m.r]);
+
+    f.gWin.append('rect').attr('class', 'em-win').attr('x', x(-6)).attr('width', x(2) - x(-6)).attr('y', m.t - 14).attr('height', H - m.b - m.t + 14);
+    svg.append('text').attr('class', 'em-win-label').attr('x', x(-6) + 4).attr('y', m.t - 4).text('Election window');
+    svg.append('line').attr('class', 'em-vote').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t - 14).attr('y2', H - m.b);
+
+    const xt = [-12, -6, 0, 6, 12];
+    svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d)).attr('y', H - 6).text((d) => (d === 0 ? 'Vote' : (d > 0 ? '+' : '−') + Math.abs(d) + ' m'));
+
+    const c0 = EM.color(0), c1 = EM.color(1);
+    svg.append('path').datum(band).style('fill', c0).style('fill-opacity', 0.14)
+      .attr('d', d3.area().x((d) => x(d.k)).y0((d) => y(d.lo)).y1((d) => y(d.hi)));
+    const line = d3.line().x((d) => x(d.k)).y((d) => y(d.y));
+    svg.append('path').datum(nor).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2).style('stroke-dasharray', '5 4').attr('d', line);
+    svg.append('path').datum(avg).style('fill', 'none').style('stroke', c0).style('stroke-width', sel ? 1.5 : 2.25).style('stroke-opacity', sel ? 0.55 : 1)
+      .style('stroke-linecap', 'round').style('stroke-linejoin', 'round').attr('d', line);
+    if (sel && sel.length) svg.append('path').datum(sel).style('fill', 'none').style('stroke', c1).style('stroke-width', 2.25)
+      .style('stroke-linecap', 'round').style('stroke-linejoin', 'round').attr('d', line);
+
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', sel ? c1 : c0).style('display', 'none');
+    const rule = svg.append('line').style('stroke', 'var(--cds-chart-axis)').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const tip = EM.tip(el);
+    const at = (arr, k) => (arr || []).find((d) => d.k === k);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const k = Math.max(-12, Math.min(12, Math.round(x.invert(px))));
+        const main = at(sel || avg, k); if (!main) return;
+        rule.style('display', null).attr('x1', x(k)).attr('x2', x(k));
+        dot.style('display', null).attr('cx', x(k)).attr('cy', y(main.y));
+        const lines = [[c0, 'Election average', EM.fmtVal(at(avg, k)?.y, fmt)], ['var(--cds-chart-muted)', 'Normal times', EM.fmtVal(at(nor, k)?.y, fmt)]];
+        if (sel) lines.unshift([c1, cycle + ' cycle', EM.fmtVal(main.y, fmt)]);
+        const head = k === 0 ? 'Vote month' : `${Math.abs(k)} month${Math.abs(k) === 1 ? '' : 's'} ${k < 0 ? 'before' : 'after'} the vote`;
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(k) * sb.width / W + (sb.left - box.left), y(main.y) * sb.height / H, head, lines);
+      })
+      .on('pointerleave', () => { tip.hide(); rule.style('display', 'none'); dot.style('display', 'none'); });
+  });
+</script>
+
+<script>
+  /* ---------- history charts ---------- */
+  dash.draw('hist', (el) => {
+    const rows = EM.rows('history');
+    if (!rows) { EM.placeholder(el, ['history']); return; }
+    const col = el.dataset.col, fmt = el.dataset.fmt;
+    const D = rows.map((r) => ({ t: new Date(r.date), y: EM.num(r[col]) })).filter((d) => !Number.isNaN(d.y));
+    const f = EM.frame(el, 170, d3.extent(D.map((d) => d.y).concat(0)), EM.tick(fmt === 'lvlsd' ? 'sd' : 'pp'), 4);
+    const { svg, y, m, W, H } = f;
+    const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r]);
+    for (const [a, b] of EM.windowRuns(rows)) {
+      f.gWin.append('rect').attr('class', 'em-win').attr('x', x(a)).attr('width', Math.max(1, x(b) - x(a))).attr('y', m.t).attr('height', H - m.t - m.b);
+    }
+    const n = Math.max(3, Math.min(7, Math.floor((W - m.l) / 80)));
+    svg.append('g').selectAll('text').data(x.ticks(n)).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d)).attr('y', H - 6).text(d3.utcFormat('%Y'));
+    const c0 = EM.color(0);
+    svg.append('path').datum(D).style('fill', 'none').style('stroke', c0).style('stroke-width', 1.75).style('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.y)));
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', c0).style('display', 'none');
+    const tip = EM.tip(el); const bis = d3.bisector((d) => d.t).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
+        dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(d.y));
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(d.y) * sb.height / H, d3.utcFormat('%b %Y')(d.t), [[null, 'Value', EM.fmtVal(d.y, fmt)]]);
+      })
+      .on('pointerleave', () => { tip.hide(); dot.style('display', 'none'); });
+  });
+</script>
+
+<script>
+  /* ---------- impulse responses ---------- */
+  dash.draw('irf', (el) => {
+    const rows = EM.rows('irf');
+    if (!rows) { EM.placeholder(el, ['irf']); return; }
+    const v = el.dataset.var, fmt = el.dataset.fmt;
+    const cum = (dash.params().irf_mode || 'response') === 'cumulative';
+    const D = rows.filter((r) => r.variable === v).map((r) => ({
+      h: +r.h, y: +(cum ? r.cumulative : r.response), lo: +(cum ? r.cum_lo90 : r.lo90), hi: +(cum ? r.cum_hi90 : r.hi90) }));
+    const f = EM.frame(el, 170, d3.extent(D.flatMap((d) => [d.lo, d.hi]).concat(0)), EM.tick(fmt), 4);
+    const { svg, y, m, W, H } = f;
+    const x = d3.scaleLinear([0, 24], [m.l, W - m.r]);
+    svg.append('g').selectAll('text').data([0, 6, 12, 18, 24]).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d)).attr('y', H - 6).text((d) => (d === 0 ? 'Impact' : '+' + d + ' m'));
+    const c0 = EM.color(0);
+    svg.append('path').datum(D).style('fill', c0).style('fill-opacity', 0.14).attr('d', d3.area().x((d) => x(d.h)).y0((d) => y(d.lo)).y1((d) => y(d.hi)));
+    svg.append('path').datum(D).style('fill', 'none').style('stroke', c0).style('stroke-width', 2).style('stroke-linecap', 'round').style('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((d) => x(d.h)).y((d) => y(d.y)));
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', c0).style('display', 'none');
+    const tip = EM.tip(el);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const h = Math.max(0, Math.min(24, Math.round(x.invert(px)))); const d = D.find((q) => q.h === h); if (!d) return;
+        dot.style('display', null).attr('cx', x(h)).attr('cy', y(d.y));
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(h) * sb.width / W + (sb.left - box.left), y(d.y) * sb.height / H, h === 0 ? 'On impact' : `${h} months after`,
+          [[c0, cum ? 'Cumulative' : 'Response', EM.fmtVal(d.y, fmt)], [null, '90% band', `${EM.fmtVal(d.lo, fmt)} to ${EM.fmtVal(d.hi, fmt)}`]]);
+      })
+      .on('pointerleave', () => { tip.hide(); dot.style('display', 'none'); });
+  });
+</script>
+
+<script>
+  /* ---------- counterfactual paths ---------- */
+  dash.draw('cf', (el) => {
+    const rows = EM.rows('cf_paths'), hist = EM.rows('history');
+    if (!rows || !hist) { EM.placeholder(el, ['cf_paths', 'history']); return; }
+    const v = dash.params().cf_var || 'inflation';
+    const fmt = { inflation: 'lvlpct', fx: 'lvlpct', fii: 'lvlsd', lii: 'lvlsd' }[v];
+    const dfmt = { inflation: 'pp', fx: 'pp', fii: 'sd', lii: 'sd' }[v];
+    const D = rows.filter((r) => r.variable === v).map((r) => ({ t: new Date(r.date), a: +r.actual, n: +r.no_election, c: +r.election_contribution }));
+    const W = Math.max(280, el.clientWidth || 600), H1 = 250, H2 = 110;
+    const f = EM.frame(el, H1 + H2, d3.extent(D.flatMap((d) => [d.a, d.n]).concat(0)), EM.tick(dfmt), 5);
+    const { svg, m } = f;
+    // top panel uses the frame's y; rescale it into the top area only
+    const yTop = d3.scaleLinear(f.y.domain(), [H1 - 10, m.t]);
+    svg.selectAll('.em-tick').attr('y', (d) => yTop(d));
+    svg.selectAll('.em-grid-line, .em-zero').attr('y1', (d) => yTop(d)).attr('y2', (d) => yTop(d));
+    const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r]);
+    for (const [a, b] of EM.windowRuns(hist)) {
+      f.gWin.append('rect').attr('class', 'em-win').attr('x', x(a)).attr('width', Math.max(1, x(b) - x(a))).attr('y', m.t).attr('height', H1 + H2 - m.t - m.b);
+    }
+    const c0 = EM.color(0), c1 = EM.color(1);
+    const ln = (key) => d3.line().x((d) => x(d.t)).y((d) => yTop(d[key]));
+    svg.append('path').datum(D).style('fill', 'none').style('stroke', c0).style('stroke-width', 1.75).attr('d', ln('a'));
+    svg.append('path').datum(D).style('fill', 'none').style('stroke', c1).style('stroke-width', 1.75).style('stroke-dasharray', '4 3').attr('d', ln('n'));
+    // bottom panel: contribution bars
+    const cext = d3.extent(D.map((d) => d.c).concat(0));
+    const yB = d3.scaleLinear(cext, [H1 + H2 - m.b, H1 + 18]).nice(2);
+    svg.append('text').attr('class', 'em-tick').attr('x', m.l).attr('y', H1 + 8).text('Election contribution');
+    svg.append('line').attr('class', 'em-zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yB(0)).attr('y2', yB(0));
+    svg.append('g').selectAll('text').data(yB.domain()).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em')
+      .attr('x', m.l - 6).attr('y', (d) => yB(d)).text(EM.tick(dfmt));
+    const bw = Math.max(1, (W - m.l - m.r) / D.length - 0.5);
+    svg.append('g').selectAll('rect').data(D.filter((d) => d.c !== 0)).join('rect')
+      .attr('x', (d) => x(d.t) - bw / 2).attr('width', bw).attr('y', (d) => Math.min(yB(0), yB(d.c))).attr('height', (d) => Math.abs(yB(d.c) - yB(0)))
+      .style('fill', (d) => (d.c > 0 ? 'var(--color-warn)' : 'var(--color-ok)')).style('fill-opacity', 0.8);
+    const n = Math.max(3, Math.min(8, Math.floor((W - m.l) / 80)));
+    svg.append('g').selectAll('text').data(x.ticks(n)).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d)).attr('y', H1 + H2 - 6).text(d3.utcFormat('%Y'));
+    const rule = svg.append('line').style('stroke', 'var(--cds-chart-axis)').attr('y1', m.t).attr('y2', H1 + H2 - m.b).style('display', 'none');
+    const tip = EM.tip(el); const bis = d3.bisector((d) => d.t).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H1 + H2 - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
+        rule.style('display', null).attr('x1', x(d.t)).attr('x2', x(d.t));
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), yTop(d.a) * sb.height / (H1 + H2), d3.utcFormat('%b %Y')(d.t),
+          [[c0, 'Actual', EM.fmtVal(d.a, fmt)], [c1, 'No elections', EM.fmtVal(d.n, fmt)], [null, 'Contribution', EM.fmtVal(d.c, dfmt)]]);
+      })
+      .on('pointerleave', () => { tip.hide(); rule.style('display', 'none'); });
+  });
+</script>
