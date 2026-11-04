@@ -1,0 +1,46 @@
+column,label,unit,construction
+inflation_yoy,"Headline inflation, year-on-year",percent,Published (NBS via CBN)
+cpi_index,Composite CPI,Dec 2024 = 100,Published (NBS via CBN)
+inflation_mom,"Headline inflation, month-on-month",percent (log x100),100*dlog(CPI)
+fx_ngn_usd,"Official exchange rate, monthly average",NGN per USD,CBN ASB D.4.1
+fx_depreciation_yoy,"Naira depreciation, year-on-year",percent (log x100),100*[log FX_t - log FX_t-12]; positive = depreciation
+m2,M2,NGN million,"CBN money & credit, end of month"
+m2_growth_yoy,"M2 growth, year-on-year",percent (log x100),100*12-month log change
+m3,M3,NGN million,"CBN money & credit, end of month"
+m3_growth_yoy,"M3 growth, year-on-year",percent (log x100),100*12-month log change
+base_money,BASE MONEY,NGN million,"CBN money & credit, end of month"
+base_money_growth_yoy,"BASE_MONEY growth, year-on-year",percent (log x100),100*12-month log change
+omo_sales,OMO sales (successful bids),NGN million,Sum over auctions in month
+omo_maturities,OMO maturities,NGN million,Issues summed by their maturity month
+omo_net_injection,OMO net liquidity injection,NGN million,maturities - sales (positive = liquidity injected)
+omo_net_injection_pct_m2,"OMO net injection, 12-month sum, % of M2",percent,100 * 12m sum of net injection / M2(t-12)
+ntb_sales,NTB sales (successful bids),NGN million,Sum over auctions in month
+ntb_maturities,NTB maturities,NGN million,Issues summed by their maturity month
+ntb_net_injection,NTB net liquidity injection,NGN million,maturities - sales (positive = liquidity injected)
+ntb_net_injection_pct_m2,"NTB net injection, 12-month sum, % of M2",percent,100 * 12m sum of net injection / M2(t-12)
+recurrent_exp,FGN recurrent expenditure,NGN million,Monthly fgn_recurrent_expenditure_m from 2010; Denton-Cholette of fgn_recurrent_expenditure_a before
+recurrent_exp_interp,FGN recurrent expenditure: interpolated flag,0/1,1 = value interpolated from annual total
+total_exp,FGN total expenditure,NGN million,Monthly fgn_total_expenditure_m from 2010; Denton-Cholette of fgn_total_expenditure_a before
+total_exp_interp,FGN total expenditure: interpolated flag,0/1,1 = value interpolated from annual total
+capital_exp,FGN capital expenditure,NGN million,Monthly fgn_capital_expenditure_m from 2010; Denton-Cholette of fgn_capital_expenditure_a before
+capital_exp_interp,FGN capital expenditure: interpolated flag,0/1,1 = value interpolated from annual total
+retained_rev,FGN retained revenue,NGN million,Monthly fgn_retained_revenue_m from 2010; Denton-Cholette of fgn_retained_revenue_a before
+retained_rev_interp,FGN retained revenue: interpolated flag,0/1,1 = value interpolated from annual total
+fiscal_balance,FGN fiscal balance (deficit < 0),NGN million,Monthly fgn_fiscal_balance_m from 2010; Denton-Cholette of fgn_overall_balance_a before
+fiscal_balance_interp,FGN fiscal balance (deficit < 0): interpolated flag,0/1,1 = value interpolated from annual total
+faac,FAAC distributable pool,NGN million,Monthly faac_distributable_m from 2010; Denton-Cholette of faac_total_a before
+faac_interp,FAAC distributable pool: interpolated flag,0/1,1 = value interpolated from annual total
+recurrent_exp_growth_yoy,"recurrent_exp growth, year-on-year (3-month average)",percent (log x100),100*12-month log change of 3-month moving average
+total_exp_growth_yoy,"total_exp growth, year-on-year (3-month average)",percent (log x100),100*12-month log change of 3-month moving average
+faac_growth_yoy,"faac growth, year-on-year (3-month average)",percent (log x100),100*12-month log change of 3-month moving average
+deficit_pct_exp,"FGN deficit, 12-month sum, % of expenditure",percent,-100 * 12m sum of balance / 12m sum of expenditure (positive = deficit)
+oil_price,Crude oil price (Bonny Light),USD per barrel,CBN API (from 2006)
+mpr,Monetary policy rate,percent,CBN API (from 2006)
+FII,Fiscal Injection Index,standard deviations,"z-score of recurrent expenditure growth (yoy, 3m avg); subsidies excluded (no consistent data)"
+LII,Liquidity Injection Index,standard deviations,"mean of z(M2 growth), z(net OMO injection % M2), z(net NTB injection % M2)"
+ESI,Election Spending Index,0-1,"Profile around first general-election month: linear ramp from t-6, peak t-1..t, 0.5 at t+1, 0.25 at t+2"
+election_window,Election window dummy,0/1,1 from t-6 to t+2 around each election
+election_month,Election month dummy,0/1,1 in month of first general-election vote
+d_fx_2016,FX regime dummy from 2016-06,0/1,Step dummy
+d_fx_2023,FX regime dummy from 2023-06,0/1,Step dummy
+d_fx_2024,FX regime dummy from 2024-02,0/1,Step dummy

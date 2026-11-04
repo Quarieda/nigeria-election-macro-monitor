@@ -1,0 +1,11 @@
+VARX lag order (BIC): 1
+Sample: 2000-01-01 to 2024-12-01 (300 obs)
+Endogenous: ['inflation_yoy', 'fx_depreciation_yoy', 'FII', 'LII']
+Exogenous: ['ESI', 'd_fx_2016', 'd_fx_2023', 'd_fx_2024']
+Bootstrap reps: 500
+
+                          ESI
+inflation_yoy       -0.344984
+fx_depreciation_yoy  0.968579
+FII                  0.157634
+LII                 -0.019269
