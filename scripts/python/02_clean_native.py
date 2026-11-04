@@ -72,17 +72,24 @@ def sheet_rows(book: str, sheet: str) -> list[tuple]:
 rows = sheet_rows("qsb2026q2_tables.xlsx", "C1.1a")
 cpi = [(month_start(r[0]), num(r[1]), num(r[4])) for r in rows if isinstance(r[0], dt.datetime)]
 cpi = pd.DataFrame(cpi, columns=["date", "idx", "yoy"]).set_index("date")
-add("cpi_index", cpi.idx, label="Composite CPI, all items", unit="index, Dec 2024=100",
-    freq="M", source="CBN QSB 2026Q2 Table C.1.1a (NBS)", block="Prices",
-    notes="Rebased series linked back to 2000 by CBN/NBS.")
 
 api_inf = load_json("api_inflation_monthly.json")
 api_inf["date"] = pd.to_datetime(dict(year=api_inf.tyear, month=api_inf.tmonth, day=1))
 api_yoy = api_inf.set_index("date")["allItemsYearOn"].map(num)
+# Splice break in QSB C.1.1a: the Dec 2024 index is the new base (=100) rather than the linked old-base
+# value, so its y/y (15.4%) and m/m (-12.3%) are artefacts. Use the published old-base y/y (CBN API, 34.80%)
+# for Dec 2024 and drop that month's index level.
+BREAK = pd.Timestamp("2024-12-01")
+cpi.loc[BREAK, "yoy"] = api_yoy.get(BREAK, np.nan)
+cpi.loc[BREAK, "idx"] = np.nan
+add("cpi_index", cpi.idx, label="Composite CPI, all items", unit="index, Dec 2024=100",
+    freq="M", source="CBN QSB 2026Q2 Table C.1.1a (NBS)", block="Prices",
+    notes="Rebased series linked back to 2000 by CBN/NBS. Dec 2024 dropped: splice break in the source table.")
 yoy = cpi.yoy.combine_first(api_yoy)  # QSB table first; API extends beyond the table end
 add("inflation_yoy", yoy, label="Headline inflation, year-on-year", unit="percent",
     freq="M", source="CBN QSB 2026Q2 C.1.1a; extended with CBN API GetAllInflationRates",
-    block="Prices", notes="Months after the QSB table end come from the CBN inflation API.")
+    block="Prices", notes="Dec 2024 and months after the QSB table end come from the CBN inflation API "
+                          "(Dec 2024: splice break in C.1.1a).")
 
 # ---------------------------------------------------------------- 2. Exchange rate
 rows = sheet_rows("asb2025_external_sector.xlsx", "D.4.1")
