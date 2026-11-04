@@ -69,30 +69,36 @@ def sheet_rows(book: str, sheet: str) -> list[tuple]:
 
 
 # ---------------------------------------------------------------- 1. Prices
-rows = sheet_rows("qsb2026q2_tables.xlsx", "C1.1a")
-cpi = [(month_start(r[0]), num(r[1]), num(r[4])) for r in rows if isinstance(r[0], dt.datetime)]
-cpi = pd.DataFrame(cpi, columns=["date", "idx", "yoy"]).set_index("date")
+def cpi_table(sheet: str) -> pd.DataFrame:
+    rows = sheet_rows("qsb_latest_tables.xlsx", sheet)
+    out = [(month_start(r[0]), num(r[1]), num(r[4])) for r in rows if isinstance(r[0], dt.datetime)]
+    return pd.DataFrame(out, columns=["date", "idx", "yoy"]).set_index("date").sort_index()
 
+
+# Headline inflation, official series in each period:
+#   - to Nov 2024: QSB C.1.1a (series linked back to 2000; identical to the published old-base figures);
+#   - from Dec 2024: QSB C.1.1b (NBS rebased CPI, 2024 = 100), the official headline after the Jan 2025 rebasing.
+#     C.1.1a is not used from Dec 2024: its Dec 2024 index resets to 100 (y/y 15.4% instead of 34.8%) and it
+#     runs about 3 points below the official headline from 2025;
+#   - after the latest QSB table ends: CBN inflation API (matches C.1.1b where both exist, except a repeated
+#     value in Jun 2025, which is why the tables take priority).
+SWITCH = pd.Timestamp("2024-12-01")
+linked, rebased = cpi_table("C1.1a"), cpi_table("C1.1b")
 api_inf = load_json("api_inflation_monthly.json")
 api_inf["date"] = pd.to_datetime(dict(year=api_inf.tyear, month=api_inf.tmonth, day=1))
-api_yoy = api_inf.set_index("date")["allItemsYearOn"].map(num)
-# Splice break in QSB C.1.1a: the Dec 2024 index is the new base (=100) rather than the linked old-base
-# value, so its y/y (15.4%) and m/m (-12.3%) are artefacts. Use the published old-base y/y (CBN API, 34.80%)
-# for Dec 2024 and drop that month's index level.
-BREAK = pd.Timestamp("2024-12-01")
-cpi.loc[BREAK, "yoy"] = api_yoy.get(BREAK, np.nan)
-cpi.loc[BREAK, "idx"] = np.nan
-add("cpi_index", cpi.idx, label="Composite CPI, all items", unit="index, Dec 2024=100",
-    freq="M", source="CBN QSB 2026Q2 Table C.1.1a (NBS)", block="Prices",
-    notes="Rebased series linked back to 2000 by CBN/NBS. Dec 2024 dropped: splice break in the source table.")
-yoy = cpi.yoy.combine_first(api_yoy)  # QSB table first; API extends beyond the table end
-add("inflation_yoy", yoy, label="Headline inflation, year-on-year", unit="percent",
-    freq="M", source="CBN QSB 2026Q2 C.1.1a; extended with CBN API GetAllInflationRates",
-    block="Prices", notes="Dec 2024 and months after the QSB table end come from the CBN inflation API "
-                          "(Dec 2024: splice break in C.1.1a).")
+api_yoy = api_inf.set_index("date")["allItemsYearOn"].map(num).sort_index()
+
+yoy = pd.concat([linked.yoy[linked.index < SWITCH], rebased.yoy[rebased.index >= SWITCH]])
+yoy = yoy[~yoy.index.duplicated()].combine_first(api_yoy[api_yoy.index >= SWITCH])
+add("cpi_index", linked.idx[linked.index < SWITCH], label="Composite CPI, all items (linked series)",
+    unit="index, Dec 2024=100", freq="M", source="CBN QSB latest, Table C.1.1a (NBS)", block="Prices",
+    notes="Ends Nov 2024; from Dec 2024 the official CPI is the rebased series (2024 = 100).")
+add("inflation_yoy", yoy, label="Headline inflation, year-on-year", unit="percent", freq="M",
+    source="CBN QSB latest: C.1.1a to Nov 2024, C.1.1b (2024 = 100) from Dec 2024; CBN inflation API after the table end",
+    block="Prices", notes="NBS rebased the CPI in Jan 2025 (2024 = 100); the switch to the rebased headline is in Dec 2024.")
 
 # ---------------------------------------------------------------- 2. Exchange rate
-rows = sheet_rows("asb2025_external_sector.xlsx", "D.4.1")
+rows = sheet_rows("asb_latest_external_sector.xlsx", "D.4.1")
 rec = []
 for r in rows:
     if isinstance(r[0], (int, float)) and 1900 < r[0] < 2100:
@@ -110,7 +116,7 @@ add("fx_official_daily", fxd, label="Official NGN/USD rate (central)", unit="NGN
 fx_from_daily = fxd.resample("MS").mean()
 fx_m = fx_m.combine_first(fx_from_daily)  # bulletin monthly averages first, daily-API averages after
 add("fx_official_avg", fx_m, label="Official NGN/USD rate, monthly average", unit="NGN per USD",
-    freq="M", source="CBN ASB 2025 Table D.4.1; months after 2025 = average of CBN daily API",
+    freq="M", source="CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API",
     block="External",
     notes="Reference rate changes: DAS 2002, WDAS 2006, RDAS 2013, interbank 2015, I&E 2021, "
           "unified NFEM June 2023. Structural break dummies recommended.")
@@ -166,7 +172,7 @@ def header_month(c) -> pd.Timestamp | None:
 
 
 def monthly_table(sheet: str) -> dict[str, pd.Series]:
-    rows = sheet_rows("qsb2024q4_tables.xlsx", sheet)
+    rows = sheet_rows("qsb_fiscal_tables.xlsx", sheet)
     hdr_i = next(i for i, r in enumerate(rows) if sum(isinstance(c, dt.datetime) for c in r) > 12)
     cols = {j: header_month(c) for j, c in enumerate(rows[hdr_i]) if header_month(c) is not None}
     out = {}
@@ -182,7 +188,7 @@ def monthly_table(sheet: str) -> dict[str, pd.Series]:
 b1 = monthly_table("B1")
 b2 = monthly_table("B2")
 pick = lambda tbl, prefix: next(v for k, v in tbl.items() if k.lower().startswith(prefix.lower()))
-QSB = "CBN QSB 2024Q4 Table {} (OAGF)"
+QSB = "CBN QSB (latest edition with monthly FGN finances) Table {} (OAGF)"
 fiscal_m = [
     ("fgn_retained_revenue_m", b2, "FGN Retained Revenue", "FGN retained revenue", "B.2"),
     ("fgn_total_expenditure_m", b2, "Total Expenditure", "FGN total expenditure", "B.2"),

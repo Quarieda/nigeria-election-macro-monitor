@@ -27,7 +27,12 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
 
-START, END = "2000-01-01", "2024-12-01"
+CFG = json.loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
+EST_START, EST_END = CFG["estimation_start"] + "-01", CFG["estimation_end"] + "-01"
+# The panel runs to the last COMPLETE calendar month, so partial months of daily/weekly data
+# (exchange rates, OMO/NTB auctions) never enter a monthly average or sum.
+START = CFG["monitor_start"] + "-01"
+END = (pd.Timestamp.today().to_period("M") - 1).to_timestamp().strftime("%Y-%m-%d")
 IDX = pd.date_range(START, END, freq="MS")
 BUFFER_START = "1998-01-01"   # extra history so 3-month averages and 12-month changes exist from Jan 2000
 IDX_BUF = pd.date_range(BUFFER_START, END, freq="MS")
@@ -74,7 +79,7 @@ def yoy(x: pd.Series) -> pd.Series:
 
 
 def z(x: pd.Series) -> pd.Series:
-    s = x.loc[START:END]
+    s = x.loc[EST_START:EST_END]  # fixed reference window, so past index values do not move with new data
     return (x - s.mean()) / s.std()
 
 
@@ -206,15 +211,16 @@ for name, date in [("d_fx_2016", "2016-06-01"), ("d_fx_2023", "2023-06-01"), ("d
 
 # ------------------------------------------------------------------ write
 P = P.loc[START:END]
+P["in_model_sample"] = ((P.index >= EST_START) & (P.index <= EST_END)).astype(int)
+describe("in_model_sample", "Inside the estimation window", "0/1",
+         f"1 from {CFG['estimation_start']} to {CFG['estimation_end']} (config/pipeline.json); later months are monitoring only")
 P.index.name = "date"
 P.to_csv(OUT / "panel_monthly.csv", float_format="%.6g")
 pd.DataFrame(dictionary).to_csv(OUT / "panel_dictionary.csv", index=False)
 
 core = ["ESI", "inflation_yoy", "fx_depreciation_yoy", "FII", "LII"]
-print("Core model variables, 2000-01..2024-12")
-print(P[core].describe().T[["count", "mean", "std", "min", "max"]].round(2))
-print("\nMissing by column (core + extended):")
-ext = ["m2_growth_yoy", "m3_growth_yoy", "faac_growth_yoy", "total_exp_growth_yoy", "deficit_pct_exp"]
-print(P[core + ext].isna().sum().to_string())
-print("\nMean in election window vs outside:")
-print(P.groupby("election_window")[core[1:] + ext].mean().T.round(2))
+est = P[P.in_model_sample == 1]
+print(f"Panel {START[:7]}..{END[:7]}; estimation window {EST_START[:7]}..{EST_END[:7]} ({len(est)} months)")
+print(est[core].describe().T[["count", "mean", "std", "min", "max"]].round(2))
+print("\nLatest month available for each core series:")
+print(P[core].apply(lambda s: s.last_valid_index().strftime("%Y-%m") if s.notna().any() else "none").to_string())

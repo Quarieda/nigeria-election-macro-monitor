@@ -90,7 +90,7 @@
 
 <div class="em">
   <header class="em-head" id="top">
-    <p class="em-eyebrow">Election-cycle macro surveillance · Nigeria · monthly data, 2000–2024</p>
+    <p class="em-eyebrow">Election-cycle macro surveillance · Nigeria · model estimated on monthly data, 2000–2024</p>
     <h1 class="em-title">Nigeria Election Macro Monitor</h1>
     <p class="em-lede">Across the six general elections from 2003 to 2023, measured against normal times, the six months after the vote bring inflation of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="pp">—</b>, a naira move of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="pct">—</b> per dollar, fiscal injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b> and liquidity injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b>. In the run-up itself, fiscal injection is the indicator that moves ahead of the vote.</p>
   </header>
@@ -212,13 +212,13 @@
 
   <!-- ===================================================== History -->
   <section class="em-page" id="history" hidden>
-    <p class="em-note">Monthly values from January 2000 to December 2024. Shaded bands are election windows; hover for values.</p>
+    <p class="em-note">Monthly values from January 2000 to the latest release (<b data-draw="latest" data-source="history">—</b>). Shaded bands are election windows; the dotted line marks the end of the model's estimation sample (<b data-draw="modelend" data-source="history">—</b>), after which values are monitoring data only. Hover for values.</p>
     <div class="em-grid">
       <article class="em-card" id="h-inflation"><div><h2 class="em-h">Inflation, year-on-year</h2><p class="em-note">Percent</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="inflation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
       <article class="em-card" id="h-fx"><div><h2 class="em-h">Naira depreciation, year-on-year</h2><p class="em-note">Percent change in naira per US dollar; above zero means the naira weakened</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="fx_depreciation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
-      <article class="em-card" id="h-fii"><div><h2 class="em-h">Fiscal Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
+      <article class="em-card" id="h-fii"><div><h2 class="em-h">Fiscal Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean. Monthly FGN fiscal data are published only to December 2024.</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history">—</div></article>
       <article class="em-card" id="h-lii"><div><h2 class="em-h">Liquidity Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history">—</div></article>
@@ -483,6 +483,17 @@
     el.dataset.tone = r ? r.tone : '';
   });
 
+  dash.draw('latest', (el) => {
+    const rows = EM.rows('history');
+    el.textContent = rows && rows.length ? d3.utcFormat('%B %Y')(new Date(rows[rows.length - 1].date)) : '—';
+  });
+
+  dash.draw('modelend', (el) => {
+    const rows = EM.rows('history');
+    const m = rows ? rows.filter((r) => +r.in_model_sample === 1) : [];
+    el.textContent = m.length ? d3.utcFormat('%B %Y')(new Date(m[m.length - 1].date)) : '—';
+  });
+
   dash.draw('votes', (el) => {
     const rows = EM.rows('elections');
     el.textContent = rows ? rows.map((r) => d3.utcFormat('%b %Y')(new Date(r.vote_month))).join(', ') : '—';
@@ -592,9 +603,18 @@
     const D = rows.map((r) => ({ t: new Date(r.date), y: EM.num(r[col]) })).filter((d) => !Number.isNaN(d.y));
     const f = EM.frame(el, 170, d3.extent(D.map((d) => d.y).concat(0)), EM.tick(fmt === 'lvlsd' ? 'sd' : 'pp'), 4);
     const { svg, y, m, W, H } = f;
-    const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r]);
+    const x = d3.scaleUtc(d3.extent(rows, (r) => new Date(r.date)), [m.l, W - m.r]); // shared axis across charts
     for (const [a, b] of EM.windowRuns(rows)) {
       f.gWin.append('rect').attr('class', 'em-win').attr('x', x(a)).attr('width', Math.max(1, x(b) - x(a))).attr('y', m.t).attr('height', H - m.t - m.b);
+    }
+    const inModel = rows.filter((r) => +r.in_model_sample === 1);
+    const endModel = inModel.length ? d3.utcMonth.offset(new Date(inModel[inModel.length - 1].date), 1) : null;
+    if (endModel && endModel < x.domain()[1]) {
+      const xe = x(endModel);
+      svg.append('line').attr('class', 'em-vote').attr('x1', xe).attr('x2', xe).attr('y1', m.t - 12).attr('y2', H - m.b);
+      const lab = svg.append('text').attr('class', 'em-tick').attr('y', m.t - 4).text('Model sample ends');
+      const lw = lab.node().getComputedTextLength();
+      lab.attr('x', xe + 4 + lw > W - m.r ? xe - 4 : xe + 4).attr('text-anchor', xe + 4 + lw > W - m.r ? 'end' : 'start');
     }
     const n = Math.max(3, Math.min(7, Math.floor((W - m.l) / 80)));
     svg.append('g').selectAll('text').data(x.ticks(n)).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')

@@ -11,7 +11,10 @@ OUT = RES / "dashboard"
 OUT.mkdir(parents=True, exist_ok=True)
 
 P = pd.read_csv(ROOT / "data" / "processed" / "panel_monthly.csv", parse_dates=["date"])
-hist = P[["date", "inflation_yoy", "fx_ngn_usd", "fx_depreciation_yoy", "FII", "LII", "ESI", "election_window"]].copy()
+# History runs to the latest complete month (monitoring); in_model_sample marks the estimation window.
+hist = P[["date", "inflation_yoy", "fx_ngn_usd", "fx_depreciation_yoy", "FII", "LII", "ESI", "election_window",
+          "in_model_sample"]].copy()
+hist = hist.dropna(subset=["inflation_yoy", "fx_ngn_usd", "FII", "LII"], how="all")
 hist["date"] = hist.date.dt.strftime("%Y-%m-%d")
 hist.round(4).to_csv(OUT / "history_monthly.csv", index=False)
 

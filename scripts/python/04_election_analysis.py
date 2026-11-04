@@ -24,7 +24,10 @@ OUT = ROOT / "data" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(20261103)
 
+CFG = __import__("json").loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
 P = pd.read_csv(ROOT / "data" / "processed" / "panel_monthly.csv", parse_dates=["date"], index_col="date")
+# Estimation window from config/pipeline.json; months after it are monitoring data only.
+P = P.loc[CFG["estimation_start"] + "-01":CFG["estimation_end"] + "-01"].copy()
 P.index.freq = "MS"
 elections = P.index[P.election_month == 1]
 cycles = {d.year: d for d in elections}
@@ -135,7 +138,7 @@ b_hat = res.params.loc["ESI"].values
 irf = multipliers(res.coefs, b_hat)
 
 # residual bootstrap (recursive design)
-B = 500
+B = int(CFG.get("bootstrap_reps", 500))
 boot = np.empty((B, H + 1, len(ENDOG)))
 resid = res.resid.values
 fitted_start = Y.values[:p]
