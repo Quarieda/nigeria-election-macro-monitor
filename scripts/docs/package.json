@@ -1,0 +1,6 @@
+{
+  "name": "election-paper-build",
+  "private": true,
+  "description": "Builds docs/Sketch_revised_sections_5-8.docx from the result files",
+  "dependencies": { "docx": "9.5.1" }
+}

@@ -120,9 +120,14 @@ def main() -> None:
 
     paper_after = fingerprint(PAPER_RESULTS)
     paper_changed = paper_before != paper_after
-    say("Paper results unchanged." if not paper_changed else
-        "NOTE: paper results changed (revised source data inside the estimation window, or a config change). "
-        "Rebuild the paper sections: node scripts/docs/build_revised_sections.js")
+    if paper_changed:
+        say("NOTE: paper results changed (revised source data inside the estimation window, or a config change).")
+        if (ROOT / "scripts" / "docs" / "node_modules" / "docx").exists() and shutil.which("node"):
+            run("Rebuild paper sections", ["node", "scripts/docs/build_revised_sections.js"])
+        else:
+            say("WARNING: run 'npm install' in scripts/docs, then: node scripts/docs/build_revised_sections.js")
+    else:
+        say("Paper results unchanged.")
 
     run("Build standalone dashboard", [py, "scripts/docs/build_standalone_html.py"])
 
@@ -148,7 +153,8 @@ def main() -> None:
 
     if args.commit:
         paths = ["data/interim", "data/processed", "data/results", "data/raw/cbn/_download_log.csv",
-                 "dashboard/Nigeria_Election_Macro_Monitor.html", "docs/figures"]
+                 "dashboard/Nigeria_Election_Macro_Monitor.html", "docs/figures",
+                 "docs/Sketch_revised_sections_5-8.docx"]
         subprocess.run(["git", "add", *paths], cwd=ROOT, check=False)
         r = subprocess.run(["git", "commit", "-q", "-m", f"Data update {dt.date.today():%Y-%m-%d}: "
                             + (", ".join(changed[:6]) + (" ..." if len(changed) > 6 else "") if changed else "forced rebuild")],
