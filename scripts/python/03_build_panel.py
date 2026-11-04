@@ -83,6 +83,10 @@ def z(x: pd.Series) -> pd.Series:
     return (x - s.mean()) / s.std()
 
 
+AUCTION_CAP = 5e6  # NGN million (NGN 5 trillion) per auction record
+CORRECTIONS: list[dict] = []
+
+
 def auction_flows(fname: str) -> pd.DataFrame:
     """Monthly sales and maturities of bills; maturities rebuilt from each issue's maturity date."""
     a = pd.DataFrame(json.loads((RAW / "cbn" / fname).read_text(encoding="utf-8")))
@@ -90,6 +94,19 @@ def auction_flows(fname: str) -> pd.DataFrame:
     a["mature"] = pd.to_datetime(a.maturityDate, format="%B-%d-%Y", errors="coerce")
     a["amt"] = pd.to_numeric(a.totalSuccessful, errors="coerce")
     a = a.dropna(subset=["amt"])
+    # Unit screen: some CBN auction records are entered in NGN thousands instead of NGN millions (1,000x too
+    # large; e.g. NTB May 2014 and Sep 2016, OMO Nov 2025 and Jun 2026). Genuine single auctions stay below
+    # NGN 4 trillion, so a record above AUCTION_CAP, or more than 50x the amount offered, is divided by 1,000
+    # until it passes. Every correction is logged to data/processed/auction_corrections.csv.
+    offered = pd.to_numeric(a.amtOffered, errors="coerce")
+    orig = a.amt.copy()
+    for _ in range(3):
+        bad = (a.amt > AUCTION_CAP) | ((offered > 0) & (a.amt > 50 * offered) & (a.amt > 1e5))
+        a.loc[bad, "amt"] = a.loc[bad, "amt"] / 1000
+    fixed = a.amt != orig
+    CORRECTIONS.extend({"file": fname, "auction_date": d.strftime("%Y-%m-%d"), "tenor": tn,
+                        "reported_ngn_million": o, "used_ngn_million": u}
+                       for d, tn, o, u in zip(a.issue[fixed], a.tenor[fixed], orig[fixed], a.amt[fixed]))
     # where the maturity date is missing, use the tenor in days
     tenor = pd.to_numeric(a.tenor.astype(str).str.extract(r"(\d+)")[0], errors="coerce")
     a["mature"] = a.mature.fillna(a.issue + pd.to_timedelta(tenor, unit="D"))
@@ -217,6 +234,9 @@ describe("in_model_sample", "Inside the estimation window", "0/1",
 P.index.name = "date"
 P.to_csv(OUT / "panel_monthly.csv", float_format="%.6g")
 pd.DataFrame(dictionary).to_csv(OUT / "panel_dictionary.csv", index=False)
+pd.DataFrame(CORRECTIONS, columns=["file", "auction_date", "tenor", "reported_ngn_million", "used_ngn_million"]) \
+    .to_csv(OUT / "auction_corrections.csv", index=False)
+print(f"Auction unit corrections: {len(CORRECTIONS)} records (data/processed/auction_corrections.csv)")
 
 core = ["ESI", "inflation_yoy", "fx_depreciation_yoy", "FII", "LII"]
 est = P[P.in_model_sample == 1]
