@@ -1,0 +1,9 @@
+{
+  "_comment": "Settings for scripts/run_pipeline.py. The estimation window fixes the model and the paper's numbers; monitoring series extend to the latest complete month of each new release. Change estimation_end only when you deliberately want to re-estimate (for example, once monthly fiscal data resume).",
+  "estimation_start": "2000-01",
+  "estimation_end": "2024-12",
+  "monitor_start": "2000-01",
+  "bootstrap_reps": 500,
+  "rscript": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
+  "max_r_python_difference": 0.001
+}
