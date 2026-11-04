@@ -337,7 +337,7 @@
       default: return d3.format('.2f')(n);
     }
   };
-  EM.tick = (fmt) => (fmt === 'sd' || fmt === 'lvlsd') ? d3.format('.1f') : d3.format('~f');
+  EM.tick = () => null; /* null: the frame picks a precision from the tick step */
   EM.color = (i) => dash.colors[i % dash.colors.length];
   EM.reset = (el) => { el.replaceChildren(); };
   EM.placeholder = (el, ids) => {
@@ -357,7 +357,7 @@
     const y = d3.scaleLinear(yDomain, [height - m.b, m.t]).nice(nTicks);
     const ticks = y.ticks(nTicks);
     const gGrid = svg.append('g'); const gWin = svg.insert('g', ':first-child');
-    const labels = svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em').attr('y', (d) => y(d)).text(fmtTick);
+    const labels = svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em').attr('y', (d) => y(d)).text(fmtTick || y.tickFormat(nTicks));
     m.l = (d3.max(labels.nodes(), (n) => n.getComputedTextLength()) || 18) + 10;
     labels.attr('x', m.l - 6);
     gGrid.selectAll('line').data(ticks).join('line').attr('class', (d) => d === 0 ? 'em-zero' : 'em-grid-line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
@@ -677,7 +677,7 @@
     svg.append('text').attr('class', 'em-tick').attr('x', m.l).attr('y', H1 + 8).text('Election contribution');
     svg.append('line').attr('class', 'em-zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yB(0)).attr('y2', yB(0));
     svg.append('g').selectAll('text').data(yB.domain()).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em')
-      .attr('x', m.l - 6).attr('y', (d) => yB(d)).text(EM.tick(dfmt));
+      .attr('x', m.l - 6).attr('y', (d) => yB(d)).text(yB.tickFormat(2));
     const bw = Math.max(1, (W - m.l - m.r) / D.length - 0.5);
     svg.append('g').selectAll('rect').data(D.filter((d) => d.c !== 0)).join('rect')
       .attr('x', (d) => x(d.t) - bw / 2).attr('width', bw).attr('y', (d) => Math.min(yB(0), yB(d.c))).attr('height', (d) => Math.abs(yB(d.c) - yB(0)))
