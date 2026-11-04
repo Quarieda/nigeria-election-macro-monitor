@@ -20,14 +20,24 @@ Files in `data/raw/manual/` are entered or downloaded by hand and documented bel
 
 ## CBN bulletins (Excel)
 
+File names are stable; the edition each run used is recorded in `_download_log.csv` (column `edition`).
+
 | File | Edition | Tables used |
 |---|---|---|
-| asb2025_external_sector.xlsx | Annual Statistical Bulletin 2025 | D.4.1 official NGN/USD monthly average, 1981–2025 |
-| asb2025_real_sector.xlsx | Annual Statistical Bulletin 2025 | C.2.1 CPI (cross-check) |
-| asb2025_financial_sector.xlsx | Annual Statistical Bulletin 2025 | A.1.3 quarterly monetary aggregates (cross-check) |
-| asb2023_public_finance.xlsx | Annual Statistical Bulletin 2023 | B.1.1 FGN finances (annual, 1981–2023); B.3.3 FAAC by tier (2001–2023). This is the last edition with these tables. |
-| qsb2024q4_tables.xlsx | Quarterly Statistical Bulletin, Dec 2024 | B.1 federally collected revenue and FAAC pool; B.2 monthly FGN finances (Jan 2010 – Dec 2024). This is the last edition with these tables. |
-| qsb2026q2_tables.xlsx | Quarterly Statistical Bulletin, Jun 2026 | C.1.1a CPI (Dec 2024 = 100) from Jan 2000; D.13 exchange rates |
+| asb_latest_external_sector.xlsx | Latest Annual Statistical Bulletin (found automatically) | D.4.1 official NGN/USD monthly average from 1981 |
+| asb_latest_real_sector.xlsx | Latest Annual Statistical Bulletin | C.2.1 CPI (cross-check) |
+| asb_latest_financial_sector.xlsx | Latest Annual Statistical Bulletin | A.1.3 quarterly monetary aggregates (cross-check) |
+| asb2023_public_finance.xlsx | Annual Statistical Bulletin 2023 (fixed) | B.1.1 FGN finances (annual, 1981–2023); B.3.3 FAAC by tier (2001–2023). Last edition with these tables. |
+| qsb_fiscal_tables.xlsx | Newest Quarterly Bulletin that carries "Monthly FGN Finances" (currently Dec 2024) | B.1 federally collected revenue and FAAC pool; B.2 monthly FGN finances (Jan 2010 – Dec 2024) |
+| qsb_latest_tables.xlsx | Latest Quarterly Statistical Bulletin (found automatically) | C.1.1a CPI linked series (to Nov 2024); C.1.1b rebased CPI, 2024 = 100 (from Dec 2024); D.13 exchange rates |
+
+## Known source-data issues handled in the code
+
+| Issue | Handling |
+|---|---|
+| C.1.1a Dec 2024 index resets to 100 (y/y 15.4% instead of 34.8%) and runs ~3 points below the official headline from 2025 | Switch to C.1.1b (official rebased headline) from Dec 2024 |
+| Inflation API repeats May 2025 in Jun 2025 | Bulletin tables take priority wherever they have a value |
+| Some OMO/NTB auction records in NGN thousands instead of millions (NTB May 2014, Sep 2016; OMO Nov 2025, Jun 2026; NTB May and Aug 2026) | Records above NGN 5 trillion, or 50x the amount offered, divided by 1,000; logged in data/processed/auction_corrections.csv |
 
 ## Manual
 
