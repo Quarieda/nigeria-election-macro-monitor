@@ -5,7 +5,7 @@ Exogenous: ['ESI', 'd_fx_2016', 'd_fx_2023', 'd_fx_2024']
 Bootstrap reps: 500
 
                           ESI
-inflation_yoy       -0.344984
-fx_depreciation_yoy  0.968579
-FII                  0.157634
-LII                 -0.019269
+inflation_yoy       -0.410293
+fx_depreciation_yoy  0.995514
+FII                  0.148072
+LII                 -0.014526

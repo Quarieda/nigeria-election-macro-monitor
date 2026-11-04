@@ -18,8 +18,12 @@ fig_dir <- file.path(root, "docs", "figures")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
+# Estimation window from config/pipeline.json (read with a regex: base R has no JSON parser)
+cfg_txt <- paste(readLines(file.path(root, "config", "pipeline.json"), warn = FALSE), collapse = "")
+cfg <- function(key) sub(sprintf('.*"%s"\\s*:\\s*"?([^",}]+)"?.*', key), "\\1", cfg_txt)
 P <- read.csv(file.path(root, "data", "processed", "panel_monthly.csv"))
 P$date <- as.Date(P$date)
+P <- P[P$date >= as.Date(paste0(cfg("estimation_start"), "-01")) & P$date <= as.Date(paste0(cfg("estimation_end"), "-01")), ]
 N <- nrow(P)
 e_idx <- which(P$election_month == 1)
 cycles <- format(P$date[e_idx], "%Y")
@@ -123,7 +127,7 @@ b_hat <- res$bx["ESI", ]
 irf <- multipliers(res$A, b_hat)
 
 # residual bootstrap, recursive design
-Bn <- 500
+Bn <- as.integer(cfg("bootstrap_reps"))
 boot <- array(NA_real_, c(Bn, H + 1, n))
 T <- nrow(Y)
 for (r in 1:Bn) {

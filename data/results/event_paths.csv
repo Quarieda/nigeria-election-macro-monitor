@@ -749,56 +749,56 @@ fii,12,Election average,0.1968
 fii,12,Election min,-2.2504
 fii,12,Election max,2.2524
 fii,12,Normal times,0.0872
-lii,-12,2003,-0.0561
-lii,-12,2007,0.3563
-lii,-12,2011,0.0560
-lii,-12,2015,0.8088
-lii,-12,2019,0.2251
-lii,-12,2023,-0.0565
-lii,-12,Election average,0.2223
-lii,-12,Election min,-0.0565
-lii,-12,Election max,0.8088
-lii,-12,Normal times,0.0127
-lii,-11,2003,-0.1781
-lii,-11,2007,0.2272
-lii,-11,2011,0.1223
-lii,-11,2015,1.0442
-lii,-11,2019,0.0536
-lii,-11,2023,-0.0181
-lii,-11,Election average,0.2085
-lii,-11,Election min,-0.1781
-lii,-11,Election max,1.0442
-lii,-11,Normal times,0.0219
-lii,-10,2003,-0.1131
-lii,-10,2007,0.2341
-lii,-10,2011,0.0533
-lii,-10,2015,-0.2875
-lii,-10,2019,-0.0008
-lii,-10,2023,0.0513
-lii,-10,Election average,-0.0105
-lii,-10,Election min,-0.2875
-lii,-10,Election max,0.2341
-lii,-10,Normal times,0.0259
-lii,-9,2003,-0.0660
-lii,-9,2007,-0.0433
-lii,-9,2011,0.1211
-lii,-9,2015,-0.5429
-lii,-9,2019,-0.0626
-lii,-9,2023,0.0896
-lii,-9,Election average,-0.0840
-lii,-9,Election min,-0.5429
-lii,-9,Election max,0.1211
-lii,-9,Normal times,0.0167
-lii,-8,2003,0.0692
-lii,-8,2007,-0.0661
-lii,-8,2011,0.0774
-lii,-8,2015,-0.3550
-lii,-8,2019,-0.0845
-lii,-8,2023,0.0862
-lii,-8,Election average,-0.0455
-lii,-8,Election min,-0.3550
-lii,-8,Election max,0.0862
-lii,-8,Normal times,0.0076
+lii,-12,2003,0.3207
+lii,-12,2007,0.4764
+lii,-12,2011,0.0885
+lii,-12,2015,-0.1118
+lii,-12,2019,-0.0352
+lii,-12,2023,-0.0737
+lii,-12,Election average,0.1108
+lii,-12,Election min,-0.1118
+lii,-12,Election max,0.4764
+lii,-12,Normal times,-0.0655
+lii,-11,2003,0.1106
+lii,-11,2007,0.2688
+lii,-11,2011,0.1425
+lii,-11,2015,0.1335
+lii,-11,2019,0.0155
+lii,-11,2023,-0.0395
+lii,-11,Election average,0.1052
+lii,-11,Election min,-0.0395
+lii,-11,Election max,0.2688
+lii,-11,Normal times,-0.0491
+lii,-10,2003,0.0495
+lii,-10,2007,0.1733
+lii,-10,2011,0.0735
+lii,-10,2015,0.0767
+lii,-10,2019,-0.0597
+lii,-10,2023,0.0268
+lii,-10,Election average,0.0567
+lii,-10,Election min,-0.0597
+lii,-10,Election max,0.1733
+lii,-10,Normal times,-0.0373
+lii,-9,2003,0.0634
+lii,-9,2007,-0.1424
+lii,-9,2011,0.1097
+lii,-9,2015,-0.1807
+lii,-9,2019,-0.0809
+lii,-9,2023,0.0701
+lii,-9,Election average,-0.0268
+lii,-9,Election min,-0.1807
+lii,-9,Election max,0.1097
+lii,-9,Normal times,-0.0287
+lii,-8,2003,0.2624
+lii,-8,2007,-0.1052
+lii,-8,2011,0.0666
+lii,-8,2015,0.0717
+lii,-8,2019,-0.1081
+lii,-8,2023,0.0819
+lii,-8,Election average,0.0449
+lii,-8,Election min,-0.1081
+lii,-8,Election max,0.2624
+lii,-8,Normal times,-0.0153
 lii,-7,2003,0.0000
 lii,-7,2007,0.0000
 lii,-7,2011,0.0000
@@ -809,193 +809,193 @@ lii,-7,Election average,0.0000
 lii,-7,Election min,0.0000
 lii,-7,Election max,0.0000
 lii,-7,Normal times,0.0000
-lii,-6,2003,0.2168
-lii,-6,2007,0.2152
-lii,-6,2011,-0.1017
-lii,-6,2015,-0.0649
-lii,-6,2019,0.2782
-lii,-6,2023,-0.0306
-lii,-6,Election average,0.0855
-lii,-6,Election min,-0.1017
-lii,-6,Election max,0.2782
-lii,-6,Normal times,-0.0089
-lii,-5,2003,-0.0415
-lii,-5,2007,0.2277
-lii,-5,2011,-0.2183
-lii,-5,2015,0.1001
-lii,-5,2019,-0.2806
-lii,-5,2023,-0.0229
-lii,-5,Election average,-0.0393
-lii,-5,Election min,-0.2806
-lii,-5,Election max,0.2277
-lii,-5,Normal times,-0.0053
-lii,-4,2003,0.0960
-lii,-4,2007,-0.0611
-lii,-4,2011,-0.2709
-lii,-4,2015,0.3317
-lii,-4,2019,-0.2145
-lii,-4,2023,-0.0284
-lii,-4,Election average,-0.0245
-lii,-4,Election min,-0.2709
-lii,-4,Election max,0.3317
-lii,-4,Normal times,-0.0073
-lii,-3,2003,0.3208
-lii,-3,2007,-0.1399
-lii,-3,2011,-0.2299
-lii,-3,2015,0.1727
-lii,-3,2019,-0.2462
-lii,-3,2023,-0.0332
-lii,-3,Election average,-0.0260
-lii,-3,Election min,-0.2462
-lii,-3,Election max,0.3208
-lii,-3,Normal times,-0.0094
-lii,-2,2003,0.2615
-lii,-2,2007,0.6917
-lii,-2,2011,-0.3035
-lii,-2,2015,0.2444
-lii,-2,2019,0.0484
-lii,-2,2023,-0.1409
-lii,-2,Election average,0.1336
-lii,-2,Election min,-0.3035
-lii,-2,Election max,0.6917
-lii,-2,Normal times,-0.0251
-lii,-1,2003,0.4728
-lii,-1,2007,0.0231
-lii,-1,2011,-0.3507
-lii,-1,2015,0.1964
-lii,-1,2019,0.1903
-lii,-1,2023,-0.1390
-lii,-1,Election average,0.0655
-lii,-1,Election min,-0.3507
-lii,-1,Election max,0.4728
-lii,-1,Normal times,-0.0310
-lii,0,2003,0.4396
-lii,0,2007,0.0005
-lii,0,2011,-0.2300
-lii,0,2015,-0.0369
-lii,0,2019,0.0882
-lii,0,2023,-0.1055
-lii,0,Election average,0.0260
-lii,0,Election min,-0.2300
-lii,0,Election max,0.4396
-lii,0,Normal times,-0.0356
-lii,1,2003,0.6248
-lii,1,2007,-0.0799
-lii,1,2011,-0.1678
-lii,1,2015,-0.0664
-lii,1,2019,-0.0065
-lii,1,2023,-0.1079
-lii,1,Election average,0.0327
-lii,1,Election min,-0.1678
-lii,1,Election max,0.6248
-lii,1,Normal times,-0.0421
-lii,2,2003,0.9311
-lii,2,2007,-0.1519
-lii,2,2011,-0.1549
-lii,2,2015,1.5748
-lii,2,2019,0.1361
-lii,2,2023,-0.1282
-lii,2,Election average,0.3678
-lii,2,Election min,-0.1549
-lii,2,Election max,1.5748
-lii,2,Normal times,-0.0598
-lii,3,2003,0.3725
-lii,3,2007,-0.0338
-lii,3,2011,-0.1612
-lii,3,2015,1.5217
-lii,3,2019,0.1388
-lii,3,2023,-0.1995
-lii,3,Election average,0.2731
-lii,3,Election min,-0.1995
-lii,3,Election max,1.5217
-lii,3,Normal times,-0.0747
-lii,4,2003,0.4662
-lii,4,2007,0.2638
-lii,4,2011,-0.3551
-lii,4,2015,1.2030
-lii,4,2019,0.1357
-lii,4,2023,0.1408
-lii,4,Election average,0.3091
-lii,4,Election min,-0.3551
-lii,4,Election max,1.2030
-lii,4,Normal times,-0.0936
-lii,5,2003,0.5078
-lii,5,2007,0.2456
-lii,5,2011,-0.2424
-lii,5,2015,0.8623
-lii,5,2019,0.0957
-lii,5,2023,0.2045
-lii,5,Election average,0.2789
-lii,5,Election min,-0.2424
-lii,5,Election max,0.8623
-lii,5,Normal times,-0.1128
-lii,6,2003,0.6138
-lii,6,2007,-0.0305
-lii,6,2011,-0.4638
-lii,6,2015,0.9428
-lii,6,2019,-0.0414
-lii,6,2023,0.1442
-lii,6,Election average,0.1942
-lii,6,Election min,-0.4638
-lii,6,Election max,0.9428
-lii,6,Normal times,-0.1262
-lii,7,2003,0.9083
-lii,7,2007,0.1853
-lii,7,2011,-0.5121
-lii,7,2015,0.8893
-lii,7,2019,-0.0509
-lii,7,2023,0.1630
-lii,7,Election average,0.2638
-lii,7,Election min,-0.5121
-lii,7,Election max,0.9083
-lii,7,Normal times,-0.1352
-lii,8,2003,0.5783
-lii,8,2007,0.4483
-lii,8,2011,-0.4349
-lii,8,2015,0.7680
-lii,8,2019,-0.0374
-lii,8,2023,0.2936
-lii,8,Election average,0.2693
-lii,8,Election min,-0.4349
-lii,8,Election max,0.7680
-lii,8,Normal times,-0.1435
-lii,9,2003,0.2228
-lii,9,2007,0.7857
-lii,9,2011,-0.3393
-lii,9,2015,0.8794
-lii,9,2019,0.2566
-lii,9,2023,0.1784
-lii,9,Election average,0.3306
-lii,9,Election min,-0.3393
-lii,9,Election max,0.8794
-lii,9,Normal times,-0.1567
-lii,10,2003,0.5446
-lii,10,2007,0.7676
-lii,10,2011,-0.4811
-lii,10,2015,0.7247
-lii,10,2019,-0.0414
-lii,10,2023,0.4098
-lii,10,Election average,0.3207
-lii,10,Election min,-0.4811
-lii,10,Election max,0.7676
-lii,10,Normal times,-0.1613
-lii,11,2003,0.4922
-lii,11,2007,0.8006
-lii,11,2011,-0.5809
-lii,11,2015,0.7997
-lii,11,2019,0.0959
-lii,11,2023,0.7189
-lii,11,Election average,0.3877
-lii,11,Election min,-0.5809
-lii,11,Election max,0.8006
-lii,11,Normal times,-0.1678
-lii,12,2003,0.4849
-lii,12,2007,0.6283
-lii,12,2011,-0.6406
-lii,12,2015,0.7387
-lii,12,2019,0.2643
-lii,12,2023,0.7487
-lii,12,Election average,0.3707
-lii,12,Election min,-0.6406
-lii,12,Election max,0.7487
-lii,12,Normal times,-0.1723
+lii,-6,2003,0.1204
+lii,-6,2007,0.1488
+lii,-6,2011,-0.1020
+lii,-6,2015,-0.0496
+lii,-6,2019,0.2787
+lii,-6,2023,-0.0142
+lii,-6,Election average,0.0637
+lii,-6,Election min,-0.1020
+lii,-6,Election max,0.2787
+lii,-6,Normal times,0.0108
+lii,-5,2003,-0.1788
+lii,-5,2007,0.1059
+lii,-5,2011,-0.2212
+lii,-5,2015,0.0953
+lii,-5,2019,0.3483
+lii,-5,2023,-0.0063
+lii,-5,Election average,0.0238
+lii,-5,Election min,-0.2212
+lii,-5,Election max,0.3483
+lii,-5,Normal times,0.0190
+lii,-4,2003,-0.2541
+lii,-4,2007,-0.1660
+lii,-4,2011,-0.2819
+lii,-4,2015,0.0418
+lii,-4,2019,0.4010
+lii,-4,2023,0.0084
+lii,-4,Election average,-0.0418
+lii,-4,Election min,-0.2819
+lii,-4,Election max,0.4010
+lii,-4,Normal times,0.0200
+lii,-3,2003,0.1103
+lii,-3,2007,-0.3266
+lii,-3,2011,-0.2321
+lii,-3,2015,-0.1086
+lii,-3,2019,0.3831
+lii,-3,2023,0.1798
+lii,-3,Election average,0.0010
+lii,-3,Election min,-0.3266
+lii,-3,Election max,0.3831
+lii,-3,Normal times,0.0149
+lii,-2,2003,0.1240
+lii,-2,2007,0.4244
+lii,-2,2011,-0.2994
+lii,-2,2015,-0.0246
+lii,-2,2019,0.6652
+lii,-2,2023,0.0694
+lii,-2,Election average,0.1598
+lii,-2,Election min,-0.2994
+lii,-2,Election max,0.6652
+lii,-2,Normal times,-0.0083
+lii,-1,2003,0.4346
+lii,-1,2007,-0.3606
+lii,-1,2011,-0.3744
+lii,-1,2015,-0.0699
+lii,-1,2019,0.8421
+lii,-1,2023,0.0737
+lii,-1,Election average,0.0909
+lii,-1,Election min,-0.3744
+lii,-1,Election max,0.8421
+lii,-1,Normal times,-0.0223
+lii,0,2003,0.5101
+lii,0,2007,-0.4125
+lii,0,2011,-0.2710
+lii,0,2015,-0.3819
+lii,0,2019,0.7294
+lii,0,2023,0.1103
+lii,0,Election average,0.0474
+lii,0,Election min,-0.4125
+lii,0,Election max,0.7294
+lii,0,Normal times,-0.0370
+lii,1,2003,0.8075
+lii,1,2007,-0.4877
+lii,1,2011,-0.1920
+lii,1,2015,-0.4159
+lii,1,2019,0.6030
+lii,1,2023,0.1148
+lii,1,Election average,0.0716
+lii,1,Election min,-0.4877
+lii,1,Election max,0.8075
+lii,1,Normal times,-0.0522
+lii,2,2003,1.1102
+lii,2,2007,-0.5009
+lii,2,2011,-0.1704
+lii,2,2015,-0.3842
+lii,2,2019,0.7367
+lii,2,2023,0.0983
+lii,2,Election average,0.1483
+lii,2,Election min,-0.5009
+lii,2,Election max,1.1102
+lii,2,Normal times,-0.0703
+lii,3,2003,-0.2273
+lii,3,2007,-0.3645
+lii,3,2011,-0.1660
+lii,3,2015,-0.4318
+lii,3,2019,0.7246
+lii,3,2023,0.0264
+lii,3,Election average,-0.0731
+lii,3,Election min,-0.4318
+lii,3,Election max,0.7246
+lii,3,Normal times,-0.0888
+lii,4,2003,-0.0923
+lii,4,2007,-0.0689
+lii,4,2011,-0.3493
+lii,4,2015,-0.7131
+lii,4,2019,0.7197
+lii,4,2023,0.3636
+lii,4,Election average,-0.0234
+lii,4,Election min,-0.7131
+lii,4,Election max,0.7197
+lii,4,Normal times,-0.1151
+lii,5,2003,0.2496
+lii,5,2007,-0.1027
+lii,5,2011,-0.2250
+lii,5,2015,-0.7002
+lii,5,2019,0.6687
+lii,5,2023,0.4281
+lii,5,Election average,0.0531
+lii,5,Election min,-0.7002
+lii,5,Election max,0.6687
+lii,5,Normal times,-0.1454
+lii,6,2003,0.8009
+lii,6,2007,-0.3552
+lii,6,2011,-0.4382
+lii,6,2015,-0.6036
+lii,6,2019,0.5519
+lii,6,2023,0.3665
+lii,6,Election average,0.0537
+lii,6,Election min,-0.6036
+lii,6,Election max,0.8009
+lii,6,Normal times,-0.1695
+lii,7,2003,1.1752
+lii,7,2007,-0.1277
+lii,7,2011,-0.4877
+lii,7,2015,-0.6382
+lii,7,2019,0.5545
+lii,7,2023,0.3868
+lii,7,Election average,0.1438
+lii,7,Election min,-0.6382
+lii,7,Election max,1.1752
+lii,7,Normal times,-0.1916
+lii,8,2003,1.2406
+lii,8,2007,-0.0043
+lii,8,2011,-0.3855
+lii,8,2015,-0.5346
+lii,8,2019,0.5761
+lii,8,2023,0.4945
+lii,8,Election average,0.2311
+lii,8,Election min,-0.5346
+lii,8,Election max,1.2406
+lii,8,Normal times,-0.2155
+lii,9,2003,1.7404
+lii,9,2007,0.3653
+lii,9,2011,-0.2792
+lii,9,2015,-0.4507
+lii,9,2019,0.8597
+lii,9,2023,0.2913
+lii,9,Election average,0.4211
+lii,9,Election min,-0.4507
+lii,9,Election max,1.7404
+lii,9,Normal times,-0.2434
+lii,10,2003,2.1220
+lii,10,2007,0.3741
+lii,10,2011,-0.4615
+lii,10,2015,-0.6042
+lii,10,2019,0.5540
+lii,10,2023,0.4869
+lii,10,Election average,0.4119
+lii,10,Election min,-0.6042
+lii,10,Election max,2.1220
+lii,10,Normal times,-0.2551
+lii,11,2003,2.1901
+lii,11,2007,0.4249
+lii,11,2011,-0.5473
+lii,11,2015,-0.5367
+lii,11,2019,0.6547
+lii,11,2023,0.7942
+lii,11,Election average,0.4966
+lii,11,Election min,-0.5473
+lii,11,Election max,2.1901
+lii,11,Normal times,-0.2690
+lii,12,2003,2.0939
+lii,12,2007,0.2452
+lii,12,2011,-0.6584
+lii,12,2015,-0.6001
+lii,12,2019,0.8200
+lii,12,2023,0.7611
+lii,12,Election average,0.4436
+lii,12,Election min,-0.6584
+lii,12,Election max,2.0939
+lii,12,Normal times,-0.2799

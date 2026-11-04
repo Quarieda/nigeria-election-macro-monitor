@@ -41,17 +41,17 @@ fii,after_vote,Six months after the vote,2011,-3.5906,-0.0464,-3.5442,,,1,sd
 fii,after_vote,Six months after the vote,2015,-0.9926,-0.0464,-0.9462,,,1,sd
 fii,after_vote,Six months after the vote,2019,1.6403,-0.0464,1.6867,,,1,sd
 fii,after_vote,Six months after the vote,2023,-1.4887,-0.0464,-1.4423,,,1,sd
-lii,build_up,Run-up to the vote (7 months),All,0.0260,-0.0356,0.0616,0.5907,3.0000,6,sd
-lii,build_up,Run-up to the vote (7 months),2003,0.4396,-0.0356,0.4752,,,1,sd
-lii,build_up,Run-up to the vote (7 months),2007,0.0005,-0.0356,0.0361,,,1,sd
-lii,build_up,Run-up to the vote (7 months),2011,-0.2300,-0.0356,-0.1944,,,1,sd
-lii,build_up,Run-up to the vote (7 months),2015,-0.0369,-0.0356,-0.0012,,,1,sd
-lii,build_up,Run-up to the vote (7 months),2019,0.0882,-0.0356,0.1238,,,1,sd
-lii,build_up,Run-up to the vote (7 months),2023,-0.1055,-0.0356,-0.0698,,,1,sd
-lii,after_vote,Six months after the vote,All,0.1682,-0.0906,0.2588,1.4074,4.0000,6,sd
-lii,after_vote,Six months after the vote,2003,0.1741,-0.0906,0.2648,,,1,sd
-lii,after_vote,Six months after the vote,2007,-0.0310,-0.0906,0.0596,,,1,sd
-lii,after_vote,Six months after the vote,2011,-0.2338,-0.0906,-0.1432,,,1,sd
-lii,after_vote,Six months after the vote,2015,0.9797,-0.0906,1.0703,,,1,sd
-lii,after_vote,Six months after the vote,2019,-0.1296,-0.0906,-0.0390,,,1,sd
-lii,after_vote,Six months after the vote,2023,0.2497,-0.0906,0.3403,,,1,sd
+lii,build_up,Run-up to the vote (7 months),All,0.0474,-0.0370,0.0844,0.4137,3.0000,6,sd
+lii,build_up,Run-up to the vote (7 months),2003,0.5101,-0.0370,0.5471,,,1,sd
+lii,build_up,Run-up to the vote (7 months),2007,-0.4125,-0.0370,-0.3755,,,1,sd
+lii,build_up,Run-up to the vote (7 months),2011,-0.2710,-0.0370,-0.2340,,,1,sd
+lii,build_up,Run-up to the vote (7 months),2015,-0.3819,-0.0370,-0.3448,,,1,sd
+lii,build_up,Run-up to the vote (7 months),2019,0.7294,-0.0370,0.7664,,,1,sd
+lii,build_up,Run-up to the vote (7 months),2023,0.1103,-0.0370,0.1473,,,1,sd
+lii,after_vote,Six months after the vote,All,0.0063,-0.1325,0.1388,1.3318,3.0000,6,sd
+lii,after_vote,Six months after the vote,2003,0.2907,-0.1325,0.4232,,,1,sd
+lii,after_vote,Six months after the vote,2007,0.0573,-0.1325,0.1898,,,1,sd
+lii,after_vote,Six months after the vote,2011,-0.1672,-0.1325,-0.0347,,,1,sd
+lii,after_vote,Six months after the vote,2015,-0.2217,-0.1325,-0.0892,,,1,sd
+lii,after_vote,Six months after the vote,2019,-0.1775,-0.1325,-0.0450,,,1,sd
+lii,after_vote,Six months after the vote,2023,0.2562,-0.1325,0.3887,,,1,sd

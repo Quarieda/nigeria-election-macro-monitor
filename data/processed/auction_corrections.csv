@@ -1,0 +1,16 @@
+file,auction_date,tenor,reported_ngn_million,used_ngn_million
+api_omo_auctions.json,2026-06-30,7DAY,409000000.0,409000.0
+api_omo_auctions.json,2026-06-30,161DAY,990000000.0,990000.0
+api_omo_auctions.json,2026-06-29,22DAY,174000000.0,174000.0
+api_omo_auctions.json,2026-06-29,134DAY,773000000.0,773000.0
+api_omo_auctions.json,2025-11-19,188DAY,626350000.0,626350.0
+api_ntb_auctions.json,2026-08-12,91DAY,148565439.0,148565.439
+api_ntb_auctions.json,2026-08-12,182Day,47475966.0,47475.966
+api_ntb_auctions.json,2026-08-12,364Day,1260000000.0,1260000.0
+api_ntb_auctions.json,2026-05-20,91DAY,67446041.0,67446.041
+api_ntb_auctions.json,2016-09-21,91,28122000.0,28122.0
+api_ntb_auctions.json,2016-09-21,182,23683146.0,23683.146
+api_ntb_auctions.json,2016-09-21,364,89081137.0,89081.137
+api_ntb_auctions.json,2014-05-21,91 ,40647810.0,40647.81
+api_ntb_auctions.json,2014-05-21,182,25000000.0,25000.0
+api_ntb_auctions.json,2014-05-21,364,55683600.0,55683.6

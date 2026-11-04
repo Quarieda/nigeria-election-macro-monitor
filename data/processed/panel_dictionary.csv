@@ -44,3 +44,4 @@ election_month,Election month dummy,0/1,1 in month of first general-election vot
 d_fx_2016,FX regime dummy from 2016-06,0/1,Step dummy
 d_fx_2023,FX regime dummy from 2023-06,0/1,Step dummy
 d_fx_2024,FX regime dummy from 2024-02,0/1,Step dummy
+in_model_sample,Inside the estimation window,0/1,1 from 2000-01 to 2024-12 (config/pipeline.json); later months are monitoring only
