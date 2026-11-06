@@ -202,18 +202,16 @@ if MAN.exists():
     daily = rd("interbank_balances_daily.csv")
     m = daily.resample("MS").mean()
     P["interbank_net_bal"] = m.net_industry.reindex(IDX_BUF)
-    P["dmb_net_bal"] = m.dmb_net.reindex(IDX_BUF)
     P["faac_shared"] = rd("faac_shared_monthly.csv").faac_shared.reindex(IDX_BUF)
     describe("asi", "NGX All-Share Index", "index points", "Hand-compiled (v3 update workbook), monthly")
     describe("asi_growth_yoy", "All-Share Index, year-on-year", "percent (log x100)", "100*12-month log change")
     describe("ext_reserves", "Gross external reserves", "USD million", "Hand-compiled (v3 update workbook), monthly")
     describe("ext_reserves_growth_yoy", "External reserves, year-on-year", "percent (log x100)", "100*12-month log change")
     describe("interbank_net_bal", "Closing net industry balance (interbank liquidity)", "NGN billion",
-             "Monthly average of daily closing balances (v3 update workbook); from Jun 2010")
-    describe("dmb_net_bal", "Closing DMB net balance", "NGN billion",
-             "Monthly average of daily closing balances (v3 update workbook); from Jun 2010")
-    describe("faac_shared", "FAAC amount shared (hand-entered)", "NGN million",
-             "v3 update workbook, entered in NGN billion from Jul 2023; a different measure from faac, kept separate")
+             "Monthly average of daily closing net industry balances (v3 update workbook); zero days treated as missing; from Jun 2010")
+    describe("faac_shared", "FAAC amount shared (OAGF)", "NGN million",
+             "Office of the Accountant-General of the Federation, via the v3 update workbook (entered in NGN billion) "
+             "from Jul 2023; a different measure from the CBN distributable pool (faac), kept separate")
     gdp = pd.read_csv(MAN / "gdp_quarterly.csv")
     gdp["govt_consumption_pct_ngdp"] = 100 * gdp.govt_consumption / gdp.ngdp
     gdp.round({"govt_consumption_pct_ngdp": 4}).to_csv(OUT / "gdp_quarterly.csv", index=False)  # full precision

@@ -8,8 +8,8 @@ workbook copy was rounded to 3 significant figures by Excel and predates the CPI
 Output (data/interim/manual/):
   asi_monthly.csv                 NGX All-Share Index, monthly                  Jan 2000 -
   external_reserves_monthly.csv   Gross external reserves, USD million           Jan 2000 -
-  interbank_balances_daily.csv    Closing net industry and DMB balances, NGN bn  Jun 2010 -
-  faac_shared_monthly.csv         FAAC amount shared, NGN million                Jul 2023 -
+  interbank_balances_daily.csv    Closing net industry balance, NGN bn          Jun 2010 -
+  faac_shared_monthly.csv         FAAC amount shared (OAGF), NGN million         Jul 2023 -
   gdp_quarterly.csv               NGDP, RGDP, government final consumption, NGN million   Q1 2010 -
   manual_import_log.csv           every cell the import corrected or dropped, with the reason
 Run from the project root:  python scripts/python/02b_import_manual_series.py
@@ -55,7 +55,8 @@ res = pd.DataFrame({"date": own, "ext_reserves_usd_m": num(raw["External Reserve
 res.to_csv(OUT / "external_reserves_monthly.csv", index=False, date_format="%Y-%m-%d")
 
 # FAAC: up to Jun 2023 the workbook repeats the CBN series (NGN million) the pipeline already builds; from
-# Jul 2023 it holds a new hand-entered series in NGN billion (amount shared). That part is kept as its own
+# Jul 2023 it holds a new hand-entered series in NGN billion (amount shared, from the Office of the
+# Accountant-General of the Federation). That part is kept as its own
 # column in NGN million rather than spliced, because it is a different measure from the CBN distributable pool.
 faac = pd.DataFrame({"date": month, "v": num(raw["faac"])}).dropna()
 faac = faac[faac.date >= "2023-07-01"]
@@ -64,8 +65,10 @@ faac.to_csv(OUT / "faac_shared_monthly.csv", index=False, date_format="%Y-%m-%d"
 log("faac", "Jul 2023 onward", "NGN billion", "NGN million (x1000)", "unit change in the workbook from Jul 2023")
 
 # ------------------------------------------------------------------ daily interbank balances
-C1, C2 = "CLOSING Net Industry  Balances (N'B)", "CLOSING DMB Net  Banks' Balances (N'B)"
-d = raw[["Date.1", C1, C2]].rename(columns={"Date.1": "text", C1: "net_industry", C2: "dmb_net"})
+# The workbook has two balance columns: net industry and DMB net. Only net industry is used: it is the broader
+# measure, has fewer gaps, and the DMB column is a copy of it on almost every day from 2016.
+C1 = "CLOSING Net Industry  Balances (N'B)"
+d = raw[["Date.1", C1]].rename(columns={"Date.1": "text", C1: "net_industry"})
 d = d[d.text.str.strip() != ""].reset_index(drop=True)
 d["date"] = pd.to_datetime(d.text, format="%d-%b-%y", errors="coerce")
 other = d.date.isna()
@@ -82,13 +85,16 @@ for i in range(1, len(d) - 1):
         log("interbank", d.text[i], d.text[i], "dropped" if pd.isna(new) else f"{new:%Y-%m-%d}",
             "date out of sequence; replaced by the one working day missing between its neighbours")
         d.loc[i, "date"] = new
-for c in ["net_industry", "dmb_net"]:
-    v = num(d[c])
-    for i in d.index[d[c].str.strip().eq("-")]:
-        log("interbank", d.text[i], "-", "missing", f"{c}: no value reported")
-    d[c] = v
+v = num(d.net_industry)
+for i in d.index[d.net_industry.str.strip().eq("-")]:
+    log("interbank", d.text[i], "-", "missing", "no value reported")
+# Exact zeros come in runs of days between balances of NGN 50-300 bn (Jul and Oct 2010, Jan 2015): blank cells
+# entered as 0, not real balances. They are treated as missing. Small negative balances are kept as reported.
+for i in d.index[v == 0]:
+    log("interbank", d.text[i], "0", "missing", "exact zero between non-zero days; treated as a blank cell")
+d["net_industry"] = v.mask(v == 0)
 d = d.dropna(subset=["date"]).drop_duplicates("date", keep="last").sort_values("date")
-d[["date", "net_industry", "dmb_net"]].to_csv(OUT / "interbank_balances_daily.csv", index=False, date_format="%Y-%m-%d")
+d[["date", "net_industry"]].to_csv(OUT / "interbank_balances_daily.csv", index=False, date_format="%Y-%m-%d")
 
 # ------------------------------------------------------------------ quarterly GDP
 q = raw[["Quarter", "NGDP", "RGDP", "Final Consumption Expenditure of General Government"]].copy()
