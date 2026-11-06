@@ -38,7 +38,7 @@ oil_price,Crude oil price (Bonny Light),USD per barrel,CBN API (from 2006)
 mpr,Monetary policy rate,percent,CBN API (from 2006)
 ext_reserves,"Gross external reserves, end of month",USD million,"CBN API GetAllReserves (daily gross, last value of the month) from Apr 2006; hand-compiled workbook before"
 ext_reserves_growth_yoy,"External reserves, year-on-year",percent (log x100),100*12-month log change
-interbank_net_bal,Interbank liquidity: banks' net balance at the CBN,NGN billion,"CBN API GetAllFinancialData, monthly average of daily opening balances (previous day's closing); zero records treated as missing; from Nov 2009"
+interbank_net_bal,Interbank liquidity: banks' net balance at the CBN,NGN billion,"CBN API GetAllFinancialData, monthly average of daily opening balances (previous day's closing), from Nov 2009; months the feed misses filled from the hand-compiled daily closing balances; zero records treated as missing"
 asi,NGX All-Share Index,index points,"Hand-compiled (v3 update workbook), monthly"
 asi_growth_yoy,"All-Share Index, year-on-year",percent (log x100),100*12-month log change
 faac_shared,FAAC amount shared (OAGF),NGN million,"Office of the Accountant-General of the Federation, via the v3 update workbook (entered in NGN billion) from Jul 2023; a different measure from the CBN distributable pool (faac), kept separate"

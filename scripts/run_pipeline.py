@@ -3,6 +3,7 @@
     python scripts/run_pipeline.py            # download; rebuild only if any source changed
     python scripts/run_pipeline.py --force    # rebuild even if nothing changed (needed after editing data/raw/manual)
     python scripts/run_pipeline.py --commit   # also commit the updated data and dashboard to git
+    python scripts/run_pipeline.py --no-publish  # skip updating the online dashboard
 
 Steps
   1. Download every source (01_fetch_cbn.py) and compare file checksums with the previous run.
@@ -11,7 +12,9 @@ Steps
   4. Re-run the R replication and require Python and R to agree.
   5. Check that the paper's results (estimation window in config/pipeline.json) did not change.
   6. Rebuild the standalone dashboard (dashboard/Nigeria_Election_Macro_Monitor.html).
-  7. Write data/results/update_report.md and a log in logs/.
+  7. Publish changed files to the online dashboard (scripts/publish_dashboard.py, via Claude Code headless).
+  8. Write data/results/update_report.md and a log in logs/.
+A change to a hand-compiled file in data/raw/manual/ also triggers a rebuild.
 
 Exit code 0 = success or nothing new; 1 = a step failed (see the log).
 """
@@ -37,6 +40,16 @@ STAMP = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
 LOG = LOG_DIR / f"pipeline_{STAMP}.log"
 DOWNLOAD_LOG = ROOT / "data" / "raw" / "cbn" / "_download_log.csv"
 PAPER_RESULTS = ["window_summary.csv", "table5_counterfactual.csv", "event_paths.csv"]
+MANUAL_DIR = ROOT / "data" / "raw" / "manual"
+MANUAL_FINGERPRINT = ROOT / "data" / "results" / "_manual_sources.sha"
+
+
+def manual_fingerprint() -> str:
+    h = hashlib.sha256()
+    for f in sorted(MANUAL_DIR.glob("*")):
+        if f.is_file():
+            h.update(f.name.encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:16]
 
 
 def say(msg: str) -> None:
@@ -83,6 +96,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--force", action="store_true", help="rebuild even if no source changed")
     ap.add_argument("--commit", action="store_true", help="git-commit updated data and dashboard")
+    ap.add_argument("--no-publish", action="store_true", help="do not update the online dashboard")
     args = ap.parse_args()
     py = sys.executable
     say(f"Pipeline start. Estimation window {CFG['estimation_start']}..{CFG['estimation_end']}; log {LOG.name}")
@@ -91,6 +105,9 @@ def main() -> None:
     run("Download CBN sources", [py, "scripts/python/01_fetch_cbn.py"])
     after = checksums()
     changed = sorted(f for f in after if before.get(f) != after[f])
+    manual_now = manual_fingerprint()
+    if not MANUAL_FINGERPRINT.exists() or MANUAL_FINGERPRINT.read_text().strip() != manual_now:
+        changed.append("data/raw/manual (hand-compiled files)")
     if changed:
         say("Changed sources: " + ", ".join(changed))
     else:
@@ -134,6 +151,19 @@ def main() -> None:
         say("Paper results unchanged.")
 
     run("Build standalone dashboard", [py, "scripts/docs/build_standalone_html.py"])
+    MANUAL_FINGERPRINT.write_text(manual_now)
+
+    if args.no_publish:
+        say("Online dashboard not updated (--no-publish).")
+    else:
+        say("-> Publish to the online dashboard")
+        r = subprocess.run([py, "scripts/publish_dashboard.py"], cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(r.stdout + r.stderr + "\n")
+        say(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "Publish step gave no output.")
+        if r.returncode != 0:
+            say("WARNING: online dashboard not updated; the standalone file is. It will be retried on the next run.")
 
     # ---------------------------------------------------------------- report
     P = pd.read_csv(ROOT / "data" / "processed" / "panel_monthly.csv", parse_dates=["date"], index_col="date")
