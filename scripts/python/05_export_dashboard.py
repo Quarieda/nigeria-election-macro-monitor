@@ -34,7 +34,8 @@ BASE_K = -7
 EST = S.loc[CFG["estimation_start"] + "-01":CFG["estimation_end"] + "-01"]
 votes = EST.index[EST.election_month == 1]
 gap = lambda t: min(abs((t.year - d.year) * 12 + t.month - d.month) for d in votes)
-EXTRA_EVENTS = {"ibl": ("interbank_net_bal", "level")} if "interbank_net_bal" in S.columns else {}
+EXTRA_EVENTS = {k: v for k, v in {"ibl": ("interbank_net_bal", "level"), "res": ("ext_reserves", "logpct")}.items()
+                if v[0] in S.columns}
 ev_rows = []
 for key, (col, how) in EXTRA_EVENTS.items():
     s = EST[col].dropna()

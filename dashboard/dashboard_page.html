@@ -190,7 +190,7 @@
       </article>
       <article class="em-card" id="w-ibl">
         <div class="em-card-top">
-          <div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Closing net balance of banks at the CBN, monthly average. Change in naira billion. Daily data start in June 2010, so past cycles are 2011–2023.</p></div>
+          <div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Banks' net balance at the CBN, monthly average. Change in naira billion. Daily CBN data start in November 2009, so past cycles are 2011–2023.</p></div>
           <span class="em-chip" data-draw="wchip" data-var="ibl" data-source="watch_now">—</span>
         </div>
         <div class="em-figs">
@@ -198,6 +198,22 @@
           <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="nor">—</span></div>
         </div>
         <div class="em-chart" data-draw="watch" data-var="ibl" data-source="watch events">—</div>
+      </article>
+      <article class="em-card" id="w-res">
+        <div class="em-card-top">
+          <div><h2 class="em-h">External reserves</h2><p class="em-note">Gross external reserves, end of month. Change in percent; above zero means reserves rose, a buffer against pressure on the naira.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="res" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="res" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="res" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="res" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="res" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="res" data-source="watch_now" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="res" data-source="watch events">—</div>
+      </article>
+      <article class="em-card" id="w-fiscal">
+        <h2 class="em-h">Fiscal injection cannot be tracked yet</h2>
+        <div class="em-gap"><span class="em-dot" aria-hidden="true"></span>
+          <p class="em-note">Monthly FGN fiscal data have not been published since December 2024, so the 2027 run-up in recurrent spending is not visible here. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times. It is the indicator most likely to move first; a 2027 card can be added once releases resume.</p></div>
       </article>
     </div>
     <ul class="em-legend" aria-label="Chart key">
@@ -208,7 +224,7 @@
       <li><span class="em-sw win"></span>Election window</li>
     </ul>
 
-    <div class="em-grid">
+    <div class="em-stack">
       <article class="em-card" id="w-ahead">
         <div><h2 class="em-h">What past cycles suggest for February–July 2027</h2>
           <p class="em-note">Average change over the six months after the vote in 2003–2023, against normal times over the same span. This is where past cycles carried the most pressure.</p></div>
@@ -218,11 +234,6 @@
             <tbody data-draw="ahead" data-source="windows"></tbody>
           </table>
         </div>
-      </article>
-      <article class="em-card" id="w-fiscal">
-        <h2 class="em-h">Fiscal injection cannot be tracked yet</h2>
-        <div class="em-gap"><span class="em-dot" aria-hidden="true"></span>
-          <p class="em-note">Monthly FGN fiscal data have not been published since December 2024, so the 2027 run-up in recurrent spending is not visible here. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times. It is the indicator most likely to move first; a 2027 card can be added once releases resume.</p></div>
       </article>
     </div>
   </section>
@@ -454,9 +465,9 @@
         <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
       <article class="em-card" id="h-lii"><div><h2 class="em-h">Liquidity Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
-      <article class="em-card" id="h-reserves"><div><h2 class="em-h">External reserves</h2><p class="em-note">Gross external reserves, US$ billion. Hand-compiled series; latest month <b data-draw="lastof" data-col="ext_reserves" data-source="history">—</b>.</p></div>
+      <article class="em-card" id="h-reserves"><div><h2 class="em-h">External reserves</h2><p class="em-note">Gross external reserves at the end of each month, US$ billion. CBN daily data from April 2006; latest month <b data-draw="lastof" data-col="ext_reserves" data-source="history">—</b>.</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="ext_reserves" data-div="1000" data-fmt="lvlusdbn" data-source="history next_vote">—</div></article>
-      <article class="em-card" id="h-ibl"><div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Closing net balance of banks at the CBN, monthly average of daily values, naira billion. From June 2010.</p></div>
+      <article class="em-card" id="h-ibl"><div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Banks' net balance at the CBN, monthly average of daily values, naira billion. CBN data from November 2009.</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="interbank_net_bal" data-fmt="lvlbn" data-source="history next_vote">—</div></article>
     </div>
   </section>
@@ -554,9 +565,10 @@
 <script>
   /* ---------- shared helpers (on window: scripts run in their own scope) ---------- */
   const EM = (window.EM = window.EM || {});
-  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection', ibl: 'Interbank liquidity' };
+  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection', ibl: 'Interbank liquidity', res: 'External reserves' };
   EM.SEG = { build_up: 'run-up', after_vote: 'after the vote' };
-  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd', ibl: 'bn' };
+  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd', ibl: 'bn', res: 'pct' };
+  EM.EASING_UP = { res: true }; /* a rise in these means less pressure, not more */
   EM.rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   EM.failed = (id) => ['error', 'missing'].includes(dash.data(id).status);
   EM.num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
@@ -670,7 +682,7 @@
     inputs: ['watch', 'events'],
     title: '2027 cycle against past cycles',
     description: 'For each indicator, the latest 2027 change since k = -7 compared with past cycles and normal times at the same month.',
-    fn: (watch, events) => ['inflation', 'fx', 'fii', 'lii', 'ibl'].flatMap((v) => {
+    fn: (watch, events) => ['inflation', 'fx', 'fii', 'lii', 'ibl', 'res'].flatMap((v) => {
       const w = watch.filter((r) => r.variable === v && r.value !== '' && r.value !== null).sort((a, b) => +a.k - +b.k);
       if (!w.length) return [];
       const last = w[w.length - 1], k = +last.k, val = +last.value;
@@ -679,7 +691,8 @@
       const lo = Math.min(...past), hi = Math.max(...past);
       const status = val > hi ? 'above' : val < lo ? 'below' : 'within';
       return [{ variable: v, k, date: last.date, value: val, avg: at('Election average'), min: lo, max: hi,
-        normal: at('Normal times'), status, tone: status === 'above' ? 'pressure' : status === 'below' ? 'easing' : 'neutral',
+        normal: at('Normal times'), status,
+        tone: status === 'within' ? 'neutral' : (status === 'above') !== !!EM.EASING_UP[v] ? 'pressure' : 'easing',
         rank: 1 + past.filter((x) => x > val).length, of: past.length + 1 }];
     }),
   });
@@ -901,10 +914,10 @@
     const desc = (r, up, down) => `${r.value >= 0 ? up : down} ${EM.fmtVal(Math.abs(r.value), EM.UNIT[r.variable]).replace('+', '')}`;
     if (by.inflation) parts.push(`inflation has ${desc(by.inflation, 'risen', 'fallen')} (past cycles averaged ${EM.fmtVal(by.inflation.avg, 'pp')} by this point)`);
     if (by.fx) parts.push(`the naira has ${by.fx.value >= 0 ? 'weakened' : 'strengthened'} ${d3.format('.1f')(Math.abs(by.fx.value))}% against the dollar (past average ${EM.fmtVal(by.fx.avg, 'pct')})`);
-    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher', ibl: 'interbank liquidity is higher' };
-    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower', ibl: 'interbank liquidity is lower' };
-    const above = rows.filter((r) => r.status === 'above').map((r) => HI[r.variable]);
-    const below = rows.filter((r) => r.status === 'below').map((r) => LO[r.variable]);
+    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher', ibl: 'interbank liquidity is higher', res: 'reserves have grown more' };
+    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower', ibl: 'interbank liquidity is lower', res: 'reserves have grown less' };
+    const above = rows.filter((r) => r.tone === 'pressure').map((r) => (r.status === 'above' ? HI : LO)[r.variable]);
+    const below = rows.filter((r) => r.tone === 'easing').map((r) => (r.status === 'above' ? HI : LO)[r.variable]);
     const list = (a) => a.join(' and ').replace(/^./, (c) => c.toUpperCase());
     let tail = '';
     if (above.length) tail = ` ${list(above)} than at this point in any past cycle.`;
