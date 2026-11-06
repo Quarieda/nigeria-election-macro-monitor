@@ -4,9 +4,8 @@
   "estimation_end": "2024-12",
   "monitor_start": "2000-01",
   "bootstrap_reps": 500,
-  "next_vote": "2027-01",
-  "next_vote_label": "16 January 2027",
-  "_next_vote_comment": "Month of the next presidential and National Assembly vote (INEC revised timetable: 16 January 2027). Drives the 2027 election watch; update if INEC moves the date.",
+  "next_vote_date": "2027-01-16",
+  "_next_vote_comment": "Date of the next presidential and National Assembly vote (INEC revised timetable: 16 January 2027). Its month is k = 0 in the election watch; update if INEC moves the date.",
   "rscript": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
   "max_r_python_difference": 0.001
 }

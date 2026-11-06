@@ -39,7 +39,8 @@ import json
 import numpy as np
 
 CFG = json.loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
-vote = pd.Timestamp(CFG["next_vote"] + "-01")
+vote_date = pd.Timestamp(CFG["next_vote_date"])
+vote = vote_date.to_period("M").to_timestamp()
 S = P.set_index("date")
 WATCH = {"inflation": ("inflation_yoy", "level"), "fx": ("fx_ngn_usd", "logpct"),
          "fii": ("FII", "level"), "lii": ("LII", "level")}
@@ -57,7 +58,7 @@ for key, (col, how) in WATCH.items():
         watch.append({"variable": key, "k": k, "date": t.strftime("%Y-%m-%d"),
                       "value": 100 * np.log(b / a) if how == "logpct" else b - a})
 pd.DataFrame(watch, columns=["variable", "k", "date", "value"]).round(4).to_csv(OUT / "watch_next.csv", index=False)
-pd.DataFrame({"vote_month": [vote.strftime("%Y-%m-%d")], "label": [CFG.get("next_vote_label", vote.strftime("%B %Y"))],
+pd.DataFrame({"vote_month": [vote.strftime("%Y-%m-%d")], "vote_date": [vote_date.strftime("%Y-%m-%d")],
               "cycle": [str(vote.year)]}).to_csv(OUT / "next_vote.csv", index=False)
 
 for f in sorted(OUT.glob("*.csv")):

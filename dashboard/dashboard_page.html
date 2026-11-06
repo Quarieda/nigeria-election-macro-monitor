@@ -1,17 +1,36 @@
 <meta name="dash-one-writer">
 <style>
-  /* Layout: masthead + lede, tab rail, then 2x2 signal cards; every other page is a stack of cards. */
-  .em { --em-window: color-mix(in srgb, var(--color-warn) 9%, transparent); display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  /* Layout: masthead + lede, tab rail, then card grids; the 2027 watch opens the page.
+     Light, airy palette on purpose (the user asked for a white, see-through look): the page keeps this
+     palette in every host theme, so all colour tokens are redefined here on .em. */
+  .em {
+    color-scheme: light;
+    --color-bg: #ffffff; --color-panel: rgba(255, 255, 255, .66); --color-fg: #17201c; --color-fg-muted: #5c6862;
+    --color-border-line: rgba(23, 40, 32, .09); --color-ok: #1f7a4c; --color-warn: #b5570f; --color-bad: #b42318;
+    --em-c0: #2a6f9e; --em-c1: #b8327a; --em-now: #0a7a4b;
+    --cds-chart-muted: #9aa39e; --cds-chart-grid: rgba(23, 40, 32, .06); --cds-chart-axis: rgba(23, 40, 32, .28); --cds-chart-reference: #8a938e;
+    --cds-surface-popover: rgba(255, 255, 255, .96); --cds-border: rgba(23, 40, 32, .12); --cds-shadow-popover: 0 6px 20px rgba(20, 40, 30, .10);
+    --cds-text-secondary: #5c6862;
+    --em-window: rgba(181, 87, 15, .06);
+    --em-shadow: 0 1px 2px rgba(20, 40, 30, .03), 0 8px 28px rgba(20, 40, 30, .045);
+    display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg);
+    background:
+      radial-gradient(48rem 26rem at 0% 0%, rgba(10, 122, 75, .055), transparent 70%),
+      radial-gradient(44rem 26rem at 100% 0%, rgba(42, 111, 158, .05), transparent 70%),
+      var(--color-bg);
+    border-radius: 14px; padding: clamp(1rem, 3vw, 2rem);
+  }
   .em-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 62rem; }
   .em-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
   .em-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.15; text-wrap: balance; }
   .em-lede { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 68ch; color: var(--color-fg); }
   .em .em-lede b, .em .em-num b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  .em-rail { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
-  .em-tab { appearance: none; border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
-  .em-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--em-c0, var(--color-fg)); font-weight: var(--cds-font-weight-medium); }
+  .em-rail { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(23, 40, 32, .045); border: 1px solid var(--color-border-line); overflow-x: auto; scrollbar-width: none; align-self: flex-start; max-width: 100%; }
+  .em-tab { appearance: none; border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-xs) var(--cds-pad-md); border-radius: 7px; cursor: pointer; white-space: nowrap; }
+  .em-tab[aria-selected="true"] { color: var(--color-fg); background: #ffffff; box-shadow: 0 1px 3px rgba(20, 40, 30, .12); font-weight: var(--cds-font-weight-medium); }
   .em-tab:hover { color: var(--color-fg); }
+  .em-tab .em-live { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: var(--em-now); margin-right: .4rem; vertical-align: .08em; }
   .em-tab:focus-visible, .em-pill:focus-visible, .em-select:focus-visible { outline: 2px solid var(--em-c0, var(--color-fg)); outline-offset: 2px; }
 
   .em-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
@@ -23,7 +42,19 @@
   .em-select { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); }
 
   .em-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--cds-gap-md); }
-  .em-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .em-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--cds-gap-md); }
+  .em-card { background: var(--color-panel); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--color-border-line); border-radius: 12px; box-shadow: var(--em-shadow); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+
+  /* 2027 watch */
+  .em-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); padding: var(--cds-pad-md) var(--cds-pad-lg); border-radius: 12px; border: 1px solid rgba(10, 122, 75, .16); background: rgba(10, 122, 75, .045); }
+  .em-strip > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .em-strip-k { font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .06em; color: var(--color-fg-muted); }
+  .em-strip-v { font-family: var(--font-anthropic-serif); font-size: 1.3rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .em-strip-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .em-big.em-now { color: var(--em-now); }
+  .em-sw.now { border-top: 3px solid var(--em-now); }
+  .em-gap { display: flex; gap: var(--cds-gap-sm); align-items: flex-start; }
+  .em-gap .em-dot { background: var(--cds-chart-muted); margin-top: .45rem; flex: none; }
   .em-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); flex-wrap: wrap; }
   .em-h { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
   .em-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; max-width: 70ch; }
@@ -92,19 +123,93 @@
   <header class="em-head" id="top">
     <p class="em-eyebrow">Election-cycle macro surveillance · Nigeria · model estimated on monthly data, 2000–2024</p>
     <h1 class="em-title">Nigeria Election Macro Monitor</h1>
+    <p class="em-lede" data-draw="watchlede" data-source="watch_now next_vote">—</p>
     <p class="em-lede">Across the six general elections from 2003 to 2023, measured against normal times, the six months after the vote bring inflation of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=inflation&amp;segment=after_vote&amp;cycle=All" data-fmt="pp">—</b>, a naira move of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fx&amp;segment=after_vote&amp;cycle=All" data-fmt="pct">—</b> per dollar, fiscal injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b> and liquidity injection of <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=lii&amp;segment=after_vote&amp;cycle=All" data-fmt="sd">—</b>. In the run-up itself, fiscal injection is the indicator that moves ahead of the vote.</p>
   </header>
 
   <nav class="em-rail" aria-label="Pages">
-    <button class="em-tab" type="button" data-page="window" aria-selected="true">Election window</button>
+    <button class="em-tab" type="button" data-page="watch" aria-selected="true"><span class="em-live" aria-hidden="true"></span>2027 watch</button>
+    <button class="em-tab" type="button" data-page="window" aria-selected="false">Election window</button>
     <button class="em-tab" type="button" data-page="cycles" aria-selected="false">Cycle by cycle</button>
     <button class="em-tab" type="button" data-page="history" aria-selected="false">History and latest data</button>
     <button class="em-tab" type="button" data-page="model" aria-selected="false">Model counterfactual</button>
     <button class="em-tab" type="button" data-page="method" aria-selected="false">Method and data</button>
   </nav>
 
+  <!-- ===================================================== 2027 watch -->
+  <section class="em-page" id="watch">
+    <div class="em-strip" data-draw="watchstrip" data-source="next_vote watch">
+      <div><span class="em-strip-k">Presidential vote</span><span class="em-strip-v" data-k="vote">—</span><span class="em-strip-s">INEC revised timetable; governorship polls 6 Feb 2027</span></div>
+      <div><span class="em-strip-k">Days to the vote</span><span class="em-strip-v" data-k="days">—</span><span class="em-strip-s" data-k="today">—</span></div>
+      <div><span class="em-strip-k">Latest data</span><span class="em-strip-v" data-k="latest">—</span><span class="em-strip-s" data-k="pos">—</span></div>
+      <div><span class="em-strip-k">Election window</span><span class="em-strip-v" data-k="win">—</span><span class="em-strip-s">Six months before the vote to two after</span></div>
+    </div>
+    <p class="em-note">Each 2027 line is the change since <span data-draw="watchbase" data-source="next_vote">—</span>, seven months before the vote, measured the same way as the past cycles behind it. Comparisons use the latest month each series has reached.</p>
+
+    <div class="em-grid3">
+      <article class="em-card" id="w-inflation">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year. Change in percentage points.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="inflation" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs" data-draw="wfigs" data-var="inflation" data-source="watch_now">
+          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="inflation" data-source="watch events">—</div>
+      </article>
+      <article class="em-card" id="w-fx">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Exchange rate</h2><p class="em-note">Naira per US dollar. Change in percent; above zero means the naira weakened.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="fx" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs" data-draw="wfigs" data-var="fx" data-source="watch_now">
+          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="fx" data-source="watch events">—</div>
+      </article>
+      <article class="em-card" id="w-lii">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Liquidity injection</h2><p class="em-note">Liquidity Injection Index. Change in standard deviations.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="lii" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs" data-draw="wfigs" data-var="lii" data-source="watch_now">
+          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="lii" data-source="watch events">—</div>
+      </article>
+    </div>
+    <ul class="em-legend" aria-label="Chart key">
+      <li><span class="em-sw now"></span>2027 cycle</li>
+      <li><span class="em-sw c0"></span>Average of 2003–2023 cycles</li>
+      <li><span class="em-sw band"></span>Range across past cycles</li>
+      <li><span class="em-sw muted"></span>Normal times</li>
+      <li><span class="em-sw win"></span>Election window</li>
+    </ul>
+
+    <div class="em-grid">
+      <article class="em-card" id="w-ahead">
+        <div><h2 class="em-h">What past cycles suggest for February–July 2027</h2>
+          <p class="em-note">Average change over the six months after the vote in 2003–2023, against normal times over the same span. This is where past cycles carried the most pressure.</p></div>
+        <div class="em-table-wrap">
+          <table class="em-table" id="w-ahead-table">
+            <thead><tr><th scope="col">Indicator</th><th scope="col">Past elections</th><th scope="col">Normal times</th><th scope="col">Cycles above normal</th></tr></thead>
+            <tbody data-draw="ahead" data-source="windows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="em-card" id="w-fiscal">
+        <h2 class="em-h">Fiscal injection cannot be tracked yet</h2>
+        <div class="em-gap"><span class="em-dot" aria-hidden="true"></span>
+          <p class="em-note">Monthly FGN fiscal data have not been published since December 2024, so the 2027 run-up in recurrent spending is not visible here. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times. It is the indicator most likely to move first; a 2027 card can be added once releases resume.</p></div>
+      </article>
+    </div>
+  </section>
+
   <!-- ===================================================== Election window -->
-  <section class="em-page" id="window">
+  <section class="em-page" id="window" hidden>
     <div class="em-toolbar">
       <span class="em-toolbar-label">Highlight a cycle</span>
       <div class="em-pills" role="group" aria-label="Election cycle">
@@ -338,7 +443,7 @@
     }
   };
   EM.tick = () => null; /* null: the frame picks a precision from the tick step */
-  EM.color = (i) => dash.colors[i % dash.colors.length];
+  EM.color = (i) => ['var(--em-c0)', 'var(--em-c1)', 'var(--em-now)'][i] || dash.colors[i % dash.colors.length];
   EM.reset = (el) => { el.replaceChildren(); };
   EM.placeholder = (el, ids) => {
     el.replaceChildren();
@@ -431,7 +536,6 @@
 <script>
   /* ---------- controls: tabs, cycle, response mode, counterfactual indicator ---------- */
   (() => {
-    document.querySelectorAll('.em').forEach((e) => dash.colors.slice(0, 2).forEach((c, i) => e.style.setProperty('--em-c' + i, c)));
     const show = (id) => {
       document.querySelectorAll('.em-page').forEach((s) => { s.hidden = s.id !== id; });
       document.querySelectorAll('.em-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.page === id ? 'true' : 'false'));
