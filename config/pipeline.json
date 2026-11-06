@@ -5,6 +5,9 @@
   "monitor_start": "2000-01",
   "bootstrap_reps": 500,
   "next_vote_date": "2027-01-16",
+  "projection_months_after_vote": 6,
+  "post_vote_months": 6,
+  "_post_vote_comment": "Test specification (prepost): POST = 1 in the post_vote_months after each vote. Six months fitted best of 3, 6, 9 and 12 (AIC and BIC).",
   "_next_vote_comment": "Date of the next presidential and National Assembly vote (INEC revised timetable: 16 January 2027). Its month is k = 0 in the election watch; update if INEC moves the date.",
   "rscript": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
   "max_r_python_difference": 0.001
