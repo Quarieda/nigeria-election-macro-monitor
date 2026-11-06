@@ -16,5 +16,7 @@ https://claude.ai/artifact/J4EiDXyJR5WvQ7PThMMmbM.
    with that `if_version`.
 4. If the manifest has `share_page`, republish the shareable copy: Artifact tool, action `publish`, `url` and
    `file_path` from `share_page` (this keeps its link).
+4b. Refresh the public web page: run `powershell -ExecutionPolicy Bypass -File scripts\publish_github_pages.ps1`
+   (public link https://quarieda.github.io/nigeria-election-macro-monitor/; it says so if already up to date).
 5. When every upload and update succeeded, run `python scripts/publish_dashboard.py --mark-published`.
 6. Tell the user in two or three lines what was updated (which datasets, the latest month of data) and anything that failed.
