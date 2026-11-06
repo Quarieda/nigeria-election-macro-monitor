@@ -6,16 +6,18 @@
 python scripts/run_pipeline.py            # download; rebuild only if a source changed
 python scripts/run_pipeline.py --force    # rebuild even if nothing changed
 python scripts/run_pipeline.py --commit   # also commit the updated files to git
+python scripts/run_pipeline.py --no-publish  # skip preparing the online dashboard update
 ```
 
 Each run:
 1. Downloads every CBN source.
-2. Compares file checksums with the previous run (`data/raw/cbn/_download_log.csv`) and stops if nothing changed.
+2. Compares file checksums with the previous run (`data/raw/cbn/_download_log.csv`) and the hand-compiled files in `data/raw/manual/`, and stops if nothing changed.
 3. Rebuilds the cleaned series, the monthly panel, the Python analysis and the dashboard data.
 4. Re-runs the R replication and stops with an error if R and Python disagree.
 5. Checks whether the paper's results moved; if they did, it rebuilds `docs/Sketch_revised_sections_5-8.docx`.
-6. Rebuilds `dashboard/Nigeria_Election_Macro_Monitor.html`.
-7. Writes `data/results/update_report.md` (what changed, latest month of each series) and a log in `logs/`.
+6. Rebuilds `dashboard/Nigeria_Election_Macro_Monitor.html` and the projections (Python and Bayesian R, about 12 minutes).
+7. Lists the files the online dashboard needs (`logs/publish_manifest.json`); upload them with `/publish-dashboard` in Claude Code.
+8. Writes `data/results/update_report.md` (what changed, latest month of each series) and a log in `logs/`.
 
 ## Weekly schedule (Windows Task Scheduler)
 
@@ -33,7 +35,10 @@ Weekly suits the release calendar:
 | CPI inflation, M2/M3, policy rate | Monthly (about 4–8 weeks after month end) | As published |
 | Quarterly Statistical Bulletin | Quarterly | Latest edition found automatically |
 | Annual Statistical Bulletin | Yearly | Latest edition found automatically |
+| External reserves | Daily (CBN API) | End-of-month value |
+| Interbank liquidity (banks' balance at the CBN) | Daily (CBN API) | Monthly average; gaps filled from the hand-compiled workbook |
 | Monthly FGN finances, FAAC | Not published by CBN after December 2024 | Picked up automatically if CBN resumes the table |
+| ASI, FAAC shared (OAGF), GDP (NBS) | Hand-compiled | Update `data/raw/manual/panel_monthly_updated_v3_update.csv`; the next run picks it up |
 
 The panel always ends at the **last complete month**, so a partial month of daily or weekly data never enters a monthly average or sum.
 
@@ -54,6 +59,6 @@ The panel always ends at the **last complete month**, so a partial month of dail
 
 ## Manual items
 
-- `data/raw/manual/election_dates.csv`: add the 2027 vote dates once INEC confirms them.
-- The hosted dashboard on claude.ai does not update itself; ask Claude to republish it after a run. The standalone HTML file updates automatically.
+- `data/raw/manual/election_dates.csv` and `next_vote_date` in `config/pipeline.json`: change them if INEC moves the vote (currently 16 January 2027).
+- **Online dashboard:** uploading needs your approval each time, so an unattended run cannot finish it. After a run, type `/publish-dashboard` in Claude Code; it uploads only the files that changed. The standalone HTML file updates automatically.
 - If CBN renames a bulletin table (for example the CPI sheet `C1.1b`), the run stops with an error naming the missing sheet.

@@ -12,7 +12,7 @@ Steps
   4. Re-run the R replication and require Python and R to agree.
   5. Check that the paper's results (estimation window in config/pipeline.json) did not change.
   6. Rebuild the standalone dashboard (dashboard/Nigeria_Election_Macro_Monitor.html).
-  7. Publish changed files to the online dashboard (scripts/publish_dashboard.py, via Claude Code headless).
+  7. List the files the online dashboard needs (scripts/publish_dashboard.py); upload them with /publish-dashboard.
   8. Write data/results/update_report.md and a log in logs/.
 A change to a hand-compiled file in data/raw/manual/ also triggers a rebuild.
 
@@ -156,14 +156,14 @@ def main() -> None:
     if args.no_publish:
         say("Online dashboard not updated (--no-publish).")
     else:
-        say("-> Publish to the online dashboard")
+        say("-> Prepare the online dashboard update")
         r = subprocess.run([py, "scripts/publish_dashboard.py"], cwd=ROOT, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         with open(LOG, "a", encoding="utf-8") as f:
             f.write(r.stdout + r.stderr + "\n")
         say(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "Publish step gave no output.")
         if r.returncode != 0:
-            say("WARNING: online dashboard not updated; the standalone file is. It will be retried on the next run.")
+            say("WARNING: could not prepare the online dashboard update; see the log.")
 
     # ---------------------------------------------------------------- report
     P = pd.read_csv(ROOT / "data" / "processed" / "panel_monthly.csv", parse_dates=["date"], index_col="date")

@@ -1,0 +1,14 @@
+{
+ "history_monthly.csv": "7d04f57bd15a752d9bc04c0fb3b73e377aedc6ecbb5f89e29d96dd2f680ef3ee",
+ "event_paths.csv": "77c33320f7bd96ff51ea84414319a19eba87fb5903b467ef2e345ef3fcefab9c",
+ "window_summary.csv": "696d4e56aa1db84e748c362acbc5cf0e12412bcbefcf72641fe71d5d7885a1d4",
+ "varx_irf.csv": "7bd0f56dc54ec214bf71963f5edfdd11945ce7765978be0263163ccbb0b4c91a",
+ "counterfactual_paths.csv": "95a759c7b7638478b1eb1af2262f66f497bc1407db03f57eff5be9c4ef95be10",
+ "counterfactual_table.csv": "4935bd9dece272dce52e76085e7bddfb52ec1533e6689301cdf883006cfeeb77",
+ "elections.csv": "9d345cd0fa12cc9a7ae139794c133f47ac3ff8b904c622d182108025ae2e9acf",
+ "watch_next.csv": "8d88cb65f8bab04a03bf005972d81300d6e58c1da545d8b1b9b53a9a1f58da6e",
+ "next_vote.csv": "05a31878169c12970c3548b5379ac0f908eb6e77d564390d6b813d7a0a142585",
+ "projection.csv": "c7168b9e2a8c29d9cc55e1f1ab48a1440c5ae7663dd799b0087821dfb037ea80",
+ "projection_bayes.csv": "e4ee5b8e51ff735ae052f219fa0e6373f343f97953af592545b58e1d75383725",
+ "page": "18a5ccf2b434d87a17649a0b704f98549a425e830ce3d72b2708c3d45d0b880a"
+}

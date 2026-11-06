@@ -1,9 +1,13 @@
 """Publish the rebuilt dashboard data to the online dashboard (claude.ai Dashboard artifact), unattended.
 
 Called by run_pipeline.py after a rebuild, or by hand:
-    python scripts/publish_dashboard.py                 # publish whatever changed since the last publish
-    python scripts/publish_dashboard.py --dry-run       # only list what would be published
-    python scripts/publish_dashboard.py --mark-published  # record the current files as published (no upload)
+    python scripts/publish_dashboard.py                   # list what changed and write logs/publish_manifest.json
+    python scripts/publish_dashboard.py --mark-published  # record the current files as published (after uploading)
+    python scripts/publish_dashboard.py --headless        # try to publish unattended with Claude Code (see below)
+
+Uploading to the online dashboard needs the owner's approval for each upload, so an unattended run cannot finish it
+(tested 6 Nov 2026: the uploads were refused). The weekly job therefore prepares the manifest, and the owner runs
+/publish-dashboard in Claude Code, which uploads the listed files after approval and then calls --mark-published.
 
 How it works
 1. Compares each dashboard data file (data/results/dashboard/*.csv) and the page (dashboard/dashboard_page.html)
@@ -70,7 +74,8 @@ def current() -> dict[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="same as the default: prepare only")
+    ap.add_argument("--headless", action="store_true", help="try to publish unattended with claude -p")
     ap.add_argument("--mark-published", action="store_true")
     args = ap.parse_args()
 
@@ -97,7 +102,8 @@ def main() -> int:
     mpath = LOGS / "publish_manifest.json"
     mpath.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print("To publish:", ", ".join(changed) or "-", "| page:", "yes" if page_changed else "no")
-    if args.dry_run:
+    if not args.headless:
+        print(f"Online dashboard has {len(changed) + page_changed} pending update(s): run /publish-dashboard in Claude Code.")
         return 0
 
     claude = shutil.which("claude")
