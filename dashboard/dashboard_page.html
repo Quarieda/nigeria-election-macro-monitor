@@ -146,7 +146,7 @@
     </div>
     <p class="em-note">Each 2027 line is the change since <span data-draw="watchbase" data-source="next_vote">—</span>, seven months before the vote, measured the same way as the past cycles behind it. Comparisons use the latest month each series has reached.</p>
 
-    <div class="em-grid3">
+    <div class="em-grid">
       <article class="em-card" id="w-inflation">
         <div class="em-card-top">
           <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year. Change in percentage points.</p></div>
@@ -180,10 +180,21 @@
         </div>
         <div class="em-chart" data-draw="watch" data-var="lii" data-source="watch events">—</div>
       </article>
+      <article class="em-card" id="w-ibl">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Closing net balance of banks at the CBN, monthly average. Change in naira billion. Daily data start in June 2010, so past cycles are 2011–2023.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="ibl" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="ibl" data-source="watch_now" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="ibl" data-source="watch events">—</div>
+      </article>
     </div>
     <ul class="em-legend" aria-label="Chart key">
       <li><span class="em-sw now"></span>2027 cycle</li>
-      <li><span class="em-sw c0"></span>Average of 2003–2023 cycles</li>
+      <li><span class="em-sw c0"></span>Average of past cycles</li>
       <li><span class="em-sw band"></span>Range across past cycles</li>
       <li><span class="em-sw muted"></span>Normal times</li>
       <li><span class="em-sw win"></span>Election window</li>
@@ -327,6 +338,10 @@
         <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
       <article class="em-card" id="h-lii"><div><h2 class="em-h">Liquidity Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
         <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
+      <article class="em-card" id="h-reserves"><div><h2 class="em-h">External reserves</h2><p class="em-note">Gross external reserves, US$ billion. Hand-compiled series; latest month <b data-draw="lastof" data-col="ext_reserves" data-source="history">—</b>.</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="ext_reserves" data-div="1000" data-fmt="lvlusdbn" data-source="history next_vote">—</div></article>
+      <article class="em-card" id="h-ibl"><div><h2 class="em-h">Interbank liquidity</h2><p class="em-note">Closing net balance of banks at the CBN, monthly average of daily values, naira billion. From June 2010.</p></div>
+        <div class="em-chart em-short" data-draw="hist" data-col="interbank_net_bal" data-fmt="lvlbn" data-source="history next_vote">—</div></article>
     </div>
   </section>
 
@@ -423,9 +438,9 @@
 <script>
   /* ---------- shared helpers (on window: scripts run in their own scope) ---------- */
   const EM = (window.EM = window.EM || {});
-  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection' };
+  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection', ibl: 'Interbank liquidity' };
   EM.SEG = { build_up: 'run-up', after_vote: 'after the vote' };
-  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd' };
+  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd', ibl: 'bn' };
   EM.rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   EM.failed = (id) => ['error', 'missing'].includes(dash.data(id).status);
   EM.num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
@@ -439,6 +454,9 @@
       case 'int': return d3.format(',')(Math.round(n));
       case 'lvlpct': return d3.format('.1f')(n) + '%';
       case 'lvlsd': return d3.format('.2f')(n) + ' sd';
+      case 'bn': return (n < 0 ? '−' : '+') + '₦' + d3.format(',.0f')(Math.abs(n)) + 'bn';
+      case 'lvlbn': return (n < 0 ? '−' : '') + '₦' + d3.format(',.0f')(Math.abs(n)) + 'bn';
+      case 'lvlusdbn': return '$' + d3.format(',.1f')(n) + 'bn';
       default: return d3.format('.2f')(n);
     }
   };
@@ -536,11 +554,11 @@
     inputs: ['watch', 'events'],
     title: '2027 cycle against past cycles',
     description: 'For each indicator, the latest 2027 change since k = -7 compared with past cycles and normal times at the same month.',
-    fn: (watch, events) => ['inflation', 'fx', 'fii', 'lii'].flatMap((v) => {
+    fn: (watch, events) => ['inflation', 'fx', 'fii', 'lii', 'ibl'].flatMap((v) => {
       const w = watch.filter((r) => r.variable === v && r.value !== '' && r.value !== null).sort((a, b) => +a.k - +b.k);
       if (!w.length) return [];
       const last = w[w.length - 1], k = +last.k, val = +last.value;
-      const at = (s) => { const r = events.find((e) => e.variable === v && +e.k === k && e.series === s); return r ? +r.value : NaN; };
+      const at = (s) => { const r = events.find((e) => e.variable === v && +e.k === k && e.series === s); return r ? EM.num(r.value) : NaN; };
       const past = ['2003', '2007', '2011', '2015', '2019', '2023'].map(at).filter((x) => !Number.isNaN(x));
       const lo = Math.min(...past), hi = Math.max(...past);
       const status = val > hi ? 'above' : val < lo ? 'below' : 'within';
@@ -608,6 +626,11 @@
   dash.draw('latest', (el) => {
     const rows = EM.rows('history');
     el.textContent = rows && rows.length ? d3.utcFormat('%B %Y')(new Date(rows[rows.length - 1].date)) : '—';
+  });
+
+  dash.draw('lastof', (el) => {
+    const rows = EM.rows('history'); const r = rows && rows.filter((x) => x[el.dataset.col] !== '' && x[el.dataset.col] != null && !Number.isNaN(+x[el.dataset.col]));
+    el.textContent = r && r.length ? d3.utcFormat('%B %Y')(new Date(r[r.length - 1].date)) : '—';
   });
 
   dash.draw('modelend', (el) => {
@@ -753,8 +776,8 @@
     const desc = (r, up, down) => `${r.value >= 0 ? up : down} ${EM.fmtVal(Math.abs(r.value), EM.UNIT[r.variable]).replace('+', '')}`;
     if (by.inflation) parts.push(`inflation has ${desc(by.inflation, 'risen', 'fallen')} (past cycles averaged ${EM.fmtVal(by.inflation.avg, 'pp')} by this point)`);
     if (by.fx) parts.push(`the naira has ${by.fx.value >= 0 ? 'weakened' : 'strengthened'} ${d3.format('.1f')(Math.abs(by.fx.value))}% against the dollar (past average ${EM.fmtVal(by.fx.avg, 'pct')})`);
-    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher' };
-    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower' };
+    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher', ibl: 'interbank liquidity is higher' };
+    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower', ibl: 'interbank liquidity is lower' };
     const above = rows.filter((r) => r.status === 'above').map((r) => HI[r.variable]);
     const below = rows.filter((r) => r.status === 'below').map((r) => LO[r.variable]);
     const list = (a) => a.join(' and ').replace(/^./, (c) => c.toUpperCase());
@@ -855,7 +878,8 @@
     const rows = EM.rows('history');
     if (!rows) { EM.placeholder(el, ['history']); return; }
     const col = el.dataset.col, fmt = el.dataset.fmt;
-    const D = rows.map((r) => ({ t: new Date(r.date), y: EM.num(r[col]) })).filter((d) => !Number.isNaN(d.y));
+    const div = +(el.dataset.div || 1);
+    const D = rows.map((r) => ({ t: new Date(r.date), y: EM.num(r[col]) / div })).filter((d) => !Number.isNaN(d.y));
     const f = EM.frame(el, 170, d3.extent(D.map((d) => d.y).concat(0)), EM.tick(fmt === 'lvlsd' ? 'sd' : 'pp'), 4);
     const { svg, y, m, W, H } = f;
     const x = d3.scaleUtc(d3.extent(rows, (r) => new Date(r.date)), [m.l, W - m.r]); // shared axis across charts
