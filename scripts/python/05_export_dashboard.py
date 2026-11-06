@@ -33,5 +33,32 @@ for v in ["inflation", "fx", "fii", "lii"]:
     long.append(d)
 pd.concat(long).round(4).to_csv(OUT / "counterfactual_paths.csv", index=False)
 
+# Next-election watch: the current cycle measured exactly like event_paths.csv (change since k = -7,
+# log-percent for the naira, level change otherwise), using monitoring data up to the latest release.
+import json
+import numpy as np
+
+CFG = json.loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
+vote = pd.Timestamp(CFG["next_vote"] + "-01")
+S = P.set_index("date")
+WATCH = {"inflation": ("inflation_yoy", "level"), "fx": ("fx_ngn_usd", "logpct"),
+         "fii": ("FII", "level"), "lii": ("LII", "level")}
+watch = []
+for key, (col, how) in WATCH.items():
+    s = S[col].dropna()
+    t0 = vote + pd.DateOffset(months=-7)
+    if t0 not in s.index:
+        continue
+    for k in range(-12, 13):
+        t = vote + pd.DateOffset(months=k)
+        if t not in s.index:
+            continue
+        a, b = s[t0], s[t]
+        watch.append({"variable": key, "k": k, "date": t.strftime("%Y-%m-%d"),
+                      "value": 100 * np.log(b / a) if how == "logpct" else b - a})
+pd.DataFrame(watch, columns=["variable", "k", "date", "value"]).round(4).to_csv(OUT / "watch_next.csv", index=False)
+pd.DataFrame({"vote_month": [vote.strftime("%Y-%m-%d")], "label": [CFG.get("next_vote_label", vote.strftime("%B %Y"))],
+              "cycle": [str(vote.year)]}).to_csv(OUT / "next_vote.csv", index=False)
+
 for f in sorted(OUT.glob("*.csv")):
     print(f"{f.name:28s} {f.stat().st_size/1024:7.1f} KB")
