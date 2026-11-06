@@ -32,7 +32,7 @@ DATASETS = {
     "projection": "projection.csv",
     "projection_bayes": "projection_bayes.csv",
 }
-PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation", "spend": "1", "pmodel": "bsvars_sv"}
+PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation", "spend": "1", "pmodel": "bsvars_sv", "pspec": "paper"}
 
 
 def rows(name: str) -> list[dict]:

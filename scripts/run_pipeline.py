@@ -105,7 +105,8 @@ def main() -> None:
     run("Build monthly panel", [py, "scripts/python/03_build_panel.py"])
     run("Python analysis", [py, "scripts/python/04_election_analysis.py"])
     run("Export dashboard data", [py, "scripts/python/05_export_dashboard.py"])
-    run("Projection to the next vote", [py, "scripts/python/06_projection.py"])
+    run("Projection to the next vote (paper specification)", [py, "scripts/python/06_projection.py", "paper"])
+    run("Projection to the next vote (test: pre/post-vote indices)", [py, "scripts/python/06_projection.py", "prepost"])
 
     rscript = CFG.get("rscript", "Rscript")
     if Path(rscript).exists() or shutil.which(rscript):
@@ -117,7 +118,7 @@ def main() -> None:
             say("FAILED: R and Python disagree on:\n" + bad.to_string(index=False))
             sys.exit(1)
         say("R and Python agree on all point estimates.")
-        run("Bayesian projection (bsvars, bsvarSIGNs; about 6 minutes)", [rscript, "scripts/R/06_projection_bayesian.R"])
+        run("Bayesian projection (bsvars, bsvarSIGNs, two specifications; about 12 minutes)", [rscript, "scripts/R/06_projection_bayesian.R"])
     else:
         say(f"WARNING: R not found at {rscript}; replication skipped.")
 
