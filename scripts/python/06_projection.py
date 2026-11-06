@@ -115,6 +115,15 @@ mean, sd = mean.reshape(N, n), sd.reshape(N, n)
 b_esi = res.params.loc["ESI"].values
 M = [Psi[h] @ b_esi for h in range(N)]
 contrib = np.array([sum(M[j] * esi[t - j] for j in range(t + 1)) for t in range(N)])
+# Spending still ahead: for each variable, the contribution of ESI in months it has not been observed yet. The
+# dashboard's spending scenarios scale only this part (spending already made is in the observed data):
+#   path(l) = mean + (l - 1) * ahead;  the 'no election spending' reference is mean - contrib.
+ahead = np.zeros((N, n))
+for j, col in enumerate(ENDOG):
+    seen = [t for t in range(N) if pd.notna(obs.iloc[t][col])]
+    first = (seen[-1] + 1) if seen else 0
+    esi_ahead = np.where(np.arange(N) >= first, esi, 0.0)
+    ahead[:, j] = [sum(M[s][j] * esi_ahead[t - s] for s in range(t + 1)) for t in range(N)]
 
 # ---------------------------------------------------------------- 5. output
 fx = P["fx_ngn_usd"]
@@ -123,9 +132,9 @@ out = pd.DataFrame({
     "k": [k_of(t) for t in months],
     "esi": esi,
     "infl_obs": obs.inflation_yoy.values,
-    "infl_mean": mean[:, 0], "infl_sd": sd[:, 0], "infl_contrib": contrib[:, 0],
+    "infl_mean": mean[:, 0], "infl_sd": sd[:, 0], "infl_contrib": contrib[:, 0], "infl_ahead": ahead[:, 0],
     "dep_obs": obs.fx_depreciation_yoy.values,
-    "dep_mean": mean[:, 1], "dep_sd": sd[:, 1], "dep_contrib": contrib[:, 1],
+    "dep_mean": mean[:, 1], "dep_sd": sd[:, 1], "dep_contrib": contrib[:, 1], "dep_ahead": ahead[:, 1],
     "fx_obs": fx.reindex(months).values,
     "fx_lag12": fx.reindex(months - pd.DateOffset(months=12)).values,   # level = fx_lag12 * exp(dep / 100)
     "fii_mean": mean[:, 2],

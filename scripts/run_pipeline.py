@@ -105,6 +105,7 @@ def main() -> None:
     run("Build monthly panel", [py, "scripts/python/03_build_panel.py"])
     run("Python analysis", [py, "scripts/python/04_election_analysis.py"])
     run("Export dashboard data", [py, "scripts/python/05_export_dashboard.py"])
+    run("Projection to the next vote", [py, "scripts/python/06_projection.py"])
 
     rscript = CFG.get("rscript", "Rscript")
     if Path(rscript).exists() or shutil.which(rscript):
