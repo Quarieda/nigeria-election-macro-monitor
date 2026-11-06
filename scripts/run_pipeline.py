@@ -1,13 +1,13 @@
 """Update everything from the latest CBN releases in one command.
 
     python scripts/run_pipeline.py            # download; rebuild only if any source changed
-    python scripts/run_pipeline.py --force    # rebuild even if nothing changed
+    python scripts/run_pipeline.py --force    # rebuild even if nothing changed (needed after editing data/raw/manual)
     python scripts/run_pipeline.py --commit   # also commit the updated data and dashboard to git
 
 Steps
   1. Download every source (01_fetch_cbn.py) and compare file checksums with the previous run.
   2. If nothing changed (and no --force): stop.
-  3. Clean, build the monthly panel, run the Python analysis, export dashboard files (02-05).
+  3. Clean, import the hand-compiled series (data/raw/manual), build the monthly panel, run the Python analysis, export dashboard files (02-05).
   4. Re-run the R replication and require Python and R to agree.
   5. Check that the paper's results (estimation window in config/pipeline.json) did not change.
   6. Rebuild the standalone dashboard (dashboard/Nigeria_Election_Macro_Monitor.html).
@@ -101,6 +101,7 @@ def main() -> None:
 
     paper_before = fingerprint(PAPER_RESULTS)
     run("Clean sources", [py, "scripts/python/02_clean_native.py"])
+    run("Import hand-compiled series", [py, "scripts/python/02b_import_manual_series.py"])
     run("Build monthly panel", [py, "scripts/python/03_build_panel.py"])
     run("Python analysis", [py, "scripts/python/04_election_analysis.py"])
     run("Export dashboard data", [py, "scripts/python/05_export_dashboard.py"])

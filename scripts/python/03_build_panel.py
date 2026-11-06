@@ -190,6 +190,36 @@ P["mpr"] = S("mpr").reindex(IDX_BUF)
 describe("oil_price", "Crude oil price (Bonny Light)", "USD per barrel", "CBN API (from 2006)")
 describe("mpr", "Monetary policy rate", "percent", "CBN API (from 2006)")
 
+# Hand-compiled series (02b_import_manual_series.py). Monitoring and candidate controls only: the model does
+# not use them, so adding them leaves the paper's results unchanged.
+MAN = ROOT / "data" / "interim" / "manual"
+if MAN.exists():
+    rd = lambda f: pd.read_csv(MAN / f, parse_dates=["date"]).set_index("date").sort_index()
+    P["asi"] = rd("asi_monthly.csv").asi.reindex(IDX_BUF)
+    P["asi_growth_yoy"] = yoy(P.asi)
+    P["ext_reserves"] = rd("external_reserves_monthly.csv").ext_reserves_usd_m.reindex(IDX_BUF)
+    P["ext_reserves_growth_yoy"] = yoy(P.ext_reserves)
+    daily = rd("interbank_balances_daily.csv")
+    m = daily.resample("MS").mean()
+    P["interbank_net_bal"] = m.net_industry.reindex(IDX_BUF)
+    P["dmb_net_bal"] = m.dmb_net.reindex(IDX_BUF)
+    P["faac_shared"] = rd("faac_shared_monthly.csv").faac_shared.reindex(IDX_BUF)
+    describe("asi", "NGX All-Share Index", "index points", "Hand-compiled (v3 update workbook), monthly")
+    describe("asi_growth_yoy", "All-Share Index, year-on-year", "percent (log x100)", "100*12-month log change")
+    describe("ext_reserves", "Gross external reserves", "USD million", "Hand-compiled (v3 update workbook), monthly")
+    describe("ext_reserves_growth_yoy", "External reserves, year-on-year", "percent (log x100)", "100*12-month log change")
+    describe("interbank_net_bal", "Closing net industry balance (interbank liquidity)", "NGN billion",
+             "Monthly average of daily closing balances (v3 update workbook); from Jun 2010")
+    describe("dmb_net_bal", "Closing DMB net balance", "NGN billion",
+             "Monthly average of daily closing balances (v3 update workbook); from Jun 2010")
+    describe("faac_shared", "FAAC amount shared (hand-entered)", "NGN million",
+             "v3 update workbook, entered in NGN billion from Jul 2023; a different measure from faac, kept separate")
+    gdp = pd.read_csv(MAN / "gdp_quarterly.csv")
+    gdp["govt_consumption_pct_ngdp"] = 100 * gdp.govt_consumption / gdp.ngdp
+    gdp.round({"govt_consumption_pct_ngdp": 4}).to_csv(OUT / "gdp_quarterly.csv", index=False)  # full precision
+else:
+    print("NOTE: data/interim/manual not found; run 02b_import_manual_series.py to add the hand-compiled series.")
+
 # ------------------------------------------------------------------ indices
 # FII: recurrent expenditure only (subsidy series not available consistently)
 P["FII"] = z(P.recurrent_exp_growth_yoy)

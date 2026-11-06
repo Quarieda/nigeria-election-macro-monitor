@@ -44,6 +44,7 @@ File names are stable; the edition each run used is recorded in `_download_log.c
 | File | Content | Status |
 |---|---|---|
 | manual/election_dates.csv | General election dates 1999–2027 (INEC) | Entered by hand; the 2027 date is still to be confirmed |
+| manual/panel_monthly_updated_v3_update.csv | Hand-compiled workbook (v3 update, 6 Nov 2026), kept unchanged. Read by `02b_import_manual_series.py` for: NGX All-Share Index and gross external reserves (USD million), monthly Jan 2000 – Jun 2026; daily closing net industry and DMB balances (NGN billion), 9 Jun 2010 – 3 Nov 2026; FAAC amount shared (entered in NGN billion), Jul 2023 – Sep 2026; quarterly NGDP, RGDP and government final consumption (NGN million), 2010Q1 – 2026Q1 | Its panel columns are ignored (Excel rounded them to 3 significant figures and they predate the CPI rebasing fix). Corrections are logged in `data/interim/manual/manual_import_log.csv`. Source of each block still to be recorded |
 
 ## Known gaps (to be filled manually or by interpolation)
 
