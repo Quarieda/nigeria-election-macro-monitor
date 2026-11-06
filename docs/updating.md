@@ -1,5 +1,9 @@
 # Updating the data and dashboard
 
+**Link to share:** <https://quarieda.github.io/nigeria-election-macro-monitor/>. It opens in any browser with no
+sign-in. `/publish-dashboard` refreshes it, and `scripts\publish_github_pages.ps1` refreshes it on its own. The page is
+public.
+
 ## One command
 
 ```
