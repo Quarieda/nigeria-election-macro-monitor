@@ -87,9 +87,25 @@ for t in range(N):
             rows.append(t * n + j)
             vals.append(obs.iloc[t, j])
 rows = np.array(rows, dtype=int)
+vals = np.array(vals)
 Rc = R[rows]
 G = Rc.T @ np.linalg.solve(Rc @ Rc.T, np.eye(len(rows)))     # R_c' (R_c R_c')^-1
-e_hat = G @ (np.array(vals) - m.reshape(-1)[rows])
+e_hat = G @ (vals - m.reshape(-1)[rows])
+
+# Intercept correction (Clements and Hendry). The 2023 and 2024 regime dummies were fitted on the unification and
+# float, so with them switched on the model's long-run anchor is ~34% inflation and ~72% annual depreciation,
+# which the 2025-26 data reject. Months after the last fully observed one therefore carry the average shock of
+# the preceding 12 months: the projection assumes the post-2024 pattern continues rather than reverting to the
+# 2023-24 devaluation. (Switching the two dummies off instead gives nearly the same path.) The election
+# contribution below does not depend on this choice.
+full_obs = [t for t in range(N) if all(pd.notna(obs.iloc[t][col]) for col in OBSERVED)]
+last_full = full_obs[-1]
+E = e_hat.reshape(N, n)
+e_bar = E[max(0, last_full - 11):last_full + 1].mean(axis=0)
+mu = np.zeros((N, n))
+mu[last_full + 1:] = e_bar
+mu = mu.reshape(-1)
+e_hat = mu + G @ (vals - m.reshape(-1)[rows] - Rc @ mu)
 mean = m.reshape(-1) + R @ e_hat
 cov_e = np.eye(N * n) - G @ Rc
 sd = np.sqrt(np.clip(np.einsum("ij,jk,ik->i", R, cov_e, R), 0, None))
