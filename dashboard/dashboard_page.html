@@ -138,11 +138,11 @@
 
   <!-- ===================================================== 2027 watch -->
   <section class="em-page" id="watch">
-    <div class="em-strip" data-draw="watchstrip" data-source="next_vote watch">
-      <div><span class="em-strip-k">Presidential vote</span><span class="em-strip-v" data-k="vote">—</span><span class="em-strip-s">INEC revised timetable; governorship polls 6 Feb 2027</span></div>
-      <div><span class="em-strip-k">Days to the vote</span><span class="em-strip-v" data-k="days">—</span><span class="em-strip-s" data-k="today">—</span></div>
-      <div><span class="em-strip-k">Latest data</span><span class="em-strip-v" data-k="latest">—</span><span class="em-strip-s" data-k="pos">—</span></div>
-      <div><span class="em-strip-k">Election window</span><span class="em-strip-v" data-k="win">—</span><span class="em-strip-s">Six months before the vote to two after</span></div>
+    <div class="em-strip">
+      <div><span class="em-strip-k">Presidential vote</span><span class="em-strip-v" data-draw="wstrip" data-k="vote" data-source="next_vote">—</span><span class="em-strip-s">INEC revised timetable; governorship polls 6 Feb 2027</span></div>
+      <div><span class="em-strip-k">Days to the vote</span><span class="em-strip-v" data-draw="wstrip" data-k="days" data-source="next_vote">—</span><span class="em-strip-s" data-draw="wstrip" data-k="today" data-source="next_vote">—</span></div>
+      <div><span class="em-strip-k">Latest data</span><span class="em-strip-v" data-draw="wstrip" data-k="latest" data-source="watch next_vote">—</span><span class="em-strip-s" data-draw="wstrip" data-k="pos" data-source="watch next_vote">—</span></div>
+      <div><span class="em-strip-k">Election window</span><span class="em-strip-v" data-draw="wstrip" data-k="win" data-source="next_vote">—</span><span class="em-strip-s">Six months before the vote to two after</span></div>
     </div>
     <p class="em-note">Each 2027 line is the change since <span data-draw="watchbase" data-source="next_vote">—</span>, seven months before the vote, measured the same way as the past cycles behind it. Comparisons use the latest month each series has reached.</p>
 
@@ -152,9 +152,9 @@
           <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year. Change in percentage points.</p></div>
           <span class="em-chip" data-draw="wchip" data-var="inflation" data-source="watch_now">—</span>
         </div>
-        <div class="em-figs" data-draw="wfigs" data-var="inflation" data-source="watch_now">
-          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="inflation" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="inflation" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="inflation" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="inflation" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="inflation" data-source="watch_now" data-k="nor">—</span></div>
         </div>
         <div class="em-chart" data-draw="watch" data-var="inflation" data-source="watch events">—</div>
       </article>
@@ -163,9 +163,9 @@
           <div><h2 class="em-h">Exchange rate</h2><p class="em-note">Naira per US dollar. Change in percent; above zero means the naira weakened.</p></div>
           <span class="em-chip" data-draw="wchip" data-var="fx" data-source="watch_now">—</span>
         </div>
-        <div class="em-figs" data-draw="wfigs" data-var="fx" data-source="watch_now">
-          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="fx" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="fx" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="fx" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="fx" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="fx" data-source="watch_now" data-k="nor">—</span></div>
         </div>
         <div class="em-chart" data-draw="watch" data-var="fx" data-source="watch events">—</div>
       </article>
@@ -174,9 +174,9 @@
           <div><h2 class="em-h">Liquidity injection</h2><p class="em-note">Liquidity Injection Index. Change in standard deviations.</p></div>
           <span class="em-chip" data-draw="wchip" data-var="lii" data-source="watch_now">—</span>
         </div>
-        <div class="em-figs" data-draw="wfigs" data-var="lii" data-source="watch_now">
-          <div class="em-fig"><span class="em-fig-label" data-k="lab">2027 so far</span><span class="em-big em-now" data-k="now">—</span><span class="em-sub" data-k="rank">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-k="avg">—</span><span class="em-sub" data-k="nor">—</span></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="lii" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="lii" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="lii" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="lii" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="lii" data-source="watch_now" data-k="nor">—</span></div>
         </div>
         <div class="em-chart" data-draw="watch" data-var="lii" data-source="watch events">—</div>
       </article>
@@ -320,13 +320,13 @@
     <p class="em-note">Monthly values from January 2000 to the latest release (<b data-draw="latest" data-source="history">—</b>). Shaded bands are election windows; the dotted line marks the end of the model's estimation sample (<b data-draw="modelend" data-source="history">—</b>), after which values are monitoring data only. Hover for values.</p>
     <div class="em-grid">
       <article class="em-card" id="h-inflation"><div><h2 class="em-h">Inflation, year-on-year</h2><p class="em-note">Percent</p></div>
-        <div class="em-chart em-short" data-draw="hist" data-col="inflation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
+        <div class="em-chart em-short" data-draw="hist" data-col="inflation_yoy" data-fmt="lvlpct" data-source="history next_vote">—</div></article>
       <article class="em-card" id="h-fx"><div><h2 class="em-h">Naira depreciation, year-on-year</h2><p class="em-note">Percent change in naira per US dollar; above zero means the naira weakened</p></div>
-        <div class="em-chart em-short" data-draw="hist" data-col="fx_depreciation_yoy" data-fmt="lvlpct" data-source="history">—</div></article>
+        <div class="em-chart em-short" data-draw="hist" data-col="fx_depreciation_yoy" data-fmt="lvlpct" data-source="history next_vote">—</div></article>
       <article class="em-card" id="h-fii"><div><h2 class="em-h">Fiscal Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean. Monthly FGN fiscal data are published only to December 2024.</p></div>
-        <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history">—</div></article>
+        <div class="em-chart em-short" data-draw="hist" data-col="FII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
       <article class="em-card" id="h-lii"><div><h2 class="em-h">Liquidity Injection Index</h2><p class="em-note">Standard deviations from the 2000–2024 mean</p></div>
-        <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history">—</div></article>
+        <div class="em-chart em-short" data-draw="hist" data-col="LII" data-fmt="lvlsd" data-source="history next_vote">—</div></article>
     </div>
   </section>
 
@@ -722,23 +722,22 @@
   EM.ago = (k) => (k === 0 ? 'the vote month' : `${Math.abs(k)} month${Math.abs(k) === 1 ? '' : 's'} ${k < 0 ? 'before' : 'after'} the vote`);
   EM.STATUS = { above: 'Higher than every past cycle', below: 'Lower than every past cycle', within: 'Within the range of past cycles' };
 
-  dash.draw('watchstrip', (el) => {
-    const nv = EM.vote(), w = EM.rows('watch');
-    const set = (k, t) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.textContent = t; };
-    if (!nv) return;
+  dash.draw('wstrip', (el) => {
+    const nv = EM.vote(), k = el.dataset.k;
+    if (!nv) { el.textContent = '—'; return; }
     const vd = new Date(nv.vote_date + 'T00:00:00Z'), vm = new Date(nv.vote_month);
-    set('vote', d3.utcFormat('%-d %B %Y')(vd));
     const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const w = EM.rows('watch'), last = w && w.length ? new Date(d3.max(w, (r) => r.date)) : null;
     const days = Math.round((vd - today) / 864e5);
-    set('days', days > 0 ? d3.format(',')(days) : days === 0 ? 'Today' : 'Held');
-    set('today', 'Counted from ' + d3.utcFormat('%-d %b %Y')(new Date(today)));
-    if (w && w.length) {
-      const last = d3.max(w, (r) => r.date);
-      const k = d3.utcMonth.count(vm, new Date(last));
-      set('latest', d3.utcFormat('%B %Y')(new Date(last)));
-      set('pos', EM.ago(k).replace(/^./, (c) => c.toUpperCase()));
-    }
-    set('win', d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, -6)) + ' – ' + d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, 2)));
+    const out = {
+      vote: () => d3.utcFormat('%-d %B %Y')(vd),
+      days: () => (days > 0 ? d3.format(',')(days) : days === 0 ? 'Today' : 'Held'),
+      today: () => 'Counted from ' + d3.utcFormat('%-d %b %Y')(new Date(today)),
+      latest: () => (last ? d3.utcFormat('%B %Y')(last) : '—'),
+      pos: () => (last ? EM.ago(d3.utcMonth.count(vm, last)).replace(/^./, (c) => c.toUpperCase()) : '—'),
+      win: () => d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, -6)) + ' – ' + d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, 2)),
+    }[k];
+    el.textContent = out ? out() : '—';
   });
 
   dash.draw('watchbase', (el) => {
@@ -773,18 +772,20 @@
     el.dataset.tone = r ? r.tone : '';
   });
 
-  dash.draw('wfigs', (el) => {
+  dash.draw('wfig', (el) => {
     const rows = EM.rows('watch_now'); const r = rows && rows.find((x) => x.variable === el.dataset.var);
-    const set = (k, t) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.textContent = t; };
-    if (!r) return;
+    if (!r) { el.textContent = '—'; return; }
     const u = EM.UNIT[r.variable];
-    set('lab', `2027, to ${d3.utcFormat('%b %Y')(new Date(r.date))}`);
-    set('now', EM.fmtVal(r.value, u));
     const ord = ['', 'Highest', 'Second-highest', 'Third-highest'];
     const pos = r.rank === r.of ? 'Lowest' : r.rank === r.of - 1 ? 'Second-lowest' : ord[r.rank] || `${r.rank}th highest`;
-    set('rank', `${pos} of ${r.of} cycles at ${EM.ago(r.k)}`);
-    set('avg', EM.fmtVal(r.avg, u));
-    set('nor', `Range ${EM.fmtVal(r.min, u)} to ${EM.fmtVal(r.max, u)}; normal times ${EM.fmtVal(r.normal, u)}`);
+    const out = {
+      month: () => d3.utcFormat('%b %Y')(new Date(r.date)),
+      now: () => EM.fmtVal(r.value, u),
+      rank: () => `${pos} of ${r.of} cycles at ${EM.ago(r.k)}`,
+      avg: () => EM.fmtVal(r.avg, u),
+      nor: () => `Range ${EM.fmtVal(r.min, u)} to ${EM.fmtVal(r.max, u)}; normal times ${EM.fmtVal(r.normal, u)}`,
+    }[el.dataset.k];
+    el.textContent = out ? out() : '—';
   });
 
   dash.draw('ahead', (tb) => {
