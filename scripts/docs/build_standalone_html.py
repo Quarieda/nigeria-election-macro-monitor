@@ -27,6 +27,8 @@ DATASETS = {
     "cf_paths": "counterfactual_paths.csv",
     "cf_table": "counterfactual_table.csv",
     "elections": "elections.csv",
+    "watch": "watch_next.csv",
+    "next_vote": "next_vote.csv",
 }
 PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation"}
 
@@ -46,7 +48,9 @@ TOKENS = """
 :root {
   --font-anthropic-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-anthropic-serif: Georgia, Cambria, "Times New Roman", serif;
-  --color-bg: #f7f8f6; --color-panel: #ffffff; --color-fg: #1b2420; --color-fg-muted: #5b6660;
+  color-scheme: light;
+  /* Light-only on purpose: the user asked for a white, airy page in every OS theme. */
+  --color-bg: #ffffff; --color-panel: #ffffff; --color-fg: #1b2420; --color-fg-muted: #5b6660;
   --color-border-line: #dde2dd; --color-ok: #2f7a4d; --color-warn: #b35a12; --color-bad: #b42318;
   --em-series-0: #1f5f8b; --em-series-1: #b8327a;
   --cds-chart-muted: #8d958f; --cds-chart-grid: #eceeeb; --cds-chart-axis: #a9b0aa; --cds-chart-reference: #7d857f;
@@ -57,24 +61,6 @@ TOKENS = """
   --cds-gap-xs: .25rem; --cds-gap-sm: .5rem; --cds-gap-md: 1rem; --cds-gap-lg: 1.5rem; --cds-gap-xl: 2.25rem;
   --cds-pad-xs: .3rem; --cds-pad-sm: .55rem; --cds-pad-md: .85rem; --cds-pad-lg: 1.15rem; --cds-pad-xl: 1.75rem;
   --cds-radius: 6px; --cds-dur-slow: .3s; --cds-ease-out: cubic-bezier(.2, .7, .2, 1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg: #121614; --color-panel: #1a1f1c; --color-fg: #e7ece8; --color-fg-muted: #9aa49d;
-    --color-border-line: #2c332f; --color-ok: #6cc08e; --color-warn: #f0a050; --color-bad: #f07a6e;
-    --em-series-0: #74b3e3; --em-series-1: #ef7fb8;
-    --cds-chart-muted: #7c857f; --cds-chart-grid: #252b28; --cds-chart-axis: #4a524d; --cds-chart-reference: #8a938d;
-    --cds-surface-popover: #222824; --cds-border: #353d38; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .45);
-    --cds-text-secondary: #9aa49d; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --color-bg: #121614; --color-panel: #1a1f1c; --color-fg: #e7ece8; --color-fg-muted: #9aa49d;
-  --color-border-line: #2c332f; --color-ok: #6cc08e; --color-warn: #f0a050; --color-bad: #f07a6e;
-  --em-series-0: #74b3e3; --em-series-1: #ef7fb8;
-  --cds-chart-muted: #7c857f; --cds-chart-grid: #252b28; --cds-chart-axis: #4a524d; --cds-chart-reference: #8a938d;
-  --cds-surface-popover: #222824; --cds-border: #353d38; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .45);
-  --cds-text-secondary: #9aa49d; color-scheme: dark;
 }
 [hidden] { display: none !important; }
 html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px; }
