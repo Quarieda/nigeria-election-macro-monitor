@@ -30,8 +30,9 @@ DATASETS = {
     "watch": "watch_next.csv",
     "next_vote": "next_vote.csv",
     "projection": "projection.csv",
+    "projection_bayes": "projection_bayes.csv",
 }
-PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation", "spend": "1"}
+PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation", "spend": "1", "pmodel": "bsvars_sv"}
 
 
 def rows(name: str) -> list[dict]:

@@ -33,7 +33,7 @@
   .em-tab .em-live { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: var(--em-now); margin-right: .4rem; vertical-align: .08em; }
   .em-tab:focus-visible, .em-pill:focus-visible, .em-select:focus-visible { outline: 2px solid var(--em-c0, var(--color-fg)); outline-offset: 2px; }
 
-  .em-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .em-page, .em-stack { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
   .em-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
   .em-toolbar-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
   .em-pills { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
@@ -229,7 +229,7 @@
   <section class="em-page" id="projection" hidden>
     <div class="em-section">
       <h2 class="em-section-h">Inflation and the naira to the vote, conditional on election spending</h2>
-      <p class="em-note">A conditional forecast from the paper's VARX model. It reproduces every month of data published since the model's sample ended, then projects to the vote month with election spending following the usual profile for a <span data-draw="pvote" data-source="next_vote">—</span> vote. Choose how much spending is still to come; spending already made is in the data.</p>
+      <p class="em-note">A Bayesian conditional forecast from the paper's VARX model. Each of 1,000 posterior draws reproduces every month of data published since the model's sample ended, then projects to the vote month with election spending following the usual profile for a <span data-draw="pvote" data-source="next_vote">—</span> vote. The ranges therefore cover uncertainty about both the model's coefficients and future shocks. Choose how much spending is still to come; spending already made is in the data.</p>
       <div class="em-toolbar">
         <span class="em-toolbar-label">Election spending still to come</span>
         <div class="em-pills" role="group" aria-label="Election spending still to come">
@@ -240,53 +240,72 @@
           <button class="em-pill em-spend" type="button" data-spend="2" aria-pressed="false">Double</button>
         </div>
       </div>
+      <div class="em-toolbar">
+        <span class="em-toolbar-label">Model</span>
+        <div class="em-pills" role="group" aria-label="Model">
+          <button class="em-pill em-pmodel" type="button" data-pmodel="bsvars_sv" aria-pressed="true">Bayesian, stochastic volatility</button>
+          <button class="em-pill em-pmodel" type="button" data-pmodel="signs" aria-pressed="false">Bayesian, hierarchical prior</button>
+          <button class="em-pill em-pmodel" type="button" data-pmodel="bsvars" aria-pressed="false">Bayesian, constant volatility</button>
+          <button class="em-pill em-pmodel" type="button" data-pmodel="ols" aria-pressed="false">Standard VARX</button>
+        </div>
+      </div>
     </div>
 
     <div class="em-grid">
       <article class="em-card" id="p-infl">
         <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year, percent. In the model, election spending lowers inflation in the run-up, as the event study also finds; the rise past cycles show after the vote falls outside this window.</p></div>
         <div class="em-figs">
-          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="infl" data-k="month" data-source="projection">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="infl" data-k="now" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="range" data-source="projection">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="infl" data-k="effect" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="noel" data-source="projection">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="infl" data-k="month" data-source="projection_bayes">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="infl" data-k="now" data-source="projection_bayes">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="range" data-source="projection_bayes">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="infl" data-k="effect" data-source="projection_bayes">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="effrange" data-source="projection_bayes">—</span></div>
         </div>
-        <div class="em-chart em-tall" data-draw="proj" data-var="infl" data-source="projection next_vote">—</div>
+        <div class="em-chart em-tall" data-draw="proj" data-var="infl" data-source="projection_bayes projection next_vote">—</div>
       </article>
       <article class="em-card" id="p-fx">
         <div><h2 class="em-h">Exchange rate</h2><p class="em-note">Official naira per US dollar, monthly average.</p></div>
         <div class="em-figs">
-          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="fx" data-k="month" data-source="projection">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="fx" data-k="now" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="range" data-source="projection">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="fx" data-k="effect" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="noel" data-source="projection">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="fx" data-k="month" data-source="projection_bayes">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="fx" data-k="now" data-source="projection_bayes">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="range" data-source="projection_bayes">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="fx" data-k="effect" data-source="projection_bayes">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="effrange" data-source="projection_bayes">—</span></div>
         </div>
-        <div class="em-chart em-tall" data-draw="proj" data-var="fx" data-source="projection next_vote">—</div>
+        <div class="em-chart em-tall" data-draw="proj" data-var="fx" data-source="projection_bayes projection next_vote">—</div>
       </article>
     </div>
     <ul class="em-legend" aria-label="Chart key">
       <li><span class="em-sw obs"></span>Published data</li>
-      <li><span class="em-sw proj"></span>Projection, chosen spending</li>
+      <li><span class="em-sw proj"></span>Projection (median), chosen spending</li>
       <li><span class="em-sw fan"></span>68% and 90% ranges</li>
       <li><span class="em-sw noel"></span>No election spending this cycle</li>
       <li><span class="em-sw win"></span>Election window</li>
     </ul>
 
-    <div class="em-page">
+    <div class="em-stack">
+      <article class="em-card" id="p-compare">
+        <div><h2 class="em-h">Four ways of estimating the same model</h2>
+          <p class="em-note">Vote-month projection under the chosen spending, with 90% ranges. The methods agree closely on where inflation and the naira are heading. They differ on the size of the election effect, and in every Bayesian version its 90% range includes zero: the data cannot pin the effect down once uncertainty about the coefficients is counted. The standard VARX shows no range for the effect because it treats the coefficients as known.</p></div>
+        <div class="em-table-wrap">
+          <table class="em-table" id="p-compare-table">
+            <thead><tr><th scope="col">Estimation method</th><th scope="col">Inflation</th><th scope="col">Effect on inflation</th><th scope="col">Naira per $</th><th scope="col">Effect on naira</th></tr></thead>
+            <tbody data-draw="pcompare" data-source="projection_bayes"></tbody>
+          </table>
+        </div>
+      </article>
       <article class="em-card" id="p-table-card">
-        <div><h2 class="em-h">Month by month</h2><p class="em-note">Projection with the chosen spending, and the path with no election spending this cycle. Months with published data show the published figure.</p></div>
+        <div><h2 class="em-h">Month by month</h2><p class="em-note">Median projection with the chosen spending and model, and the path with no election spending this cycle. Months with published data show the published figure.</p></div>
         <div class="em-table-wrap">
           <table class="em-table" id="p-table">
             <thead><tr><th scope="col">Month</th><th scope="col">Inflation</th><th scope="col">No election spending</th><th scope="col">Naira per $</th><th scope="col">No election spending</th></tr></thead>
-            <tbody data-draw="ptable" data-source="projection"></tbody>
+            <tbody data-draw="ptable" data-source="projection_bayes projection"></tbody>
           </table>
         </div>
       </article>
       <article class="em-card" id="p-method">
         <h2 class="em-h">How the projection is built</h2>
         <ol class="em-steps">
-          <li>The model is the paper's VARX (inflation, naira depreciation, fiscal and liquidity injection, with the Election Spending Index and exchange-rate regime dummies), estimated on 2000–2024 and unchanged.</li>
-          <li>It starts in December 2024, the last month with fiscal data, and is forced to match every published month of inflation, depreciation and the Liquidity Injection Index since. The fiscal index after 2024 is inferred, not observed.</li>
-          <li>Election spending follows the index profile used for past cycles, rising from six months before the vote. The effect of spending holds every other shock fixed, as in the paper's counterfactual.</li>
-          <li>The 2023 and 2024 regime dummies were fitted on the unification and float, so left alone they pull the projection back towards 2023–24 devaluation rates. The projection instead carries forward the average shock of the last twelve observed months (an intercept correction), assuming the post-2024 pattern continues. The election effect does not depend on this choice.</li>
-          <li>The model works with year-on-year depreciation, so the projected naira path inherits the month-to-month pattern of a year earlier (for example the rise in late 2025).</li>
-          <li>The ranges reflect shock uncertainty only, not uncertainty about the model's coefficients, so the true range is wider. Spending is the simulated index, not measured outlays.</li>
+          <li>The model is the paper's VARX: inflation, naira depreciation, fiscal and liquidity injection, with the Election Spending Index and exchange-rate regime dummies, one lag, estimated on 2000–2024.</li>
+          <li>It is estimated four ways. Stochastic volatility (bsvars) lets shock sizes change over time, so the calmer 2025–26 period is not judged by 2023–24 turbulence; it is the default. A hierarchical Minnesota prior (bsvarSIGNs) lets the data choose how much to shrink coefficients. Constant volatility (bsvars) is the plain Bayesian version. The standard VARX is the least-squares estimate. Each Bayesian model keeps 1,000 draws from 7,000 iterations.</li>
+          <li>For every draw the forecast starts in December 2024, the last month with fiscal data, and is forced to match every published month of inflation, depreciation and the Liquidity Injection Index since. The fiscal index after 2024 is inferred, not observed.</li>
+          <li>Election spending follows the index profile used for past cycles, rising from six months before the vote. Its effect holds every other shock fixed, as in the paper's counterfactual.</li>
+          <li>The 2023 and 2024 regime dummies were fitted on the unification and float, so left alone they pull the projection back towards 2023–24 devaluation rates. Each draw instead carries forward the average shock of its last twelve observed months (an intercept correction), assuming the post-2024 pattern continues. The election effect does not depend on this choice.</li>
+          <li>The model works with year-on-year depreciation, so the projected naira path inherits the month-to-month pattern of a year earlier. Spending is the simulated index, not measured outlays.</li>
         </ol>
       </article>
     </div>
@@ -658,6 +677,7 @@
     document.querySelectorAll('.em-mode').forEach((b) => b.addEventListener('click', () => dash.setParams({ irf_mode: b.dataset.mode })));
     document.querySelectorAll('.em-cfvar').forEach((s) => s.addEventListener('change', () => dash.setParams({ cf_var: s.value })));
     document.querySelectorAll('.em-spend').forEach((b) => b.addEventListener('click', () => dash.setParams({ spend: b.dataset.spend })));
+    document.querySelectorAll('.em-pmodel').forEach((b) => b.addEventListener('click', () => dash.setParams({ pmodel: b.dataset.pmodel })));
 
     dash.onData(() => {
       const p = dash.params();
@@ -667,6 +687,8 @@
       document.querySelectorAll('.em-cfvar').forEach((s) => { s.value = cf; });
       const sp = String(p.spend ?? '1');
       document.querySelectorAll('.em-spend').forEach((b) => b.setAttribute('aria-pressed', b.dataset.spend === sp ? 'true' : 'false'));
+      const pm = p.pmodel || 'bsvars_sv';
+      document.querySelectorAll('.em-pmodel').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pmodel === pm ? 'true' : 'false'));
       document.querySelectorAll('.em-when-all').forEach((e) => { e.hidden = cycle !== 'All'; });
     });
   })();
@@ -950,25 +972,24 @@
 
 <script>
   /* ---------- projection to the vote ---------- */
-  EM.Z90 = 1.645; EM.Z68 = 0.994;
-  /* one row per month: published value, projection under spending l, no-election path, standard deviation */
-  EM.proj = (v) => {
-    const rows = EM.rows('projection'); if (!rows) return null;
-    const l = +(dash.params().spend ?? 1);
-    return rows.map((r) => {
-      const t = new Date(r.date), n = EM.num;
-      if (v === 'infl') {
-        const mean = n(r.infl_mean) + (l - 1) * n(r.infl_ahead);
-        return { t, k: +r.k, obs: n(r.infl_obs), y: mean, sd: n(r.infl_sd), noel: n(r.infl_mean) - n(r.infl_contrib),
-          eff: n(r.infl_contrib) + (l - 1) * n(r.infl_ahead), lvl: (d) => d };
-      }
-      const lag = n(r.fx_lag12), lvl = (d) => lag * Math.exp(d / 100);
-      const dep = n(r.dep_mean) + (l - 1) * n(r.dep_ahead), noel = lvl(n(r.dep_mean) - n(r.dep_contrib));
-      return { t, k: +r.k, obs: n(r.fx_obs), y: lvl(dep), dep, sd: n(r.dep_sd), noel, eff: lvl(dep) - noel, lvl };
+  EM.PMODEL = { bsvars_sv: 'Bayesian, stochastic volatility', signs: 'Bayesian, hierarchical prior', bsvars: 'Bayesian, constant volatility', ols: 'Standard VARX' };
+  EM.pfmt = (v, x) => (v === 'infl' ? d3.format('.1f')(x) + '%' : '₦' + d3.format(',.0f')(x));
+  EM.efmt = (v, x) => (v === 'infl' ? EM.fmtVal(x, 'pp') : (x < 0 ? '−' : '+') + '₦' + d3.format(',.0f')(Math.abs(x)));
+  EM.pchoice = () => { const p = dash.params(); return { spend: +(p.spend ?? 1), model: p.pmodel || 'bsvars_sv' }; };
+  /* one entry per month for v ('infl' or 'fx'): published value and posterior quantiles under the chosen spending */
+  EM.pb = (v, model, spend) => {
+    const rows = EM.rows('projection_bayes'), base = EM.rows('projection'); if (!rows) return null;
+    const c = EM.pchoice(); model = model || c.model; spend = spend ?? c.spend;
+    const pick = rows.filter((r) => r.model === model && Math.abs(+r.spend - spend) < 1e-9);
+    const by = d3.group(pick, (r) => r.date);
+    const obsOf = new Map((base || []).map((r) => [r.date, EM.num(v === 'infl' ? r.infl_obs : r.fx_obs)]));
+    return [...by.keys()].sort().map((date) => {
+      const g = by.get(date), q = (m) => g.find((r) => r.measure === m) || {};
+      const a = q(v), e = q(v + '_eff'), n = q(v + '_noel');
+      return { t: new Date(date), k: +g[0].k, obs: obsOf.has(date) ? obsOf.get(date) : NaN,
+        q05: +a.q05, q16: +a.q16, y: +a.q50, q84: +a.q84, q95: +a.q95, noel: +n.q50, eff: +e.q50, eff05: +e.q05, eff95: +e.q95 };
     });
   };
-  EM.band = (d, v, z) => (v === 'infl' ? [d.y - z * d.sd, d.y + z * d.sd] : [d.lvl(d.dep - z * d.sd), d.lvl(d.dep + z * d.sd)]);
-  EM.pfmt = (v, x) => (v === 'infl' ? d3.format('.1f')(x) + '%' : '₦' + d3.format(',.0f')(x));
 
   dash.draw('pvote', (el) => {
     const nv = EM.vote();
@@ -976,23 +997,38 @@
   });
 
   dash.draw('pfig', (el) => {
-    const v = el.dataset.var, D = EM.proj(v);
+    const v = el.dataset.var, D = EM.pb(v);
     if (!D || !D.length) { el.textContent = '—'; return; }
     const e = D[D.length - 1];
-    const [lo, hi] = EM.band(e, v, EM.Z90);
     const out = {
       month: () => d3.utcFormat('%B %Y')(e.t),
       now: () => EM.pfmt(v, e.y),
-      range: () => `90% range ${EM.pfmt(v, lo)} to ${EM.pfmt(v, hi)}`,
-      effect: () => (v === 'infl' ? EM.fmtVal(e.eff, 'pp') : (e.eff < 0 ? '−' : '+') + '₦' + d3.format(',.0f')(Math.abs(e.eff))),
-      noel: () => (v === 'infl' ? `No election spending: ${EM.pfmt(v, e.noel)}`
-        : `${d3.format('.1f')(Math.abs(100 * (e.y / e.noel - 1)))}% ${e.y >= e.noel ? 'weaker' : 'stronger'} than with no election spending (${EM.pfmt(v, e.noel)})`),
+      range: () => `90% range ${EM.pfmt(v, e.q05)} to ${EM.pfmt(v, e.q95)}`,
+      effect: () => EM.efmt(v, e.eff),
+      effrange: () => (Math.abs(e.eff95 - e.eff05) < 1e-6
+        ? `No range: coefficients treated as known. No election spending: ${EM.pfmt(v, e.noel)}`
+        : `90% range ${EM.efmt(v, e.eff05)} to ${EM.efmt(v, e.eff95)}${e.eff05 < 0 && e.eff95 > 0 ? ', which includes zero' : ''}`),
     }[el.dataset.k];
     el.textContent = out ? out() : '—';
   });
 
+  dash.draw('pcompare', (tb) => {
+    tb.replaceChildren(); if (!EM.rows('projection_bayes')) return;
+    const c = EM.pchoice();
+    for (const mdl of Object.keys(EM.PMODEL)) {
+      const I = EM.pb('infl', mdl), F = EM.pb('fx', mdl); if (!I || !I.length) continue;
+      const a = I[I.length - 1], b = F[F.length - 1];
+      const rng = (v, d) => `${EM.pfmt(v, d.y)} (${EM.pfmt(v, d.q05)}–${EM.pfmt(v, d.q95)})`;
+      const eff = (v, d) => EM.efmt(v, d.eff) + (Math.abs(d.eff95 - d.eff05) < 1e-6 ? '' : ` (${EM.efmt(v, d.eff05)} to ${EM.efmt(v, d.eff95)})`);
+      const tr = document.createElement('tr'); if (mdl === c.model) tr.style.fontWeight = '600';
+      [EM.PMODEL[mdl], rng('infl', a), eff('infl', a), rng('fx', b), eff('fx', b)]
+        .forEach((t, j) => { const cell = document.createElement(j ? 'td' : 'th'); if (!j) cell.scope = 'row'; cell.textContent = t; tr.append(cell); });
+      tb.append(tr);
+    }
+  });
+
   dash.draw('ptable', (tb) => {
-    const I = EM.proj('infl'), F = EM.proj('fx'); tb.replaceChildren(); if (!I || !F) return;
+    const I = EM.pb('infl'), F = EM.pb('fx'); tb.replaceChildren(); if (!I || !F) return;
     I.forEach((a, i) => {
       if (a.k < -4) return;
       const b = F[i], tr = document.createElement('tr');
@@ -1004,16 +1040,14 @@
   });
 
   dash.draw('proj', (el) => {
-    const v = el.dataset.var, D = EM.proj(v);
-    if (!D) { EM.placeholder(el, ['projection']); return; }
+    const v = el.dataset.var, D = EM.pb(v);
+    if (!D || !D.length) { EM.placeholder(el, ['projection_bayes']); return; }
     const obs = D.filter((d) => !Number.isNaN(d.obs));
     const lastObs = obs[obs.length - 1];
-    /* the projection line starts at the last published month */
-    const fut = D.filter((d) => d.t >= lastObs.t).map((d) => (d === lastObs ? { ...d, y: d.obs, sd: 0, start: true } : d));
+    /* the projection starts at the last published month */
+    const fut = D.filter((d) => d.t >= lastObs.t).map((d) => (d === lastObs ? { ...d, y: d.obs, q05: d.obs, q16: d.obs, q84: d.obs, q95: d.obs } : d));
     const noel = D.filter((d) => d.k >= -7);
-    const band = (z) => fut.map((d) => { const [lo, hi] = d.start ? [d.y, d.y] : EM.band(d, v, z); return { t: d.t, lo, hi }; });
-    const b90 = band(EM.Z90), b68 = band(EM.Z68);
-    const vals = [...obs.map((d) => d.obs), ...b90.flatMap((d) => [d.lo, d.hi]), ...noel.map((d) => d.noel)];
+    const vals = [...obs.map((d) => d.obs), ...fut.flatMap((d) => [d.q05, d.q95]), ...noel.map((d) => d.noel)];
     const f = EM.frame(el, 340, d3.extent(vals), v === 'fx' ? (q) => d3.format(',')(q) : null, 5);
     const { svg, y, m, W, H } = f;
     const x = d3.scaleUtc([D[0].t, D[D.length - 1].t], [m.l, W - m.r - 50]);
@@ -1028,9 +1062,9 @@
     svg.append('g').selectAll('text').data(x.ticks(nt)).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
       .attr('x', (d) => x(d)).attr('y', H - 6).text(d3.utcFormat('%b %Y'));
     const cn = 'var(--em-now)', c0 = EM.color(0);
-    const area = d3.area().x((d) => x(d.t)).y0((d) => y(d.lo)).y1((d) => y(d.hi));
-    svg.append('path').datum(b90).style('fill', cn).style('fill-opacity', 0.09).attr('d', area);
-    svg.append('path').datum(b68).style('fill', cn).style('fill-opacity', 0.14).attr('d', area);
+    const area = (lo, hi) => d3.area().x((d) => x(d.t)).y0((d) => y(d[lo])).y1((d) => y(d[hi]));
+    svg.append('path').datum(fut).style('fill', cn).style('fill-opacity', 0.09).attr('d', area('q05', 'q95'));
+    svg.append('path').datum(fut).style('fill', cn).style('fill-opacity', 0.14).attr('d', area('q16', 'q84'));
     svg.append('path').datum(noel).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 1.75)
       .style('stroke-dasharray', '5 4').attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.noel)));
     svg.append('path').datum(obs).style('fill', 'none').style('stroke', c0).style('stroke-width', 2).style('stroke-linejoin', 'round')
@@ -1051,8 +1085,8 @@
         const isObs = !Number.isNaN(d.obs), yv = isObs ? d.obs : d.y;
         rule.style('display', null).attr('x1', x(d.t)).attr('x2', x(d.t));
         dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(yv)).style('fill', isObs ? c0 : cn);
-        const lines = [[isObs ? c0 : cn, isObs ? 'Published' : 'Projection', EM.pfmt(v, yv)]];
-        if (!isObs) { const [lo, hi] = EM.band(d, v, EM.Z90); lines.push([null, '90% range', `${EM.pfmt(v, lo)} to ${EM.pfmt(v, hi)}`]); }
+        const lines = [[isObs ? c0 : cn, isObs ? 'Published' : 'Projection (median)', EM.pfmt(v, yv)]];
+        if (!isObs) lines.push([null, '90% range', `${EM.pfmt(v, d.q05)} to ${EM.pfmt(v, d.q95)}`]);
         if (d.k >= -7) lines.push(['var(--cds-chart-muted)', 'No election spending', EM.pfmt(v, d.noel)]);
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
         tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(yv) * sb.height / H, d3.utcFormat('%B %Y')(d.t), lines);

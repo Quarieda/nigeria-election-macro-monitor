@@ -117,6 +117,7 @@ def main() -> None:
             say("FAILED: R and Python disagree on:\n" + bad.to_string(index=False))
             sys.exit(1)
         say("R and Python agree on all point estimates.")
+        run("Bayesian projection (bsvars, bsvarSIGNs; about 6 minutes)", [rscript, "scripts/R/06_projection_bayesian.R"])
     else:
         say(f"WARNING: R not found at {rscript}; replication skipped.")
 
