@@ -53,6 +53,11 @@
   .em-strip-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .em-big.em-now { color: var(--em-now); }
   .em-sw.now { border-top: 3px solid var(--em-now); }
+  .em-sw.fan { height: .6rem; border: 0; background: rgba(10, 122, 75, .16); }
+  .em-sw.obs { border-top: 2px solid var(--em-c0); }
+  .em-sw.noel { border-top: 2px dashed var(--cds-chart-muted); }
+  .em-sw.proj { border-top: 3px solid var(--em-now); }
+  .em-steps { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; max-width: 90ch; }
   .em-gap { display: flex; gap: var(--cds-gap-sm); align-items: flex-start; }
   .em-gap .em-dot { background: var(--cds-chart-muted); margin-top: .45rem; flex: none; }
   .em-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); flex-wrap: wrap; }
@@ -129,6 +134,7 @@
 
   <nav class="em-rail" aria-label="Pages">
     <button class="em-tab" type="button" data-page="watch" aria-selected="true"><span class="em-live" aria-hidden="true"></span>2027 watch</button>
+    <button class="em-tab" type="button" data-page="projection" aria-selected="false">Projection to the vote</button>
     <button class="em-tab" type="button" data-page="window" aria-selected="false">Election window</button>
     <button class="em-tab" type="button" data-page="cycles" aria-selected="false">Cycle by cycle</button>
     <button class="em-tab" type="button" data-page="history" aria-selected="false">History and latest data</button>
@@ -215,6 +221,73 @@
         <h2 class="em-h">Fiscal injection cannot be tracked yet</h2>
         <div class="em-gap"><span class="em-dot" aria-hidden="true"></span>
           <p class="em-note">Monthly FGN fiscal data have not been published since December 2024, so the 2027 run-up in recurrent spending is not visible here. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times. It is the indicator most likely to move first; a 2027 card can be added once releases resume.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================== Projection -->
+  <section class="em-page" id="projection" hidden>
+    <div class="em-section">
+      <h2 class="em-section-h">Inflation and the naira to the vote, conditional on election spending</h2>
+      <p class="em-note">A conditional forecast from the paper's VARX model. It reproduces every month of data published since the model's sample ended, then projects to the vote month with election spending following the usual profile for a <span data-draw="pvote" data-source="next_vote">—</span> vote. Choose how much spending is still to come; spending already made is in the data.</p>
+      <div class="em-toolbar">
+        <span class="em-toolbar-label">Election spending still to come</span>
+        <div class="em-pills" role="group" aria-label="Election spending still to come">
+          <button class="em-pill em-spend" type="button" data-spend="0" aria-pressed="false">None</button>
+          <button class="em-pill em-spend" type="button" data-spend="0.5" aria-pressed="false">Half the usual</button>
+          <button class="em-pill em-spend" type="button" data-spend="1" aria-pressed="true">Usual cycle</button>
+          <button class="em-pill em-spend" type="button" data-spend="1.5" aria-pressed="false">1.5 times</button>
+          <button class="em-pill em-spend" type="button" data-spend="2" aria-pressed="false">Double</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-grid">
+      <article class="em-card" id="p-infl">
+        <div><h2 class="em-h">Inflation</h2><p class="em-note">Headline CPI, year-on-year, percent. In the model, election spending lowers inflation in the run-up, as the event study also finds; the rise past cycles show after the vote falls outside this window.</p></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="infl" data-k="month" data-source="projection">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="infl" data-k="now" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="range" data-source="projection">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="infl" data-k="effect" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="infl" data-k="noel" data-source="projection">—</span></div>
+        </div>
+        <div class="em-chart em-tall" data-draw="proj" data-var="infl" data-source="projection next_vote">—</div>
+      </article>
+      <article class="em-card" id="p-fx">
+        <div><h2 class="em-h">Exchange rate</h2><p class="em-note">Official naira per US dollar, monthly average.</p></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Projected for <span data-draw="pfig" data-var="fx" data-k="month" data-source="projection">—</span></span><span class="em-big em-now" data-draw="pfig" data-var="fx" data-k="now" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="range" data-source="projection">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Effect of election spending</span><span class="em-big" data-draw="pfig" data-var="fx" data-k="effect" data-source="projection">—</span><span class="em-sub" data-draw="pfig" data-var="fx" data-k="noel" data-source="projection">—</span></div>
+        </div>
+        <div class="em-chart em-tall" data-draw="proj" data-var="fx" data-source="projection next_vote">—</div>
+      </article>
+    </div>
+    <ul class="em-legend" aria-label="Chart key">
+      <li><span class="em-sw obs"></span>Published data</li>
+      <li><span class="em-sw proj"></span>Projection, chosen spending</li>
+      <li><span class="em-sw fan"></span>68% and 90% ranges</li>
+      <li><span class="em-sw noel"></span>No election spending this cycle</li>
+      <li><span class="em-sw win"></span>Election window</li>
+    </ul>
+
+    <div class="em-page">
+      <article class="em-card" id="p-table-card">
+        <div><h2 class="em-h">Month by month</h2><p class="em-note">Projection with the chosen spending, and the path with no election spending this cycle. Months with published data show the published figure.</p></div>
+        <div class="em-table-wrap">
+          <table class="em-table" id="p-table">
+            <thead><tr><th scope="col">Month</th><th scope="col">Inflation</th><th scope="col">No election spending</th><th scope="col">Naira per $</th><th scope="col">No election spending</th></tr></thead>
+            <tbody data-draw="ptable" data-source="projection"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="em-card" id="p-method">
+        <h2 class="em-h">How the projection is built</h2>
+        <ol class="em-steps">
+          <li>The model is the paper's VARX (inflation, naira depreciation, fiscal and liquidity injection, with the Election Spending Index and exchange-rate regime dummies), estimated on 2000–2024 and unchanged.</li>
+          <li>It starts in December 2024, the last month with fiscal data, and is forced to match every published month of inflation, depreciation and the Liquidity Injection Index since. The fiscal index after 2024 is inferred, not observed.</li>
+          <li>Election spending follows the index profile used for past cycles, rising from six months before the vote. The effect of spending holds every other shock fixed, as in the paper's counterfactual.</li>
+          <li>The 2023 and 2024 regime dummies were fitted on the unification and float, so left alone they pull the projection back towards 2023–24 devaluation rates. The projection instead carries forward the average shock of the last twelve observed months (an intercept correction), assuming the post-2024 pattern continues. The election effect does not depend on this choice.</li>
+          <li>The model works with year-on-year depreciation, so the projected naira path inherits the month-to-month pattern of a year earlier (for example the rise in late 2025).</li>
+          <li>The ranges reflect shock uncertainty only, not uncertainty about the model's coefficients, so the true range is wider. Spending is the simulated index, not measured outlays.</li>
+        </ol>
       </article>
     </div>
   </section>
@@ -584,6 +657,7 @@
     document.querySelectorAll('.em-cycle').forEach((b) => b.addEventListener('click', () => dash.setParams({ cycle: b.dataset.cycle })));
     document.querySelectorAll('.em-mode').forEach((b) => b.addEventListener('click', () => dash.setParams({ irf_mode: b.dataset.mode })));
     document.querySelectorAll('.em-cfvar').forEach((s) => s.addEventListener('change', () => dash.setParams({ cf_var: s.value })));
+    document.querySelectorAll('.em-spend').forEach((b) => b.addEventListener('click', () => dash.setParams({ spend: b.dataset.spend })));
 
     dash.onData(() => {
       const p = dash.params();
@@ -591,6 +665,8 @@
       document.querySelectorAll('.em-cycle').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cycle === cycle ? 'true' : 'false'));
       document.querySelectorAll('.em-mode').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
       document.querySelectorAll('.em-cfvar').forEach((s) => { s.value = cf; });
+      const sp = String(p.spend ?? '1');
+      document.querySelectorAll('.em-spend').forEach((b) => b.setAttribute('aria-pressed', b.dataset.spend === sp ? 'true' : 'false'));
       document.querySelectorAll('.em-when-all').forEach((e) => { e.hidden = cycle !== 'All'; });
     });
   })();
@@ -867,6 +943,119 @@
           ['var(--cds-chart-muted)', 'Normal times', EM.fmtVal(at(nor, k)?.y, fmt)]];
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
         tip.show(x(k) * sb.width / W + (sb.left - box.left), y(main.y) * sb.height / H, k === 0 ? 'Vote month' : EM.ago(k).replace(/^./, (c) => c.toUpperCase()), lines);
+      })
+      .on('pointerleave', () => { tip.hide(); rule.style('display', 'none'); dot.style('display', 'none'); });
+  });
+</script>
+
+<script>
+  /* ---------- projection to the vote ---------- */
+  EM.Z90 = 1.645; EM.Z68 = 0.994;
+  /* one row per month: published value, projection under spending l, no-election path, standard deviation */
+  EM.proj = (v) => {
+    const rows = EM.rows('projection'); if (!rows) return null;
+    const l = +(dash.params().spend ?? 1);
+    return rows.map((r) => {
+      const t = new Date(r.date), n = EM.num;
+      if (v === 'infl') {
+        const mean = n(r.infl_mean) + (l - 1) * n(r.infl_ahead);
+        return { t, k: +r.k, obs: n(r.infl_obs), y: mean, sd: n(r.infl_sd), noel: n(r.infl_mean) - n(r.infl_contrib),
+          eff: n(r.infl_contrib) + (l - 1) * n(r.infl_ahead), lvl: (d) => d };
+      }
+      const lag = n(r.fx_lag12), lvl = (d) => lag * Math.exp(d / 100);
+      const dep = n(r.dep_mean) + (l - 1) * n(r.dep_ahead), noel = lvl(n(r.dep_mean) - n(r.dep_contrib));
+      return { t, k: +r.k, obs: n(r.fx_obs), y: lvl(dep), dep, sd: n(r.dep_sd), noel, eff: lvl(dep) - noel, lvl };
+    });
+  };
+  EM.band = (d, v, z) => (v === 'infl' ? [d.y - z * d.sd, d.y + z * d.sd] : [d.lvl(d.dep - z * d.sd), d.lvl(d.dep + z * d.sd)]);
+  EM.pfmt = (v, x) => (v === 'infl' ? d3.format('.1f')(x) + '%' : '₦' + d3.format(',.0f')(x));
+
+  dash.draw('pvote', (el) => {
+    const nv = EM.vote();
+    el.textContent = nv ? d3.utcFormat('%-d %B %Y')(new Date(nv.vote_date + 'T00:00:00Z')) : '—';
+  });
+
+  dash.draw('pfig', (el) => {
+    const v = el.dataset.var, D = EM.proj(v);
+    if (!D || !D.length) { el.textContent = '—'; return; }
+    const e = D[D.length - 1];
+    const [lo, hi] = EM.band(e, v, EM.Z90);
+    const out = {
+      month: () => d3.utcFormat('%B %Y')(e.t),
+      now: () => EM.pfmt(v, e.y),
+      range: () => `90% range ${EM.pfmt(v, lo)} to ${EM.pfmt(v, hi)}`,
+      effect: () => (v === 'infl' ? EM.fmtVal(e.eff, 'pp') : (e.eff < 0 ? '−' : '+') + '₦' + d3.format(',.0f')(Math.abs(e.eff))),
+      noel: () => (v === 'infl' ? `No election spending: ${EM.pfmt(v, e.noel)}`
+        : `${d3.format('.1f')(Math.abs(100 * (e.y / e.noel - 1)))}% ${e.y >= e.noel ? 'weaker' : 'stronger'} than with no election spending (${EM.pfmt(v, e.noel)})`),
+    }[el.dataset.k];
+    el.textContent = out ? out() : '—';
+  });
+
+  dash.draw('ptable', (tb) => {
+    const I = EM.proj('infl'), F = EM.proj('fx'); tb.replaceChildren(); if (!I || !F) return;
+    I.forEach((a, i) => {
+      if (a.k < -4) return;
+      const b = F[i], tr = document.createElement('tr');
+      const cell = (d, v) => (!Number.isNaN(d.obs) ? EM.pfmt(v, d.obs) + ' (published)' : EM.pfmt(v, d.y));
+      [d3.utcFormat('%b %Y')(a.t) + (a.k === 0 ? ' (vote)' : ''), cell(a, 'infl'), EM.pfmt('infl', a.noel), cell(b, 'fx'), EM.pfmt('fx', b.noel)]
+        .forEach((t, j) => { const c = document.createElement(j ? 'td' : 'th'); if (!j) c.scope = 'row'; c.textContent = t; tr.append(c); });
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('proj', (el) => {
+    const v = el.dataset.var, D = EM.proj(v);
+    if (!D) { EM.placeholder(el, ['projection']); return; }
+    const obs = D.filter((d) => !Number.isNaN(d.obs));
+    const lastObs = obs[obs.length - 1];
+    /* the projection line starts at the last published month */
+    const fut = D.filter((d) => d.t >= lastObs.t).map((d) => (d === lastObs ? { ...d, y: d.obs, sd: 0, start: true } : d));
+    const noel = D.filter((d) => d.k >= -7);
+    const band = (z) => fut.map((d) => { const [lo, hi] = d.start ? [d.y, d.y] : EM.band(d, v, z); return { t: d.t, lo, hi }; });
+    const b90 = band(EM.Z90), b68 = band(EM.Z68);
+    const vals = [...obs.map((d) => d.obs), ...b90.flatMap((d) => [d.lo, d.hi]), ...noel.map((d) => d.noel)];
+    const f = EM.frame(el, 340, d3.extent(vals), v === 'fx' ? (q) => d3.format(',')(q) : null, 5);
+    const { svg, y, m, W, H } = f;
+    const x = d3.scaleUtc([D[0].t, D[D.length - 1].t], [m.l, W - m.r - 50]);
+    const nv = EM.vote();
+    if (nv) {
+      const vm = new Date(nv.vote_month), a = d3.utcMonth.offset(vm, -6);
+      f.gWin.append('rect').attr('class', 'em-win').attr('x', x(a)).attr('width', x(vm) - x(a) + 8).attr('y', m.t - 14).attr('height', H - m.b - m.t + 14);
+      svg.append('text').attr('class', 'em-win-label').attr('x', x(a) + 4).attr('y', m.t - 4).text('Election window');
+      svg.append('line').attr('class', 'em-vote').attr('x1', x(vm)).attr('x2', x(vm)).attr('y1', m.t - 14).attr('y2', H - m.b);
+    }
+    const nt = Math.max(3, Math.min(6, Math.floor((W - m.l) / 110)));
+    svg.append('g').selectAll('text').data(x.ticks(nt)).join('text').attr('class', 'em-tick').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d)).attr('y', H - 6).text(d3.utcFormat('%b %Y'));
+    const cn = 'var(--em-now)', c0 = EM.color(0);
+    const area = d3.area().x((d) => x(d.t)).y0((d) => y(d.lo)).y1((d) => y(d.hi));
+    svg.append('path').datum(b90).style('fill', cn).style('fill-opacity', 0.09).attr('d', area);
+    svg.append('path').datum(b68).style('fill', cn).style('fill-opacity', 0.14).attr('d', area);
+    svg.append('path').datum(noel).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 1.75)
+      .style('stroke-dasharray', '5 4').attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.noel)));
+    svg.append('path').datum(obs).style('fill', 'none').style('stroke', c0).style('stroke-width', 2).style('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.obs)));
+    svg.append('path').datum(fut).style('fill', 'none').style('stroke', cn).style('stroke-width', 2.75).style('stroke-linecap', 'round')
+      .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.y)));
+    const e = fut[fut.length - 1];
+    svg.append('circle').attr('cx', x(e.t)).attr('cy', y(e.y)).attr('r', 7).style('fill', cn).style('fill-opacity', 0.15);
+    svg.append('circle').attr('cx', x(e.t)).attr('cy', y(e.y)).attr('r', 3.75).style('fill', cn).style('stroke', '#fff').style('stroke-width', 1.5);
+    svg.append('text').attr('class', 'em-tick').attr('x', x(e.t) + 10).attr('y', y(e.y)).attr('dy', '0.32em').style('fill', cn)
+      .style('font-weight', 600).text(EM.pfmt(v, e.y));
+    const dot = svg.append('circle').attr('r', 3.5).style('display', 'none');
+    const rule = svg.append('line').style('stroke', 'var(--cds-chart-axis)').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const tip = EM.tip(el); const bis = d3.bisector((d) => d.t).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
+        const isObs = !Number.isNaN(d.obs), yv = isObs ? d.obs : d.y;
+        rule.style('display', null).attr('x1', x(d.t)).attr('x2', x(d.t));
+        dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(yv)).style('fill', isObs ? c0 : cn);
+        const lines = [[isObs ? c0 : cn, isObs ? 'Published' : 'Projection', EM.pfmt(v, yv)]];
+        if (!isObs) { const [lo, hi] = EM.band(d, v, EM.Z90); lines.push([null, '90% range', `${EM.pfmt(v, lo)} to ${EM.pfmt(v, hi)}`]); }
+        if (d.k >= -7) lines.push(['var(--cds-chart-muted)', 'No election spending', EM.pfmt(v, d.noel)]);
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(yv) * sb.height / H, d3.utcFormat('%B %Y')(d.t), lines);
       })
       .on('pointerleave', () => { tip.hide(); rule.style('display', 'none'); dot.style('display', 'none'); });
   });
