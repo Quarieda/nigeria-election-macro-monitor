@@ -17,3 +17,4 @@ logs/
 
 # Node dependencies for the paper builder (npm install in scripts/docs)
 node_modules/
+.claude/settings.local.json
