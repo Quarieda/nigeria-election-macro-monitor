@@ -736,7 +736,7 @@
       const last = d3.max(w, (r) => r.date);
       const k = d3.utcMonth.count(vm, new Date(last));
       set('latest', d3.utcFormat('%B %Y')(new Date(last)));
-      set('pos', 'Month ' + (k > 0 ? '+' : k < 0 ? '−' : '') + Math.abs(k) + ': ' + EM.ago(k));
+      set('pos', EM.ago(k).replace(/^./, (c) => c.toUpperCase()));
     }
     set('win', d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, -6)) + ' – ' + d3.utcFormat('%b %Y')(d3.utcMonth.offset(vm, 2)));
   });
@@ -754,11 +754,14 @@
     const desc = (r, up, down) => `${r.value >= 0 ? up : down} ${EM.fmtVal(Math.abs(r.value), EM.UNIT[r.variable]).replace('+', '')}`;
     if (by.inflation) parts.push(`inflation has ${desc(by.inflation, 'risen', 'fallen')} (past cycles averaged ${EM.fmtVal(by.inflation.avg, 'pp')} by this point)`);
     if (by.fx) parts.push(`the naira has ${by.fx.value >= 0 ? 'weakened' : 'strengthened'} ${d3.format('.1f')(Math.abs(by.fx.value))}% against the dollar (past average ${EM.fmtVal(by.fx.avg, 'pct')})`);
-    const below = rows.filter((r) => r.status === 'below').map((r) => EM.LABEL[r.variable].toLowerCase());
-    const above = rows.filter((r) => r.status === 'above').map((r) => EM.LABEL[r.variable].toLowerCase());
+    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher' };
+    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower' };
+    const above = rows.filter((r) => r.status === 'above').map((r) => HI[r.variable]);
+    const below = rows.filter((r) => r.status === 'below').map((r) => LO[r.variable]);
+    const list = (a) => a.join(' and ').replace(/^./, (c) => c.toUpperCase());
     let tail = '';
-    if (above.length) tail = ` Running hotter than every past cycle: ${above.join(' and ')}.`;
-    else if (below.length) tail = ` No indicator shows more pressure than in past cycles; ${below.join(' and ')} ${below.length > 1 ? 'are' : 'is'} lower than in any of them.`;
+    if (above.length) tail = ` ${list(above)} than at this point in any past cycle.`;
+    else if (below.length) tail = ` ${list(below)} than at this point in any past cycle, and nothing shows more pressure than before past votes.`;
     el.replaceChildren();
     const b = document.createElement('b'); b.textContent = `2027 watch, vote on ${d3.utcFormat('%-d %B %Y')(new Date(nv.vote_date + 'T00:00:00Z'))}. `;
     el.append(b, document.createTextNode(`Since ${d3.utcFormat('%B %Y')(d3.utcMonth.offset(new Date(nv.vote_month), -7))}, ${parts.join(' and ')}.${tail}`));
@@ -777,7 +780,9 @@
     const u = EM.UNIT[r.variable];
     set('lab', `2027, to ${d3.utcFormat('%b %Y')(new Date(r.date))}`);
     set('now', EM.fmtVal(r.value, u));
-    set('rank', `${r.rank === 1 ? 'Highest' : r.rank === r.of ? 'Lowest' : 'Rank ' + r.rank} of ${r.of} cycles at ${EM.ago(r.k)}`);
+    const ord = ['', 'Highest', 'Second-highest', 'Third-highest'];
+    const pos = r.rank === r.of ? 'Lowest' : r.rank === r.of - 1 ? 'Second-lowest' : ord[r.rank] || `${r.rank}th highest`;
+    set('rank', `${pos} of ${r.of} cycles at ${EM.ago(r.k)}`);
     set('avg', EM.fmtVal(r.avg, u));
     set('nor', `Range ${EM.fmtVal(r.min, u)} to ${EM.fmtVal(r.max, u)}; normal times ${EM.fmtVal(r.normal, u)}`);
   });
@@ -788,7 +793,7 @@
       const r = rows.find((x) => x.variable === v && x.segment === 'after_vote' && x.cycle === 'All'); if (!r) continue;
       const u = EM.UNIT[v];
       const tr = document.createElement('tr');
-      const cells = [EM.LABEL[v] + (v === 'fx' ? ' (naira per $)' : ''), EM.fmtVal(r.election_change, u), EM.fmtVal(r.normal_change, u), `${r.cycles_above_normal} of ${r.cycles}`];
+      const cells = [EM.LABEL[v] + (v === 'fx' ? ' (naira per $)' : ''), EM.fmtVal(r.election_change, u), EM.fmtVal(r.normal_change, u), `${Math.round(r.cycles_above_normal)} of ${Math.round(r.cycles)}`];
       cells.forEach((t, i) => { const c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.append(c); });
       tb.append(tr);
     }
