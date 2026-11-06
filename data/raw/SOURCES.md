@@ -14,7 +14,8 @@ Files in `data/raw/manual/` are entered or downloaded by hand and documented bel
 | api_exchange_rates_monthly_avg.json | GetAllMonthlyAvgExchRates | DAS / IFEM / BDC averages | Monthly | 2004–2021 |
 | api_omo_auctions.json | GetAllSecuritiesOMO | OMO auction results | Per auction | 2002– |
 | api_ntb_auctions.json | GetAllSecuritiesNTB | NTB primary auctions | Per auction | 2002– |
-| api_cbn_daily_operations.json | GetAllFinancialData | OMO sales/repayments, SDF, repo | Daily | Nov 2009– |
+| api_cbn_daily_operations.json | GetAllFinancialData | OMO sales/repayments, SDF, repo; banks' opening balance at the CBN (interbank liquidity) | Daily | Nov 2009– |
+| api_external_reserves_daily.json | GetAllReserves | Gross, liquid and blocked external reserves (USD) | Daily | Apr 2006– |
 | api_money_market_monthly.json | GetAllMoneyMarketIndicators | MPR, T-bill rate, interbank | Monthly | 2006– |
 | api_crude_oil_monthly.json | GetAllCrudeOilPrices | Bonny Light price, production | Monthly | 2006– |
 

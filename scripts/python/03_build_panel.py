@@ -190,25 +190,54 @@ P["mpr"] = S("mpr").reindex(IDX_BUF)
 describe("oil_price", "Crude oil price (Bonny Light)", "USD per barrel", "CBN API (from 2006)")
 describe("mpr", "Monetary policy rate", "percent", "CBN API (from 2006)")
 
-# Hand-compiled series (02b_import_manual_series.py). Monitoring and candidate controls only: the model does
-# not use them, so adding them leaves the paper's results unchanged.
+# Monitoring series and candidate controls. The model does not use them, so they leave the paper's results unchanged.
+# Updated automatically from CBN APIs: external reserves (GetAllReserves) and interbank liquidity (banks' balance at
+# the CBN from GetAllFinancialData). Hand-compiled (02b_import_manual_series.py): ASI, FAAC shared (OAGF), GDP, and
+# reserves before the CBN daily series starts (Apr 2006).
+def cbn_daily(fname: str, date_col: str, value_col: str, scale: float) -> pd.Series:
+    """Daily CBN API series: dd/mm/yyyy dates; on duplicate dates keep the latest record (highest id)."""
+    d = pd.DataFrame(json.loads((RAW / "cbn" / fname).read_text(encoding="utf-8")))
+    d["date"] = pd.to_datetime(d[date_col], format="%d/%m/%Y", errors="coerce")
+    d["v"] = pd.to_numeric(d[value_col], errors="coerce") / scale
+    d = d.dropna(subset=["date"]).sort_values(["date", "id"]).drop_duplicates("date", keep="last")
+    return d.set_index("date").v
+
+
 MAN = ROOT / "data" / "interim" / "manual"
+rd = lambda f: pd.read_csv(MAN / f, parse_dates=["date"]).set_index("date").sort_index()
+
+# External reserves, USD million, end of month: CBN daily gross reserves from Apr 2006, the workbook before that
+res_d = cbn_daily("api_external_reserves_daily.json", "moveDate", "gross", 1e6)
+res_m = res_d.groupby(res_d.index.to_period("M")).last()
+res_m.index = res_m.index.to_timestamp()
+if (MAN / "external_reserves_monthly.csv").exists():
+    early = rd("external_reserves_monthly.csv").ext_reserves_usd_m
+    res_m = res_m.combine_first(early[early.index < res_m.index.min()])
+P["ext_reserves"] = res_m.reindex(IDX_BUF)
+P["ext_reserves_growth_yoy"] = yoy(P.ext_reserves)
+describe("ext_reserves", "Gross external reserves, end of month", "USD million",
+         "CBN API GetAllReserves (daily gross, last value of the month) from Apr 2006; hand-compiled workbook before")
+describe("ext_reserves_growth_yoy", "External reserves, year-on-year", "percent (log x100)", "100*12-month log change")
+
+# Interbank liquidity, NGN billion: monthly average of banks' opening balance at the CBN (= previous working day's
+# closing balance). Exact zeros sit between balances of NGN 50-300 bn and are blank records, so they are treated
+# as missing; small negative balances are kept. Months with fewer than 5 records are left empty.
+ibl = cbn_daily("api_cbn_daily_operations.json", "recDate", "opeBal", 1e3)
+ibl = ibl.mask(ibl == 0)
+g = ibl.groupby(ibl.index.to_period("M"))
+ibl_m = g.mean().where(g.count() >= 5)
+ibl_m.index = ibl_m.index.to_timestamp()
+P["interbank_net_bal"] = ibl_m.reindex(IDX_BUF)
+describe("interbank_net_bal", "Interbank liquidity: banks' net balance at the CBN", "NGN billion",
+         "CBN API GetAllFinancialData, monthly average of daily opening balances (previous day's closing); "
+         "zero records treated as missing; from Nov 2009")
+
 if MAN.exists():
-    rd = lambda f: pd.read_csv(MAN / f, parse_dates=["date"]).set_index("date").sort_index()
     P["asi"] = rd("asi_monthly.csv").asi.reindex(IDX_BUF)
     P["asi_growth_yoy"] = yoy(P.asi)
-    P["ext_reserves"] = rd("external_reserves_monthly.csv").ext_reserves_usd_m.reindex(IDX_BUF)
-    P["ext_reserves_growth_yoy"] = yoy(P.ext_reserves)
-    daily = rd("interbank_balances_daily.csv")
-    m = daily.resample("MS").mean()
-    P["interbank_net_bal"] = m.net_industry.reindex(IDX_BUF)
     P["faac_shared"] = rd("faac_shared_monthly.csv").faac_shared.reindex(IDX_BUF)
     describe("asi", "NGX All-Share Index", "index points", "Hand-compiled (v3 update workbook), monthly")
     describe("asi_growth_yoy", "All-Share Index, year-on-year", "percent (log x100)", "100*12-month log change")
-    describe("ext_reserves", "Gross external reserves", "USD million", "Hand-compiled (v3 update workbook), monthly")
-    describe("ext_reserves_growth_yoy", "External reserves, year-on-year", "percent (log x100)", "100*12-month log change")
-    describe("interbank_net_bal", "Closing net industry balance (interbank liquidity)", "NGN billion",
-             "Monthly average of daily closing net industry balances (v3 update workbook); zero days treated as missing; from Jun 2010")
     describe("faac_shared", "FAAC amount shared (OAGF)", "NGN million",
              "Office of the Accountant-General of the Federation, via the v3 update workbook (entered in NGN billion) "
              "from Jul 2023; a different measure from the CBN distributable pool (faac), kept separate")

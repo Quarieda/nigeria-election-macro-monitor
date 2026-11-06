@@ -43,6 +43,7 @@ API_ENDPOINTS = {
     "api_ntb_auctions.json": "/api/GetAllSecuritiesNTB",
     "api_omo_auctions.json": "/api/GetAllSecuritiesOMO",
     "api_cbn_daily_operations.json": "/api/GetAllFinancialData",
+    "api_external_reserves_daily.json": "/api/GetAllReserves",
     "api_crude_oil_monthly.json": "/api/GetAllCrudeOilPrices",
     "api_annual_bulletin_index.json": "/api/GetAnnualStatBulletin",
     "api_quarterly_bulletin_index.json": "/api/GetQtrlyStatBulletin",
