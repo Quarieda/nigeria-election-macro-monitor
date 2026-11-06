@@ -227,10 +227,18 @@ ibl = ibl.mask(ibl == 0)
 g = ibl.groupby(ibl.index.to_period("M"))
 ibl_m = g.mean().where(g.count() >= 5)
 ibl_m.index = ibl_m.index.to_timestamp()
+# The CBN feed has gaps (Aug 2010 - Feb 2011, Aug 2014, Oct 2022); those months come from the hand-compiled daily
+# closing balances, which match the CBN series (same balance, one day apart; monthly correlation 0.96).
+if (MAN / "interbank_balances_daily.csv").exists():
+    wb = rd("interbank_balances_daily.csv").net_industry
+    wg = wb.groupby(wb.index.to_period("M"))
+    wb_m = wg.mean().where(wg.count() >= 5)
+    wb_m.index = wb_m.index.to_timestamp()
+    ibl_m = ibl_m.combine_first(wb_m)
 P["interbank_net_bal"] = ibl_m.reindex(IDX_BUF)
 describe("interbank_net_bal", "Interbank liquidity: banks' net balance at the CBN", "NGN billion",
-         "CBN API GetAllFinancialData, monthly average of daily opening balances (previous day's closing); "
-         "zero records treated as missing; from Nov 2009")
+         "CBN API GetAllFinancialData, monthly average of daily opening balances (previous day's closing), from "
+         "Nov 2009; months the feed misses filled from the hand-compiled daily closing balances; zero records treated as missing")
 
 if MAN.exists():
     P["asi"] = rd("asi_monthly.csv").asi.reindex(IDX_BUF)
