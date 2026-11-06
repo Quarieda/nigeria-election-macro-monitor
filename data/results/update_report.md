@@ -1,7 +1,7 @@
-# Data update report, 04 November 2026
+# Data update report, 06 November 2026
 
-- Changed sources: none (forced rebuild)
-- Paper results (estimation window 2000-01 to 2024-12): CHANGED, rebuild the paper sections
+- Changed sources: data/raw/manual (hand-compiled files)
+- Paper results (estimation window 2000-01 to 2024-12): unchanged
 - Bulletin editions used: asb_latest_financial_sector.xlsx: stabull-2025-02; asb_latest_real_sector.xlsx: stabull-2025-04; asb_latest_external_sector.xlsx: stabull-2025-05; asb2023_public_finance.xlsx: stabull-2023-03; qsb_latest_tables.xlsx: stabull-2026-no2b; qsb_fiscal_tables.xlsx: stabull-2024-no4b
 
 | Series | Latest month | Latest value |
