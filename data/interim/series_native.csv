@@ -5585,7 +5585,7 @@ fx_official_daily,2022-03-23,415.75,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-03-24,415.75,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-03-25,415.73,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-03-28,415.75,D,CBN API GetAllExchangeRates
-fx_official_daily,2022-03-29,415.75,D,CBN API GetAllExchangeRates
+fx_official_daily,2022-03-29,415.72,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-03-30,415.75,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-04-01,415.72,D,CBN API GetAllExchangeRates
 fx_official_daily,2022-04-04,415.72,D,CBN API GetAllExchangeRates
@@ -5998,7 +5998,7 @@ fx_official_daily,2023-12-05,951.941,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-06,886.658,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-07,886.658,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-08,1012.62,D,CBN API GetAllExchangeRates
-fx_official_daily,2023-12-12,853.277,D,CBN API GetAllExchangeRates
+fx_official_daily,2023-12-12,848.78,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-13,912.7809,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-14,869.633,D,CBN API GetAllExchangeRates
 fx_official_daily,2023-12-15,861.652,D,CBN API GetAllExchangeRates
@@ -6712,6 +6712,8 @@ fx_official_daily,2026-10-29,1346.4108,D,CBN API GetAllExchangeRates
 fx_official_daily,2026-10-30,1345.7565,D,CBN API GetAllExchangeRates
 fx_official_daily,2026-11-02,1347.4435,D,CBN API GetAllExchangeRates
 fx_official_daily,2026-11-03,1346.4348,D,CBN API GetAllExchangeRates
+fx_official_daily,2026-11-04,1347.2983,D,CBN API GetAllExchangeRates
+fx_official_daily,2026-11-05,1348.2416,D,CBN API GetAllExchangeRates
 fx_official_avg,1981-01-01,0.5323,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
 fx_official_avg,1981-02-01,0.5469,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
 fx_official_avg,1981-03-01,0.5722,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
@@ -7262,7 +7264,7 @@ fx_official_avg,2026-07-01,1372.7523173913044,M,CBN ASB latest Table D.4.1; mont
 fx_official_avg,2026-08-01,1352.47312,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
 fx_official_avg,2026-09-01,1326.8076999999998,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
 fx_official_avg,2026-10-01,1338.4897952380952,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
-fx_official_avg,2026-11-01,1346.9391500000002,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
+fx_official_avg,2026-11-01,1347.35455,M,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API
 m3,2009-12-01,10780627.14,M,CBN API GetAllMoneyAndCreditStats
 m3,2010-01-01,10478417.29,M,CBN API GetAllMoneyAndCreditStats
 m3,2010-02-01,10792645.17,M,CBN API GetAllMoneyAndCreditStats
@@ -13529,6 +13531,7 @@ ntb_sales_auction,2026-09-23,497584.16000000003,Auction,CBN API api_ntb_auctions
 ntb_sales_auction,2026-10-07,968473.754,Auction,CBN API api_ntb_auctions.json
 ntb_sales_auction,2026-10-14,269061.0,Auction,CBN API api_ntb_auctions.json
 ntb_sales_auction,2026-10-28,71156.209,Auction,CBN API api_ntb_auctions.json
+ntb_sales_auction,2026-11-04,509401.191,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2003-04-03,0.0,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2003-04-10,0.0,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2003-04-17,0.0,Auction,CBN API api_ntb_auctions.json
@@ -14327,6 +14330,7 @@ ntb_repaid_auction,2026-09-23,0.0,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2026-10-07,0.0,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2026-10-14,0.0,Auction,CBN API api_ntb_auctions.json
 ntb_repaid_auction,2026-10-28,0.0,Auction,CBN API api_ntb_auctions.json
+ntb_repaid_auction,2026-11-04,0.0,Auction,CBN API api_ntb_auctions.json
 omo_sales_daily,2009-11-02,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2009-11-03,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2009-11-04,0.0,D,CBN API GetAllFinancialData
@@ -15684,7 +15688,7 @@ omo_sales_daily,2017-03-28,43351.25,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-03-29,15928.32,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-03-30,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-03-31,41572.74,D,CBN API GetAllFinancialData
-omo_sales_daily,2017-04-03,25057.32,D,CBN API GetAllFinancialData
+omo_sales_daily,2017-04-03,7038.91,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-04-05,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-04-06,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2017-04-10,14172.17,D,CBN API GetAllFinancialData
@@ -17960,6 +17964,9 @@ omo_sales_daily,2026-10-29,244936.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2026-10-30,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2026-11-02,0.0,D,CBN API GetAllFinancialData
 omo_sales_daily,2026-11-03,0.0,D,CBN API GetAllFinancialData
+omo_sales_daily,2026-11-04,0.0,D,CBN API GetAllFinancialData
+omo_sales_daily,2026-11-05,0.0,D,CBN API GetAllFinancialData
+omo_sales_daily,2026-11-06,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2009-11-02,12111.87,D,CBN API GetAllFinancialData
 omo_repay_daily,2009-11-03,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2009-11-04,0.0,D,CBN API GetAllFinancialData
@@ -19663,7 +19670,7 @@ omo_repay_daily,2018-09-07,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-10,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-11,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-12,0.0,D,CBN API GetAllFinancialData
-omo_repay_daily,2018-09-13,268332.63,D,CBN API GetAllFinancialData
+omo_repay_daily,2018-09-13,366048.31,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-14,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-17,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2018-09-18,0.0,D,CBN API GetAllFinancialData
@@ -21593,6 +21600,9 @@ omo_repay_daily,2026-10-29,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2026-10-30,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2026-11-02,0.0,D,CBN API GetAllFinancialData
 omo_repay_daily,2026-11-03,2016400.0,D,CBN API GetAllFinancialData
+omo_repay_daily,2026-11-04,0.0,D,CBN API GetAllFinancialData
+omo_repay_daily,2026-11-05,0.0,D,CBN API GetAllFinancialData
+omo_repay_daily,2026-11-06,0.0,D,CBN API GetAllFinancialData
 fgn_retained_revenue_m,2010-01-01,192749.4,M,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF)
 fgn_retained_revenue_m,2010-02-01,265323.10000000003,M,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF)
 fgn_retained_revenue_m,2010-03-01,195561.9,M,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF)

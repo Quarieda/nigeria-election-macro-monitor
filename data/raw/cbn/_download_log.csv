@@ -1,20 +1,20 @@
 file,edition,url,downloaded_utc,bytes,sha256_16
-api_money_credit_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllMoneyAndCreditStats,2026-11-06T12:23:17+00:00,272900,c2c7161e55fc5944
-api_inflation_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllInflationRates,2026-11-06T12:23:18+00:00,88334,8c554e49b5eac0ae
-api_money_market_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllMoneyMarketIndicators,2026-11-06T12:23:19+00:00,76748,933eb58e78fd9fa2
-api_exchange_rates_daily.json,live API,https://www.cbn.gov.ng/api/GetAllExchangeRates,2026-11-06T12:23:21+00:00,8190880,d4944f2d9de8bf6a
-api_exchange_rates_monthly_avg.json,live API,https://www.cbn.gov.ng/api/GetAllMonthlyAvgExchRates,2026-11-06T12:23:21+00:00,35925,e6004821a9774246
-api_ntb_auctions.json,live API,https://www.cbn.gov.ng/api/GetAllSecuritiesNTB,2026-11-06T12:23:23+00:00,870825,1e95e8d3bd19338f
-api_omo_auctions.json,live API,https://www.cbn.gov.ng/api/GetAllSecuritiesOMO,2026-11-06T12:23:24+00:00,1117529,aa34f09194fe21ee
-api_cbn_daily_operations.json,live API,https://www.cbn.gov.ng/api/GetAllFinancialData,2026-11-06T12:23:25+00:00,1393317,b20c1f838d275d97
-api_external_reserves_daily.json,live API,https://www.cbn.gov.ng/api/GetAllReserves,2026-11-06T12:23:26+00:00,708281,74f39cbaf0244795
-api_crude_oil_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllCrudeOilPrices,2026-11-06T12:23:27+00:00,29929,916bcb5ae351ecfe
-api_annual_bulletin_index.json,live API,https://www.cbn.gov.ng/api/GetAnnualStatBulletin,2026-11-06T12:23:28+00:00,33102,15bf424609f43a9d
-api_quarterly_bulletin_index.json,live API,https://www.cbn.gov.ng/api/GetQtrlyStatBulletin,2026-11-06T12:23:29+00:00,77690,e4017e6283aae0b8
-asb_latest_explanatory_notes.pdf,stabull-2025-01,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Explanatory%20Notes_Final%20%28002%29.pdf,2026-11-06T12:23:30+00:00,704818,bef2ad5a1574a378
-asb_latest_financial_sector.xlsx,stabull-2025-02,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Financial%20%20SectorF.xlsx,2026-11-06T12:23:33+00:00,4309477,d20d3bd9f344aaf8
-asb_latest_real_sector.xlsx,stabull-2025-04,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Real%20SectorF.xlsx,2026-11-06T12:23:35+00:00,4350810,756a1e6f795997c8
-asb_latest_external_sector.xlsx,stabull-2025-05,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_External%20%20SectorF.xlsx,2026-11-06T12:23:37+00:00,1380784,7f6b36a37629e83b
-asb2023_public_finance.xlsx,stabull-2023-03,https://www.cbn.gov.ng/Out/2024/STD/2023%20Statistics%20Bulletin_Public%20Finance.xlsx,2026-11-06T12:23:38+00:00,177881,30a4d254b6f7943f
-qsb_latest_tables.xlsx,stabull-2026-no2b,https://www.cbn.gov.ng/Out/2026/STD/Q2%202026%20bulletin_Combine.xlsx,2026-11-06T12:23:41+00:00,10442683,60349b7f2d58a637
-qsb_fiscal_tables.xlsx,stabull-2024-no4b,https://www.cbn.gov.ng/Out/2025/STD/2024Q4%20Statisitical%20Bulletin.xlsx,2026-11-06T12:23:54+00:00,5708533,93a1694779953d38
+api_money_credit_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllMoneyAndCreditStats,2026-11-06T12:31:52+00:00,272900,c2c7161e55fc5944
+api_inflation_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllInflationRates,2026-11-06T12:31:53+00:00,88334,8c554e49b5eac0ae
+api_money_market_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllMoneyMarketIndicators,2026-11-06T12:31:54+00:00,76748,933eb58e78fd9fa2
+api_exchange_rates_daily.json,live API,https://www.cbn.gov.ng/api/GetAllExchangeRates,2026-11-06T12:31:57+00:00,8190880,d4944f2d9de8bf6a
+api_exchange_rates_monthly_avg.json,live API,https://www.cbn.gov.ng/api/GetAllMonthlyAvgExchRates,2026-11-06T12:31:58+00:00,35925,e6004821a9774246
+api_ntb_auctions.json,live API,https://www.cbn.gov.ng/api/GetAllSecuritiesNTB,2026-11-06T12:32:00+00:00,870825,1e95e8d3bd19338f
+api_omo_auctions.json,live API,https://www.cbn.gov.ng/api/GetAllSecuritiesOMO,2026-11-06T12:32:01+00:00,1117529,aa34f09194fe21ee
+api_cbn_daily_operations.json,live API,https://www.cbn.gov.ng/api/GetAllFinancialData,2026-11-06T12:32:03+00:00,1393317,b20c1f838d275d97
+api_external_reserves_daily.json,live API,https://www.cbn.gov.ng/api/GetAllReserves,2026-11-06T12:32:04+00:00,708281,74f39cbaf0244795
+api_crude_oil_monthly.json,live API,https://www.cbn.gov.ng/api/GetAllCrudeOilPrices,2026-11-06T12:32:05+00:00,29929,916bcb5ae351ecfe
+api_annual_bulletin_index.json,live API,https://www.cbn.gov.ng/api/GetAnnualStatBulletin,2026-11-06T12:32:07+00:00,33102,15bf424609f43a9d
+api_quarterly_bulletin_index.json,live API,https://www.cbn.gov.ng/api/GetQtrlyStatBulletin,2026-11-06T12:32:08+00:00,77690,e4017e6283aae0b8
+asb_latest_explanatory_notes.pdf,stabull-2025-01,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Explanatory%20Notes_Final%20%28002%29.pdf,2026-11-06T12:32:10+00:00,704818,bef2ad5a1574a378
+asb_latest_financial_sector.xlsx,stabull-2025-02,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Financial%20%20SectorF.xlsx,2026-11-06T12:32:15+00:00,4309477,d20d3bd9f344aaf8
+asb_latest_real_sector.xlsx,stabull-2025-04,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_Real%20SectorF.xlsx,2026-11-06T12:32:20+00:00,4350810,756a1e6f795997c8
+asb_latest_external_sector.xlsx,stabull-2025-05,https://www.cbn.gov.ng/Out/2026/STD/2025%20Statistical%20Bulletin_External%20%20SectorF.xlsx,2026-11-06T12:32:22+00:00,1380784,7f6b36a37629e83b
+asb2023_public_finance.xlsx,stabull-2023-03,https://www.cbn.gov.ng/Out/2024/STD/2023%20Statistics%20Bulletin_Public%20Finance.xlsx,2026-11-06T12:32:24+00:00,177881,30a4d254b6f7943f
+qsb_latest_tables.xlsx,stabull-2026-no2b,https://www.cbn.gov.ng/Out/2026/STD/Q2%202026%20bulletin_Combine.xlsx,2026-11-06T12:32:30+00:00,10442683,60349b7f2d58a637
+qsb_fiscal_tables.xlsx,stabull-2024-no4b,https://www.cbn.gov.ng/Out/2025/STD/2024Q4%20Statisitical%20Bulletin.xlsx,2026-11-06T12:32:40+00:00,5708533,93a1694779953d38

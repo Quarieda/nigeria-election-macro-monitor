@@ -1,7 +1,7 @@
 series_id,block,label,unit,freq,start,end,n_obs,source,notes
 cpi_index,Prices,"Composite CPI, all items (linked series)","index, Dec 2024=100",M,2000-01-01,2024-11-01,299,"CBN QSB latest, Table C.1.1a (NBS)",Ends Nov 2024; from Dec 2024 the official CPI is the rebased series (2024 = 100).
 inflation_yoy,Prices,"Headline inflation, year-on-year",percent,M,2000-01-01,2026-09-01,321,"CBN QSB latest: C.1.1a to Nov 2024, C.1.1b (2024 = 100) from Dec 2024; CBN inflation API after the table end",NBS rebased the CPI in Jan 2025 (2024 = 100); the switch to the rebased headline is in Dec 2024.
-fx_official_daily,External,Official NGN/USD rate (central),NGN per USD,D,2001-12-10,2026-11-03,6093,CBN API GetAllExchangeRates,
+fx_official_daily,External,Official NGN/USD rate (central),NGN per USD,D,2001-12-10,2026-11-05,6095,CBN API GetAllExchangeRates,
 fx_official_avg,External,"Official NGN/USD rate, monthly average",NGN per USD,M,1981-01-01,2026-11-01,551,CBN ASB latest Table D.4.1; months after the bulletin = average of CBN daily API,"Reference rate changes: DAS 2002, WDAS 2006, RDAS 2013, interbank 2015, I&E 2021, unified NFEM June 2023. Structural break dummies recommended."
 m3,Monetary,Broad money M3,NGN million,M,2009-12-01,2026-09-01,201,CBN API GetAllMoneyAndCreditStats,M3 published from Dec 2009 only.
 m2,Monetary,Broad money M2,NGN million,M,1993-01-01,2026-09-01,404,CBN API GetAllMoneyAndCreditStats,
@@ -12,10 +12,10 @@ credit_to_government,Monetary,Net credit to government,NGN million,M,1993-01-01,
 credit_to_private,Monetary,Credit to private sector,NGN million,M,1993-01-01,2026-09-01,404,CBN API GetAllMoneyAndCreditStats,
 omo_sales_auction,Monetary,OMO sales (successful bids) per auction date,NGN million,Auction,2002-01-04,2026-11-03,1422,CBN API api_omo_auctions.json,
 omo_repaid_auction,Monetary,OMO repayments per auction date,NGN million,Auction,2003-04-04,2026-11-03,1360,CBN API api_omo_auctions.json,Repayment field blank for many pre-2007 auctions.
-ntb_sales_auction,Monetary,Nigerian Treasury Bills sales (successful bids) per auction date,NGN million,Auction,2002-01-03,2026-10-28,859,CBN API api_ntb_auctions.json,
-ntb_repaid_auction,Monetary,Nigerian Treasury Bills repayments per auction date,NGN million,Auction,2003-04-03,2026-10-28,798,CBN API api_ntb_auctions.json,Repayment field blank for many pre-2007 auctions.
-omo_sales_daily,Monetary,OMO sales (CBN daily operations),NGN million,D,2009-11-02,2026-11-03,3633,CBN API GetAllFinancialData,
-omo_repay_daily,Monetary,OMO repayments (CBN daily operations),NGN million,D,2009-11-02,2026-11-03,3633,CBN API GetAllFinancialData,
+ntb_sales_auction,Monetary,Nigerian Treasury Bills sales (successful bids) per auction date,NGN million,Auction,2002-01-03,2026-11-04,860,CBN API api_ntb_auctions.json,
+ntb_repaid_auction,Monetary,Nigerian Treasury Bills repayments per auction date,NGN million,Auction,2003-04-03,2026-11-04,799,CBN API api_ntb_auctions.json,Repayment field blank for many pre-2007 auctions.
+omo_sales_daily,Monetary,OMO sales (CBN daily operations),NGN million,D,2009-11-02,2026-11-06,3636,CBN API GetAllFinancialData,
+omo_repay_daily,Monetary,OMO repayments (CBN daily operations),NGN million,D,2009-11-02,2026-11-06,3636,CBN API GetAllFinancialData,
 fgn_retained_revenue_m,Fiscal,FGN retained revenue,NGN million,M,2010-01-01,2024-12-01,180,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF),2022-2024 provisional. Kept as published: Oct 2011 total expenditure is negative and Mar/Dec 2017 are unusually large (2017 monthly sum exceeds the annual table).
 fgn_total_expenditure_m,Fiscal,FGN total expenditure,NGN million,M,2010-01-01,2024-12-01,180,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF),2022-2024 provisional. Kept as published: Oct 2011 total expenditure is negative and Mar/Dec 2017 are unusually large (2017 monthly sum exceeds the annual table).
 fgn_recurrent_expenditure_m,Fiscal,FGN recurrent expenditure,NGN million,M,2010-01-01,2024-12-01,180,CBN QSB (latest edition with monthly FGN finances) Table B.2 (OAGF),2022-2024 provisional. Kept as published: Oct 2011 total expenditure is negative and Mar/Dec 2017 are unusually large (2017 monthly sum exceeds the annual table).

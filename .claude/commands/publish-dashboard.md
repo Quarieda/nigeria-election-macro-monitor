@@ -14,5 +14,7 @@ https://claude.ai/artifact/J4EiDXyJR5WvQ7PThMMmbM.
    Put the dataset updates in one ArtifactData `batch` where possible.
 3. If the manifest has `page_doc`, read `files/index.html` to get its version and `update` it from the `page_doc` file
    with that `if_version`.
-4. When every upload and update succeeded, run `python scripts/publish_dashboard.py --mark-published`.
-5. Tell the user in two or three lines what was updated (which datasets, the latest month of data) and anything that failed.
+4. If the manifest has `share_page`, republish the shareable copy: Artifact tool, action `publish`, `url` and
+   `file_path` from `share_page` (this keeps its link).
+5. When every upload and update succeeded, run `python scripts/publish_dashboard.py --mark-published`.
+6. Tell the user in two or three lines what was updated (which datasets, the latest month of data) and anything that failed.

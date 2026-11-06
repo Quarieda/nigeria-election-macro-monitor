@@ -34,6 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DASH_DATA = ROOT / "data" / "results" / "dashboard"
 PAGE = ROOT / "dashboard" / "dashboard_page.html"
+SHARE = ROOT / "dashboard" / "Nigeria_Election_Macro_Monitor_share.html"   # shareable standalone copy
+SHARE_URL = "https://claude.ai/artifact/17eMYUdpo2wWBTJiSAXoP9"
 STATE = DASH_DATA / "_published_state.json"
 LOGS = ROOT / "logs"
 URL = "https://claude.ai/artifact/J4EiDXyJR5WvQ7PThMMmbM"
@@ -69,6 +71,8 @@ def sha(p: Path) -> str:
 def current() -> dict[str, str]:
     files = {f: sha(DASH_DATA / f) for f in DATASETS if (DASH_DATA / f).exists()}
     files["page"] = sha(PAGE)
+    if SHARE.exists():
+        files["share"] = sha(SHARE)
     return files
 
 
@@ -87,7 +91,8 @@ def main() -> int:
     old = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     changed = [f for f in DATASETS if f in now_state and old.get(f) != now_state[f]]
     page_changed = old.get("page") != now_state["page"]
-    if not changed and not page_changed:
+    share_changed = "share" in now_state and old.get("share") != now_state["share"]
+    if not changed and not page_changed and not share_changed:
         print("Online dashboard already up to date.")
         return 0
 
@@ -99,11 +104,14 @@ def main() -> int:
         doc.write_text(json.dumps({"text": PAGE.read_text(encoding="utf-8"), "edit": {"via": "claude", "at": now}},
                                   ensure_ascii=False), encoding="utf-8")
         manifest["page_doc"] = str(doc)
+    if share_changed:
+        manifest["share_page"] = {"path": str(SHARE), "url": SHARE_URL}
     mpath = LOGS / "publish_manifest.json"
     mpath.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    print("To publish:", ", ".join(changed) or "-", "| page:", "yes" if page_changed else "no")
+    print("To publish:", ", ".join(changed) or "-", "| page:", "yes" if page_changed else "no",
+          "| shareable copy:", "yes" if share_changed else "no")
     if not args.headless:
-        print(f"Online dashboard has {len(changed) + page_changed} pending update(s): run /publish-dashboard in Claude Code.")
+        print(f"Online dashboard has {len(changed) + page_changed + share_changed} pending update(s): run /publish-dashboard in Claude Code.")
         return 0
 
     claude = shutil.which("claude")

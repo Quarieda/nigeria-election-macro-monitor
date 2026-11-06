@@ -157,3 +157,21 @@ window.__EM_PARAMS = {json.dumps(PARAMS)};
 out = DASH / "Nigeria_Election_Macro_Monitor.html"
 out.write_text(html, encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
+
+# Shareable copy for claude.ai: the same page and data without the document wrapper, which the host adds itself.
+# Published as its own page (see .claude/commands/publish-dashboard.md) so it has a link that can be shared.
+shareable = f"""<title>Nigeria Election Macro Monitor</title>
+<style>{TOKENS}</style>
+<script>{d3}</script>
+<script>window.__EM_DATA = {data_js};
+window.__EM_PARAMS = {json.dumps(PARAMS)};
+{SHIM}</script>
+<div id="dash-root">
+{page}
+{FOOTER.replace("Standalone copy generated", "Copy generated").replace("; it works offline and contains all data shown", "; it contains all data shown")}
+</div>
+<script>dash._start();</script>
+"""
+share_out = DASH / "Nigeria_Election_Macro_Monitor_share.html"
+share_out.write_text(shareable, encoding="utf-8")
+print(f"wrote {share_out} ({share_out.stat().st_size / 1024:.0f} KB)")
