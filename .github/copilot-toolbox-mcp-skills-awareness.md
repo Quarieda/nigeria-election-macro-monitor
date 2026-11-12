@@ -1,6 +1,6 @@
 # GitHub Copilot Toolbox — MCP & Skills awareness
 
-_Generated: 2026-11-09T14:14:30.939Z_
+_Generated: 2026-11-12T12:46:43.636Z_
 
 ## How to use this report
 
@@ -122,6 +122,9 @@ _None found (or no workspace open)._
 - **skill-creator** — `C:\Users\LENOVO\.claude\skills\skill-creator`
   - Create new skills, modify and improve existing skills. Use when users want to create a skill from scratch, edit, or optimize an existing skill.
 
+- **agent-browser** — `C:\Users\LENOVO\.agents\skills\agent-browser`
+  - Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating a
+
 - **automate** — `C:\Users\LENOVO\.agents\skills\automate`
   - Use this skill to create Codex Automations.
 
@@ -143,11 +146,20 @@ _None found (or no workspace open)._
 - **create-subagent** — `C:\Users\LENOVO\.agents\skills\create-subagent`
   - >-
 
+- **cross-review** — `C:\Users\LENOVO\.agents\skills\cross-review`
+  - Cross review code using a subagent with a specified model. Use when the user asks to review code changes AND specifies a model to use (e.g., 'review with opus', 'use sonnet to review', 'review changes with gemini'). The 
+
 - **deploy-with-vercel** — `C:\Users\LENOVO\.agents\skills\deploy-with-vercel`
   - >-
 
+- **frontend-design** — `C:\Users\LENOVO\.agents\skills\frontend-design`
+  - Design distinctive, production-grade frontend interfaces — mockups as HTML pages or working application pages. Use when the user asks to design a web page, landing page, UI mockup, dashboard, application page, or any vis
+
 - **goal** — `C:\Users\LENOVO\.agents\skills\goal`
   - Set a goal that Codex will pursue to completion.
+
+- **init** — `C:\Users\LENOVO\.agents\skills\init`
+  - Use when the user asks to initialize a repo, create AGENTS.md, generate contributor guidelines, or set up agent-oriented documentation for a codebase.
 
 - **loop** — `C:\Users\LENOVO\.agents\skills\loop`
   - >-
@@ -167,8 +179,14 @@ _None found (or no workspace open)._
 - **origin** — `C:\Users\LENOVO\.agents\skills\origin`
   - >-
 
+- **plan** — `C:\Users\LENOVO\.agents\skills\plan`
+  - Planning agent for task breakdown and implementation planning. Use via spawn_subagent with skill='plan' when you need to explore a codebase and design an implementation approach before writing code.
+
 - **rename-chat** — `C:\Users\LENOVO\.agents\skills\rename-chat`
   - >-
+
+- **research** — `C:\Users\LENOVO\.agents\skills\research`
+  - Fast agent specialized for exploring codebases and searching for code patterns. Use via spawn_subagent with skill='research' for read-only exploration tasks.
 
 - **review** — `C:\Users\LENOVO\.agents\skills\review`
   - Review code changes with the Bugbot or Security Review subagent.
@@ -188,6 +206,9 @@ _None found (or no workspace open)._
 - **shell** — `C:\Users\LENOVO\.agents\skills\shell`
   - >-
 
+- **skill-creator** — `C:\Users\LENOVO\.agents\skills\skill-creator`
+  - Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill pe
+
 - **split-to-prs** — `C:\Users\LENOVO\.agents\skills\split-to-prs`
   - >-
 
@@ -202,6 +223,12 @@ _None found (or no workspace open)._
 
 - **visualize** — `C:\Users\LENOVO\.agents\skills\visualize`
   - >-
+
+- **zen-comprehensive-review** — `C:\Users\LENOVO\.agents\skills\zen-comprehensive-review`
+  - Orchestrate a multi-model code review: spawn 3 review subagents, merge findings. In PR mode, posts GitHub PR comments. In local mode, outputs findings directly. CRITICAL: this skill is costly, don't use it unless user ex
+
+- **zen-review** — `C:\Users\LENOVO\.agents\skills\zen-review`
+  - Expert code reviewer. Analyze PR changes for correctness, security, performance, and quality. Returns findings as JSON. CRITICAL: this skill is costly, don't use it unless user explicitly requested to use it.
 
 ---
 
