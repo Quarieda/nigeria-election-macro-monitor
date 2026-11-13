@@ -82,12 +82,15 @@ def totals(text: str) -> dict:
         low = l.lower()
         for key, pat in [("external", r"total\s+external\s+debt"), ("domestic", r"total\s+domestic\s+debt"),
                          ("total", r"total\s+public\s+debt")]:
-            if re.search(pat, low) and key not in rows:
+            # a table row starts with its label (optionally "A." / "B." / "C."); the report title also says
+            # "Total Public Debt ... as at", so lines with "as at" or "portfolio" are skipped
+            if (re.match(r"^\s*([a-c]\.)?\s*" + pat, low) and key not in rows
+                    and not re.search(r"\bas at\b|portfolio", low)):
                 # the amounts sit on the label's line or, in some layouts, on one of the next three lines
                 for l2 in [l] + lines[i + 1:i + 4]:
                     n = amounts(l2)
                     if len(n) >= 2:
-                        rows[key] = (n[0] * scale_usd, n[1] * scale_ngn) if n[0] < n[1] else (n[0] * scale_ngn, n[1] * scale_usd)
+                        rows[key] = (n[0] * scale_usd, n[1] * scale_ngn)   # columns: US$ first, then NGN
                         break
     return rows
 
