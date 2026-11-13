@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1794233601303,
+  "updatedAt": 1794487483850,
   "running": 0,
   "queued": 0,
   "maxWorkers": 3,
@@ -7,7 +7,7 @@
   "cliStatus": {
     "state": "missing",
     "message": "Neither Gemini CLI Core nor CLI available [startup]",
-    "lastChecked": 1794233601035
+    "lastChecked": 1794487483582
   },
   "tasks": []
 }
