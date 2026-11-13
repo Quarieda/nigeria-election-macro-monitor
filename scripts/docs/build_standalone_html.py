@@ -31,6 +31,8 @@ DATASETS = {
     "next_vote": "next_vote.csv",
     "projection": "projection.csv",
     "projection_bayes": "projection_bayes.csv",
+    "fx_daily": "fx_daily.csv",
+    "scenarios": "scenarios.csv",
 }
 PARAMS = {"cycle": "All", "irf_mode": "response", "cf_var": "inflation", "spend": "1", "pmodel": "bsvars_sv", "pspec": "paper"}
 
