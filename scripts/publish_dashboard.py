@@ -46,7 +46,7 @@ DATASETS = {
     "varx_irf.csv": "irf", "counterfactual_paths.csv": "cf_paths", "counterfactual_table.csv": "cf_table",
     "elections.csv": "elections", "watch_next.csv": "watch", "next_vote.csv": "next_vote",
     "projection.csv": "projection", "projection_bayes.csv": "projection_bayes",
-    "fx_daily.csv": "fx_daily", "scenarios.csv": "scenarios",
+    "fx_daily.csv": "fx_daily", "scenarios.csv": "scenarios", "debt.csv": "debt",
 }
 
 PROMPT = """You are publishing a data update to the user's dashboard at {url}. Work only on that artifact.
