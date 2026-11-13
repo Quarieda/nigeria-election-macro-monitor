@@ -28,6 +28,11 @@ There is also a clickable shortcut in the `dashboard` folder:
 
 The hand-compiled workbook is `data/raw/manual/panel_monthly_updated_v3_update.csv`.
 
+**Daily exchange rates, official and BDC:** these are in a separate workbook, `data/raw/manual/exchange_rate_daily.xlsx`, with the columns DATE, INTERBANK and BDC.
+- To update it, add new days at the bottom in date order, typing dates as dd/mm/yyyy, and save over the same file.
+- The import repairs dates that Excel has turned around or given the wrong year, and lists every repair in `data/interim/manual/manual_import_log.csv`.
+- The BDC rate appears on the 2027 watch (the "Naira, day by day" card). The official rate there is also downloaded from the CBN automatically.
+
 ---
 
 ## Case A: new CBN data (most series)

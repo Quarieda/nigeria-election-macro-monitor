@@ -140,7 +140,21 @@ if XR.exists():
     dates, prev = [], None
     for v in x.raw:
         r = _readings(v)
-        ok = [t for t in r if prev is None or (prev < t and (t - prev).days <= 45)]
+        fits = lambda t: prev is None or (prev < t and (t - prev).days <= 45)
+        ok = [t for t in r if fits(t)]
+        if not ok and prev is not None:          # a wrong year (e.g. 24/02/2027 among February 2026 rows)
+            for t in r:
+                for yr in (prev.year, prev.year + 1):
+                    try:
+                        t2 = t.replace(year=yr)
+                    except ValueError:
+                        continue
+                    if fits(t2):
+                        ok = [t2]
+                        log("fx_daily", str(v)[:10], str(v)[:10], f"{t2:%Y-%m-%d}", "year corrected to fit the date order")
+                        break
+                if ok:
+                    break
         if ok:
             t = min(ok)
             if not isinstance(v, str) and t != pd.Timestamp(v):
