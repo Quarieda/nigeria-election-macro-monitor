@@ -24,6 +24,9 @@ There is also a clickable shortcut in the `dashboard` folder:
 | FAAC amount shared | Office of the Accountant-General of the Federation (OAGF) | By hand, in the workbook |
 | NGX All-Share Index (ASI) | Hand-compiled | By hand, in the workbook |
 | GDP and government final consumption | NBS | By hand, in the workbook |
+| Public debt, external and domestic (quarterly) | Debt Management Office reports | Automatically (new quarter picked up when the DMO posts it) |
+| FGN recurrent and capital spending, deficit | CBN monthly FGN finances (end December 2024) | Automatically if CBN resumes the table |
+| BDC (parallel-market) exchange rate | Hand-compiled daily workbook | By hand (`data/raw/manual/exchange_rate_daily.xlsx`) |
 | Election dates | INEC | By hand |
 
 The hand-compiled workbook is `data/raw/manual/panel_monthly_updated_v3_update.csv`.
