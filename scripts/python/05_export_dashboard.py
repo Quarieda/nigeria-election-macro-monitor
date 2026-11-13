@@ -35,8 +35,16 @@ if {"faac", "faac_shared"} <= set(P.columns):
     g = g_cbn.where(P.date <= "2024-12-01", g_oagf)
     P["FII_proxy"] = (g - ref.mean()) / ref.std()
 
+# FGN finances, 12-month totals in NGN trillion (CBN monthly FGN finances; end December 2024 when CBN stopped the
+# table). Deficit is shown positive. Monitoring only.
+for col, out in [("recurrent_exp", "fgn_recurrent_12m"), ("capital_exp", "fgn_capital_12m"), ("fiscal_balance", "fgn_deficit_12m")]:
+    if col in P.columns:
+        x = P[col].rolling(12, min_periods=12).sum() / 1e6
+        P[out] = -x if col == "fiscal_balance" else x
+
 # History runs to the latest complete month (monitoring); in_model_sample marks the estimation window.
-EXTRA = [c for c in ["ext_reserves", "interbank_net_bal", "fx_depreciation_mom", "FII_proxy"] if c in P.columns]
+EXTRA = [c for c in ["ext_reserves", "interbank_net_bal", "fx_depreciation_mom", "FII_proxy", "fgn_recurrent_12m",
+                     "fgn_capital_12m", "fgn_deficit_12m"] if c in P.columns]
 hist = P[["date", "inflation_yoy", "fx_ngn_usd", "fx_depreciation_yoy", "FII", "LII", *EXTRA, "ESI", "election_window",
           "in_model_sample"]].copy()
 hist = hist.dropna(subset=["inflation_yoy", "fx_ngn_usd", "FII", "LII"], how="all")
@@ -122,6 +130,17 @@ if wb.exists():
     fxd = fxd.join(w[["bdc"]], how="outer")
 fxd = fxd[(fxd.index >= "2025-01-01") & (fxd.index <= pd.Timestamp.today().normalize())]
 fxd.reset_index().assign(date=lambda d: d.date.dt.strftime("%Y-%m-%d")).round(4).to_csv(OUT / "fx_daily.csv", index=False)
+
+# Public debt (DMO quarterly reports, 01b_fetch_dmo.py): external and domestic stock of the FGN, States and FCT.
+dmo = ROOT / "data" / "interim" / "dmo_public_debt_quarterly.csv"
+if dmo.exists():
+    q = pd.read_csv(dmo, parse_dates=["quarter_end"]).sort_values("quarter_end")
+    debt = pd.DataFrame({
+        "date": q.quarter_end.dt.strftime("%Y-%m-%d"),
+        "external_trn": q.external_ngn_m / 1e6, "domestic_trn": q.domestic_ngn_m / 1e6, "total_trn": q.total_ngn_m / 1e6,
+        "external_usd_bn": q.external_usd_m / 1e3, "total_usd_bn": q.total_usd_m / 1e3,
+        "external_share": 100 * q.external_ngn_m / q.total_ngn_m})
+    debt.round(4).to_csv(OUT / "debt.csv", index=False)
 
 # Election-pressure scenarios for the Projection tab: start from the latest published month and add, for each past
 # cycle, the change it showed from the same point of its own cycle (inflation in points, the naira in log percent).

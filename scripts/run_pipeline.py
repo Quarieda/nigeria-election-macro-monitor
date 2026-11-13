@@ -105,6 +105,19 @@ def main() -> None:
     run("Download CBN sources", [py, "scripts/python/01_fetch_cbn.py"])
     after = checksums()
     changed = sorted(f for f in after if before.get(f) != after[f])
+    # DMO quarterly public debt (monitoring only). A failure here (site down, new layout) must not stop the run.
+    dmo = ROOT / "data" / "interim" / "dmo_public_debt_quarterly.csv"
+    dmo_before = hashlib.sha256(dmo.read_bytes()).hexdigest() if dmo.exists() else ""
+    say("-> Download DMO public debt reports")
+    r = subprocess.run([py, "scripts/python/01b_fetch_dmo.py"], cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(r.stdout + r.stderr + "\n")
+    if r.returncode != 0:
+        tail = (r.stdout + r.stderr).strip().splitlines()
+        say("DMO download failed; the dashboard keeps the last debt figures. " + (tail[-1] if tail else ""))
+    elif dmo.exists() and hashlib.sha256(dmo.read_bytes()).hexdigest() != dmo_before:
+        changed.append("DMO public debt")
     manual_now = manual_fingerprint()
     if not MANUAL_FINGERPRINT.exists() or MANUAL_FINGERPRINT.read_text().strip() != manual_now:
         changed.append("data/raw/manual (hand-compiled files)")
