@@ -11,6 +11,7 @@ Output (data/interim/manual/):
   interbank_balances_daily.csv    Closing net industry balance, NGN bn          Jun 2010 -
   faac_shared_monthly.csv         FAAC amount shared (OAGF), NGN million         Jul 2023 -
   gdp_quarterly.csv               NGDP, RGDP, government final consumption, NGN million   Q1 2010 -
+  fx_daily_workbook.csv           Interbank and BDC naira per US dollar, daily (exchange_rate_daily.xlsx)   Jan 2017 -
   manual_import_log.csv           every cell the import corrected or dropped, with the reason
 Run from the project root:  python scripts/python/02b_import_manual_series.py
 """
@@ -104,6 +105,57 @@ q["quarter"] = q.quarter.str.replace(r"Q(\d) (\d{4})", r"\2Q\1", regex=True)
 for c in ["ngdp", "rgdp", "govt_consumption"]:
     q[c] = num(q[c])
 q.to_csv(OUT / "gdp_quarterly.csv", index=False)
+
+# ------------------------------------------------------------------ daily exchange rates (separate workbook)
+# data/raw/manual/exchange_rate_daily.xlsx, kept unchanged: DATE, INTERBANK (official) and BDC (parallel market)
+# naira per US dollar, one row per working day in date order. The workbook was typed as dd/mm/yyyy; Excel turned
+# some of those cells into real dates, with day and month swapped on some and not on others, and left the rest as
+# text. Each date is therefore read in every possible way and the reading that follows the previous row (later,
+# and no more than 45 days on) is kept; rows that fit no reading (typing slips such as a wrong year) are dropped.
+# 'PH' (public holiday) and other non-numbers are missing values. The interbank column matches the CBN API to
+# within NGN 0.50 on a typical day; the BDC column is the new information.
+XR = ROOT / "data" / "raw" / "manual" / "exchange_rate_daily.xlsx"
+if XR.exists():
+    import datetime as _dt
+    x = pd.read_excel(XR, header=None)
+    hdr = next(i for i in range(len(x)) if (x.iloc[i].astype(str).str.strip().str.upper() == "DATE").any())
+    cols = {str(v).strip().upper(): j for j, v in x.iloc[hdr].items() if pd.notna(v)}
+    x = x.iloc[hdr + 1:, [cols["DATE"], cols["INTERBANK"], cols["BDC"]]]
+    x.columns = ["raw", "interbank", "bdc"]
+    x = x[x.raw.notna() & (x.raw.astype(str).str.strip() != "")].reset_index(drop=True)
+
+    def _readings(v):
+        if isinstance(v, str):
+            t = pd.to_datetime(v.strip(), format="%d/%m/%Y", errors="coerce")
+            return [t] if pd.notna(t) else []
+        v = pd.Timestamp(v)
+        out = [v]
+        try:
+            if v.day <= 12 and v.day != v.month:
+                out.append(pd.Timestamp(v.year, v.day, v.month))
+        except ValueError:
+            pass
+        return out
+
+    dates, prev = [], None
+    for v in x.raw:
+        r = _readings(v)
+        ok = [t for t in r if prev is None or (prev < t and (t - prev).days <= 45)]
+        if ok:
+            t = min(ok)
+            if not isinstance(v, str) and t != pd.Timestamp(v):
+                log("fx_daily", str(v)[:10], str(v)[:10], f"{t:%Y-%m-%d}", "Excel swapped day and month")
+            dates.append(t)
+            prev = t
+        else:
+            dates.append(pd.NaT)
+            log("fx_daily", str(v)[:10], str(v)[:10], "dropped", f"does not fit the date order (previous row {prev:%Y-%m-%d})")
+    x["date"] = dates
+    for c in ["interbank", "bdc"]:
+        x[c] = pd.to_numeric(x[c], errors="coerce")
+    xr = x.dropna(subset=["date"]).groupby("date")[["interbank", "bdc"]].mean().dropna(how="all").reset_index()
+    xr.round(4).to_csv(OUT / "fx_daily_workbook.csv", index=False, date_format="%Y-%m-%d")
+    print(f"Daily exchange rates {xr.date.min():%Y-%m-%d}..{xr.date.max():%Y-%m-%d} ({len(xr)} days)")
 
 pd.DataFrame(LOG, columns=["block", "where", "original", "used", "reason"]).to_csv(OUT / "manual_import_log.csv", index=False)
 print(f"ASI {asi.date.min():%Y-%m}..{asi.date.max():%Y-%m}; reserves {res.date.min():%Y-%m}..{res.date.max():%Y-%m}; "

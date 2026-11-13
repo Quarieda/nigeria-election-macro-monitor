@@ -114,9 +114,14 @@ fxd = pd.DataFrame(json.loads((ROOT / "data" / "raw" / "cbn" / "api_exchange_rat
 fxd = fxd[fxd.currency.str.strip().str.upper() == "US DOLLAR"]
 fxd = fxd.assign(date=pd.to_datetime(fxd.ratedate, errors="coerce"), rate=pd.to_numeric(fxd.centralrate, errors="coerce"))
 fxd = fxd.dropna(subset=["date", "rate"]).groupby("date").rate.mean().sort_index()
+fxd = fxd.rename("rate").to_frame()
+# BDC (parallel-market) rate from the hand-compiled workbook, where available (02b_import_manual_series.py).
+wb = ROOT / "data" / "interim" / "manual" / "fx_daily_workbook.csv"
+if wb.exists():
+    w = pd.read_csv(wb, parse_dates=["date"]).set_index("date")
+    fxd = fxd.join(w[["bdc"]], how="outer")
 fxd = fxd[(fxd.index >= "2025-01-01") & (fxd.index <= pd.Timestamp.today().normalize())]
-fxd.rename("rate").reset_index().assign(date=lambda d: d.date.dt.strftime("%Y-%m-%d")).round(4) \
-    .to_csv(OUT / "fx_daily.csv", index=False)
+fxd.reset_index().assign(date=lambda d: d.date.dt.strftime("%Y-%m-%d")).round(4).to_csv(OUT / "fx_daily.csv", index=False)
 
 # Election-pressure scenarios for the Projection tab: start from the latest published month and add, for each past
 # cycle, the change it showed from the same point of its own cycle (inflation in points, the naira in log percent).
