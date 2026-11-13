@@ -180,11 +180,12 @@
         <div class="em-chart" data-draw="watch" data-var="fx" data-source="watch events">—</div>
       </article>
       <article class="em-card" id="w-fxdaily">
-        <div><h2 class="em-h">Naira, day by day</h2><p class="em-note">Official CBN rate, naira per US dollar, since January 2025, including the current month. Shows recent turns before they reach the monthly figures.</p></div>
+        <div><h2 class="em-h">Naira, day by day</h2><p class="em-note">Official CBN rate and the BDC (parallel-market) rate, naira per US dollar, since January 2025, including the current month. Shows recent turns before they reach the monthly figures.</p></div>
         <div class="em-figs">
-          <div class="em-fig"><span class="em-fig-label">Latest, <span data-draw="fxfig" data-k="date" data-source="fx_daily">—</span></span><span class="em-big em-now" data-draw="fxfig" data-k="last" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="mom" data-source="fx_daily">—</span></div>
-          <div class="em-fig"><span class="em-fig-label">Since the 2026 low</span><span class="em-big" data-draw="fxfig" data-k="sincelow" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="low" data-source="fx_daily">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Official, <span data-draw="fxfig" data-k="date" data-source="fx_daily">—</span></span><span class="em-big em-now" data-draw="fxfig" data-k="last" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="low" data-source="fx_daily">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">BDC, <span data-draw="fxfig" data-k="bdate" data-source="fx_daily">—</span></span><span class="em-big" data-draw="fxfig" data-k="blast" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="blow" data-source="fx_daily">—</span></div>
         </div>
+        <p class="em-note" data-draw="fxfig" data-k="mom" data-source="fx_daily">—</p>
         <div class="em-chart" data-draw="fxdaily" data-source="fx_daily next_vote">—</div>
       </article>
       <article class="em-card" id="w-fiip">
@@ -595,7 +596,7 @@
         <li>Six elections are a small sample; a single cycle (2003 inflation, 2015 and 2023 exchange rate) can move the average.</li>
         <li>The ESI is simulated from the electoral calendar, not measured spending, so the model captures what typically happens around elections rather than spending itself.</li>
         <li>Fiscal data for 2022–2024 are provisional, and pre-2010 monthly fiscal values are interpolated.</li>
-        <li>The official exchange rate is used throughout; parallel-market pressure before 2023 is not captured. Year-on-year depreciation lags turns by up to a year, so the monitor also shows month-on-month changes and the daily rate.</li>
+        <li>The official exchange rate is used throughout the analysis; parallel-market pressure before 2023 is not captured. The BDC rate on the 2027 watch comes from a hand-compiled daily workbook and is shown for monitoring only. Year-on-year depreciation lags turns by up to a year, so the monitor also shows month-on-month changes and the daily rate.</li>
         <li>The election-pressure scenario on the Projection tab replays what each past cycle did from the same point; it inherits one-off events such as the 2015 and 2023 exchange-rate adjustments and is a guide to risk, not a forecast.</li>
       </ul>
     </article>
@@ -964,16 +965,20 @@
     else if (below.length) tail = ` ${list(below)} than at this point in any past cycle, and nothing shows more pressure than before past votes.`;
     el.replaceChildren();
     const b = document.createElement('b'); b.textContent = `2027 watch, vote on ${d3.utcFormat('%-d %B %Y')(new Date(nv.vote_date + 'T00:00:00Z'))}. `;
-    const fx = EM.fxd();
-    const daily = fx && fx.sinceLow > 0.5
-      ? ` On daily data the naira has weakened ${d3.format('.1f')(fx.sinceLow)}% since its 2026 low of ₦${d3.format(',.0f')(fx.low.r)} on ${d3.utcFormat('%-d %B')(fx.low.t)}, to ₦${d3.format(',.0f')(fx.last.r)} on ${d3.utcFormat('%-d %B')(fx.last.t)}.` : '';
+    const fx = EM.fxs('rate'), bdc = EM.fxs('bdc');
+    let daily = fx && fx.sinceLow > 0.5
+      ? ` On daily data the naira has weakened ${d3.format('.1f')(fx.sinceLow)}% since its 2026 low of ₦${d3.format(',.0f')(fx.low.r)} on ${d3.utcFormat('%-d %B')(fx.low.t)}, to ₦${d3.format(',.0f')(fx.last.r)} on ${d3.utcFormat('%-d %B')(fx.last.t)}` : '';
+    if (daily && bdc && bdc.sinceLow > 0.5) daily += `; at bureaux de change it is down ${d3.format('.1f')(bdc.sinceLow)}% from its low, at ₦${d3.format(',.0f')(bdc.last.r)}`;
+    if (daily) daily += '.';
     el.append(b, document.createTextNode(`Since ${d3.utcFormat('%B %Y')(d3.utcMonth.offset(new Date(nv.vote_month), -7))}, ${parts.join(' and ')}.${tail}${daily}`));
   });
 
   /* daily naira rate: latest value, 2026 low, change since the low, and month-on-month change of monthly averages */
-  EM.fxd = () => {
+  /* one daily series (col 'rate' = official CBN, 'bdc' = parallel market): latest, 2026 low, change since the low,
+     and the current month's average against the previous month's */
+  EM.fxs = (col) => {
     const rows = EM.rows('fx_daily'); if (!rows || !rows.length) return null;
-    const D = rows.map((r) => ({ t: new Date(r.date), r: EM.num(r.rate) })).filter((d) => !Number.isNaN(d.r)).sort((a, b) => a.t - b.t);
+    const D = rows.map((r) => ({ t: new Date(r.date), r: EM.num(r[col]) })).filter((d) => !Number.isNaN(d.r)).sort((a, b) => a.t - b.t);
     if (!D.length) return null;
     const last = D[D.length - 1], y0 = Date.UTC(last.t.getUTCFullYear(), 0, 1);
     const yr = D.filter((d) => +d.t >= y0); const low = yr.reduce((a, d) => (d.r < a.r ? d : a), yr[0]);
@@ -981,23 +986,29 @@
     const cur = mAvg(last.t), prev = mAvg(d3.utcMonth.offset(d3.utcMonth.floor(last.t), -1));
     return { D, last, low, sinceLow: 100 * Math.log(last.r / low.r), mom: prev ? 100 * Math.log(cur / prev) : NaN, monthT: last.t };
   };
+  EM.fxd = () => EM.fxs('rate');
+  EM.chg = (x) => (x >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(x)) + '%';
 
   dash.draw('fxfig', (el) => {
-    const f = EM.fxd(); if (!f) { el.textContent = '—'; return; }
+    const f = EM.fxs('rate'), b = EM.fxs('bdc'); if (!f) { el.textContent = '—'; return; }
+    const lowTxt = (s) => `${EM.chg(s.sinceLow)} since the 2026 low of ₦${d3.format(',.0f')(s.low.r)} (${d3.utcFormat('%-d %b')(s.low.t)})`;
     const out = {
       date: () => d3.utcFormat('%-d %b %Y')(f.last.t),
       last: () => '₦' + d3.format(',.0f')(f.last.r),
-      mom: () => `${d3.utcFormat('%B')(f.monthT)} so far: ${f.mom >= 0 ? 'weaker' : 'stronger'} by ${d3.format('.1f')(Math.abs(f.mom))}% than the previous month's average`,
-      sincelow: () => (f.sinceLow >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(f.sinceLow)) + '%',
-      low: () => `Weaker since the low of ₦${d3.format(',.0f')(f.low.r)} on ${d3.utcFormat('%-d %b')(f.low.t)}; above zero means depreciation`,
+      low: () => lowTxt(f),
+      bdate: () => (b ? d3.utcFormat('%-d %b %Y')(b.last.t) : 'no data'),
+      blast: () => (b ? '₦' + d3.format(',.0f')(b.last.r) : '—'),
+      blow: () => (b ? lowTxt(b) + `; ${d3.format('.1f')(100 * (b.last.r / f.last.r - 1))}% above official` : 'Add the BDC workbook to show it'),
+      mom: () => `${d3.utcFormat('%B')(f.monthT)} so far, average against ${d3.utcFormat('%B')(d3.utcMonth.offset(f.monthT, -1))}: official ${EM.chg(f.mom)}`
+        + (b ? `, BDC ${EM.chg(b.mom)}` : '') + '. Above zero means the naira weakened.',
     }[el.dataset.k];
     el.textContent = out ? out() : '—';
   });
 
   dash.draw('fxdaily', (el) => {
     const f = EM.fxd(); if (!f) { EM.placeholder(el, ['fx_daily']); return; }
-    const D = f.D;
-    const fr = EM.frame(el, 220, d3.extent(D, (d) => d.r), (q) => d3.format(',')(q), 4);
+    const D = f.D, b = EM.fxs('bdc'), B = b ? b.D : [];
+    const fr = EM.frame(el, 220, d3.extent([...D, ...B], (d) => d.r), (q) => d3.format(',')(q), 4);
     const { svg, y, m, W, H } = fr;
     const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r - 44]);
     const nv = EM.vote();
@@ -1010,7 +1021,14 @@
     }
     svg.append('g').selectAll('text').data(x.ticks(Math.max(3, Math.min(6, Math.floor((W - m.l) / 90))))).join('text').attr('class', 'em-tick')
       .attr('text-anchor', 'middle').attr('x', (d) => x(d)).attr('y', H - 6).text(d3.utcFormat('%b %Y'));
-    const c0 = EM.color(0), cn = 'var(--em-now)';
+    const c0 = EM.color(0), cn = 'var(--em-now)', c1 = EM.color(1);
+    if (B.length) {
+      svg.append('path').datum(B).style('fill', 'none').style('stroke', c1).style('stroke-width', 1.5).style('stroke-opacity', 0.85).style('stroke-linejoin', 'round')
+        .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.r)));
+      const bl = B[B.length - 1];
+      svg.append('text').attr('class', 'em-tick').attr('x', x(bl.t) + 8).attr('y', y(bl.r) - 4).attr('dy', '0.32em').style('fill', c1).style('font-weight', 600)
+        .text('BDC ₦' + d3.format(',.0f')(bl.r));
+    }
     svg.append('path').datum(D).style('fill', 'none').style('stroke', c0).style('stroke-width', 1.5).style('stroke-linejoin', 'round')
       .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.r)));
     const since = D.filter((d) => d.t >= f.low.t);
@@ -1027,8 +1045,10 @@
         const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
         dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(d.r));
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
-        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(d.r) * sb.height / H, d3.utcFormat('%-d %b %Y')(d.t),
-          [[null, 'Naira per $', '₦' + d3.format(',.2f')(d.r)], [null, 'Since the 2026 low', d3.format('+.1f')(100 * Math.log(d.r / f.low.r)) + '%']]);
+        const bd = B.find((q) => +q.t === +d.t);
+        const lines = [[c0, 'Official', '₦' + d3.format(',.2f')(d.r)]];
+        if (bd) lines.push([c1, 'BDC', '₦' + d3.format(',.2f')(bd.r)], [null, 'BDC premium', d3.format('.1f')(100 * (bd.r / d.r - 1)) + '%']);
+        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(d.r) * sb.height / H, d3.utcFormat('%-d %b %Y')(d.t), lines);
       })
       .on('pointerleave', () => { tip.hide(); dot.style('display', 'none'); });
   });
