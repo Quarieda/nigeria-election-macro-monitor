@@ -177,6 +177,25 @@
         </div>
         <div class="em-chart" data-draw="watch" data-var="fx" data-source="watch events">—</div>
       </article>
+      <article class="em-card" id="w-fxdaily">
+        <div><h2 class="em-h">Naira, day by day</h2><p class="em-note">Official CBN rate, naira per US dollar, since January 2025, including the current month. Shows recent turns before they reach the monthly figures.</p></div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">Latest, <span data-draw="fxfig" data-k="date" data-source="fx_daily">—</span></span><span class="em-big em-now" data-draw="fxfig" data-k="last" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="mom" data-source="fx_daily">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Since the 2026 low</span><span class="em-big" data-draw="fxfig" data-k="sincelow" data-source="fx_daily">—</span><span class="em-sub" data-draw="fxfig" data-k="low" data-source="fx_daily">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="fxdaily" data-source="fx_daily next_vote">—</div>
+      </article>
+      <article class="em-card" id="w-fiip">
+        <div class="em-card-top">
+          <div><h2 class="em-h">Fiscal injection (FAAC proxy)</h2><p class="em-note">FAAC distributions, year-on-year growth in standard deviations, standing in for the Fiscal Injection Index, whose data stop in December 2024. Change in standard deviations.</p></div>
+          <span class="em-chip" data-draw="wchip" data-var="fiip" data-source="watch_now">—</span>
+        </div>
+        <div class="em-figs">
+          <div class="em-fig"><span class="em-fig-label">2027, to <span data-draw="wfig" data-var="fiip" data-source="watch_now" data-k="month">—</span></span><span class="em-big em-now" data-draw="wfig" data-var="fiip" data-source="watch_now" data-k="now">—</span><span class="em-sub" data-draw="wfig" data-var="fiip" data-source="watch_now" data-k="rank">—</span></div>
+          <div class="em-fig"><span class="em-fig-label">Past cycles, same point</span><span class="em-big" data-draw="wfig" data-var="fiip" data-source="watch_now" data-k="avg">—</span><span class="em-sub" data-draw="wfig" data-var="fiip" data-source="watch_now" data-k="nor">—</span></div>
+        </div>
+        <div class="em-chart" data-draw="watch" data-var="fiip" data-source="watch events">—</div>
+      </article>
       <article class="em-card" id="w-lii">
         <div class="em-card-top">
           <div><h2 class="em-h">Liquidity injection</h2><p class="em-note">Liquidity Injection Index. Change in standard deviations.</p></div>
@@ -211,9 +230,9 @@
         <div class="em-chart" data-draw="watch" data-var="res" data-source="watch events">—</div>
       </article>
       <article class="em-card" id="w-fiscal">
-        <h2 class="em-h">Fiscal injection cannot be tracked yet</h2>
+        <h2 class="em-h">Why fiscal injection uses a proxy</h2>
         <div class="em-gap"><span class="em-dot" aria-hidden="true"></span>
-          <p class="em-note">Monthly FGN fiscal data have not been published since December 2024, so the 2027 run-up in recurrent spending is not visible here. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times. It is the indicator most likely to move first; a 2027 card can be added once releases resume.</p></div>
+          <p class="em-note">Monthly FGN recurrent spending, the basis of the Fiscal Injection Index, has not been published since December 2024. FAAC distributions (CBN distributable pool to 2024, then the amount shared reported by the Office of the Accountant-General) are the closest monthly fiscal flow still released. Over 2010–2024 their growth moved only loosely with recurrent spending (correlation about 0.2–0.4), so read the proxy as the direction of fiscal flows, not as the index itself. In past cycles the Fiscal Injection Index rose ahead of the vote in <b data-draw="stat" data-source="windows" data-field="cycles_above_normal" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</b> of <span data-draw="stat" data-source="windows" data-field="cycles" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="int">—</span> cycles, by <b data-draw="stat" data-source="windows" data-field="excess" data-where="variable=fii&amp;segment=build_up&amp;cycle=All" data-fmt="sd">—</b> more than in normal times.</p></div>
       </article>
     </div>
     <ul class="em-legend" aria-label="Chart key">
@@ -565,9 +584,9 @@
 <script>
   /* ---------- shared helpers (on window: scripts run in their own scope) ---------- */
   const EM = (window.EM = window.EM || {});
-  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', lii: 'Liquidity injection', ibl: 'Interbank liquidity', res: 'External reserves' };
+  EM.LABEL = { inflation: 'Inflation', fx: 'Exchange rate', fii: 'Fiscal injection', fiip: 'Fiscal injection (FAAC proxy)', lii: 'Liquidity injection', ibl: 'Interbank liquidity', res: 'External reserves' };
   EM.SEG = { build_up: 'run-up', after_vote: 'after the vote' };
-  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', lii: 'sd', ibl: 'bn', res: 'pct' };
+  EM.UNIT = { inflation: 'pp', fx: 'pct', fii: 'sd', fiip: 'sd', lii: 'sd', ibl: 'bn', res: 'pct' };
   EM.EASING_UP = { res: true }; /* a rise in these means less pressure, not more */
   EM.rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   EM.failed = (id) => ['error', 'missing'].includes(dash.data(id).status);
@@ -682,7 +701,7 @@
     inputs: ['watch', 'events'],
     title: '2027 cycle against past cycles',
     description: 'For each indicator, the latest 2027 change since k = -7 compared with past cycles and normal times at the same month.',
-    fn: (watch, events) => ['inflation', 'fx', 'fii', 'lii', 'ibl', 'res'].flatMap((v) => {
+    fn: (watch, events) => ['inflation', 'fx', 'fii', 'fiip', 'lii', 'ibl', 'res'].flatMap((v) => {
       const w = watch.filter((r) => r.variable === v && r.value !== '' && r.value !== null).sort((a, b) => +a.k - +b.k);
       if (!w.length) return [];
       const last = w[w.length - 1], k = +last.k, val = +last.value;
@@ -914,8 +933,8 @@
     const desc = (r, up, down) => `${r.value >= 0 ? up : down} ${EM.fmtVal(Math.abs(r.value), EM.UNIT[r.variable]).replace('+', '')}`;
     if (by.inflation) parts.push(`inflation has ${desc(by.inflation, 'risen', 'fallen')} (past cycles averaged ${EM.fmtVal(by.inflation.avg, 'pp')} by this point)`);
     if (by.fx) parts.push(`the naira has ${by.fx.value >= 0 ? 'weakened' : 'strengthened'} ${d3.format('.1f')(Math.abs(by.fx.value))}% against the dollar (past average ${EM.fmtVal(by.fx.avg, 'pct')})`);
-    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', lii: 'liquidity injection is higher', ibl: 'interbank liquidity is higher', res: 'reserves have grown more' };
-    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', lii: 'liquidity injection is lower', ibl: 'interbank liquidity is lower', res: 'reserves have grown less' };
+    const HI = { inflation: 'inflation is higher', fx: 'the naira is weaker', fii: 'fiscal injection is higher', fiip: 'FAAC-based fiscal injection is higher', lii: 'liquidity injection is higher', ibl: 'interbank liquidity is higher', res: 'reserves have grown more' };
+    const LO = { inflation: 'inflation is lower', fx: 'the naira is stronger', fii: 'fiscal injection is lower', fiip: 'FAAC-based fiscal injection is lower', lii: 'liquidity injection is lower', ibl: 'interbank liquidity is lower', res: 'reserves have grown less' };
     const above = rows.filter((r) => r.tone === 'pressure').map((r) => (r.status === 'above' ? HI : LO)[r.variable]);
     const below = rows.filter((r) => r.tone === 'easing').map((r) => (r.status === 'above' ? HI : LO)[r.variable]);
     const list = (a) => a.join(' and ').replace(/^./, (c) => c.toUpperCase());
@@ -924,7 +943,73 @@
     else if (below.length) tail = ` ${list(below)} than at this point in any past cycle, and nothing shows more pressure than before past votes.`;
     el.replaceChildren();
     const b = document.createElement('b'); b.textContent = `2027 watch, vote on ${d3.utcFormat('%-d %B %Y')(new Date(nv.vote_date + 'T00:00:00Z'))}. `;
-    el.append(b, document.createTextNode(`Since ${d3.utcFormat('%B %Y')(d3.utcMonth.offset(new Date(nv.vote_month), -7))}, ${parts.join(' and ')}.${tail}`));
+    const fx = EM.fxd();
+    const daily = fx && fx.sinceLow > 0.5
+      ? ` On daily data the naira has weakened ${d3.format('.1f')(fx.sinceLow)}% since its 2026 low of ₦${d3.format(',.0f')(fx.low.r)} on ${d3.utcFormat('%-d %B')(fx.low.t)}, to ₦${d3.format(',.0f')(fx.last.r)} on ${d3.utcFormat('%-d %B')(fx.last.t)}.` : '';
+    el.append(b, document.createTextNode(`Since ${d3.utcFormat('%B %Y')(d3.utcMonth.offset(new Date(nv.vote_month), -7))}, ${parts.join(' and ')}.${tail}${daily}`));
+  });
+
+  /* daily naira rate: latest value, 2026 low, change since the low, and month-on-month change of monthly averages */
+  EM.fxd = () => {
+    const rows = EM.rows('fx_daily'); if (!rows || !rows.length) return null;
+    const D = rows.map((r) => ({ t: new Date(r.date), r: EM.num(r.rate) })).filter((d) => !Number.isNaN(d.r)).sort((a, b) => a.t - b.t);
+    if (!D.length) return null;
+    const last = D[D.length - 1], y0 = Date.UTC(last.t.getUTCFullYear(), 0, 1);
+    const yr = D.filter((d) => +d.t >= y0); const low = yr.reduce((a, d) => (d.r < a.r ? d : a), yr[0]);
+    const mAvg = (t) => d3.mean(D.filter((d) => d.t.getUTCFullYear() === t.getUTCFullYear() && d.t.getUTCMonth() === t.getUTCMonth()), (d) => d.r);
+    const cur = mAvg(last.t), prev = mAvg(d3.utcMonth.offset(d3.utcMonth.floor(last.t), -1));
+    return { D, last, low, sinceLow: 100 * Math.log(last.r / low.r), mom: prev ? 100 * Math.log(cur / prev) : NaN, monthT: last.t };
+  };
+
+  dash.draw('fxfig', (el) => {
+    const f = EM.fxd(); if (!f) { el.textContent = '—'; return; }
+    const out = {
+      date: () => d3.utcFormat('%-d %b %Y')(f.last.t),
+      last: () => '₦' + d3.format(',.0f')(f.last.r),
+      mom: () => `${d3.utcFormat('%B')(f.monthT)} so far: ${f.mom >= 0 ? 'weaker' : 'stronger'} by ${d3.format('.1f')(Math.abs(f.mom))}% than the previous month's average`,
+      sincelow: () => (f.sinceLow >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(f.sinceLow)) + '%',
+      low: () => `Weaker since the low of ₦${d3.format(',.0f')(f.low.r)} on ${d3.utcFormat('%-d %b')(f.low.t)}; above zero means depreciation`,
+    }[el.dataset.k];
+    el.textContent = out ? out() : '—';
+  });
+
+  dash.draw('fxdaily', (el) => {
+    const f = EM.fxd(); if (!f) { EM.placeholder(el, ['fx_daily']); return; }
+    const D = f.D;
+    const fr = EM.frame(el, 220, d3.extent(D, (d) => d.r), (q) => d3.format(',')(q), 4);
+    const { svg, y, m, W, H } = fr;
+    const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r - 44]);
+    const nv = EM.vote();
+    if (nv) {
+      const vm = new Date(nv.vote_month), a = d3.utcMonth.offset(vm, -6);
+      if (a < x.domain()[1]) {
+        fr.gWin.append('rect').attr('class', 'em-win').attr('x', x(a)).attr('width', Math.max(2, x.range()[1] - x(a))).attr('y', m.t - 14).attr('height', H - m.b - m.t + 14);
+        svg.append('text').attr('class', 'em-win-label').attr('x', x(a) + 4).attr('y', m.t - 4).text('Election window');
+      }
+    }
+    svg.append('g').selectAll('text').data(x.ticks(Math.max(3, Math.min(6, Math.floor((W - m.l) / 90))))).join('text').attr('class', 'em-tick')
+      .attr('text-anchor', 'middle').attr('x', (d) => x(d)).attr('y', H - 6).text(d3.utcFormat('%b %Y'));
+    const c0 = EM.color(0), cn = 'var(--em-now)';
+    svg.append('path').datum(D).style('fill', 'none').style('stroke', c0).style('stroke-width', 1.5).style('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.r)));
+    const since = D.filter((d) => d.t >= f.low.t);
+    svg.append('path').datum(since).style('fill', 'none').style('stroke', cn).style('stroke-width', 2.5).style('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.r)));
+    svg.append('circle').attr('cx', x(f.low.t)).attr('cy', y(f.low.r)).attr('r', 3.5).style('fill', '#fff').style('stroke', cn).style('stroke-width', 1.5);
+    svg.append('circle').attr('cx', x(f.last.t)).attr('cy', y(f.last.r)).attr('r', 3.75).style('fill', cn).style('stroke', '#fff').style('stroke-width', 1.5);
+    svg.append('text').attr('class', 'em-tick').attr('x', x(f.last.t) + 8).attr('y', y(f.last.r)).attr('dy', '0.32em').style('fill', cn).style('font-weight', 600)
+      .text('₦' + d3.format(',.0f')(f.last.r));
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', c0).style('display', 'none');
+    const tip = EM.tip(el); const bis = d3.bisector((d) => d.t).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
+        dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(d.r));
+        const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
+        tip.show(x(d.t) * sb.width / W + (sb.left - box.left), y(d.r) * sb.height / H, d3.utcFormat('%-d %b %Y')(d.t),
+          [[null, 'Naira per $', '₦' + d3.format(',.2f')(d.r)], [null, 'Since the 2026 low', d3.format('+.1f')(100 * Math.log(d.r / f.low.r)) + '%']]);
+      })
+      .on('pointerleave', () => { tip.hide(); dot.style('display', 'none'); });
   });
 
   dash.draw('wchip', (el) => {
