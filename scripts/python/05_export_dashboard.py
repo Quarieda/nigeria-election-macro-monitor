@@ -17,8 +17,26 @@ OUT = RES / "dashboard"
 OUT.mkdir(parents=True, exist_ok=True)
 
 P = pd.read_csv(ROOT / "data" / "processed" / "panel_monthly.csv", parse_dates=["date"])
+
+# Month-on-month naira depreciation (log percent of the monthly average): shows turns that the year-on-year rate hides.
+P["fx_depreciation_mom"] = 100 * np.log(P.fx_ngn_usd / P.fx_ngn_usd.shift(1))
+
+# Fiscal injection proxy (monitoring only; the model keeps FII). The FII needs monthly FGN recurrent spending, which
+# CBN stopped publishing after December 2024. FAAC distributions are the closest monthly fiscal flow still released:
+# growth (year-on-year, 3-month average, log percent) of the CBN FAAC distributable pool to December 2024, then of the
+# OAGF amount shared from January 2025, standardised on the CBN series over 2010-2024 (monthly data; earlier
+# values are interpolated from annual totals). Over 2010-2024 its correlation with recurrent-spending growth is
+# only about 0.2-0.4, so it shows the direction of fiscal flows, not the FII itself.
+def _g(s: pd.Series) -> pd.Series:
+    return 100 * np.log(s.where(s > 0).rolling(3).mean()).diff(12)
+if {"faac", "faac_shared"} <= set(P.columns):
+    g_cbn, g_oagf = _g(P.faac), _g(P.faac_shared)
+    ref = g_cbn[(P.date >= "2010-01-01") & (P.date <= "2024-12-01")]
+    g = g_cbn.where(P.date <= "2024-12-01", g_oagf)
+    P["FII_proxy"] = (g - ref.mean()) / ref.std()
+
 # History runs to the latest complete month (monitoring); in_model_sample marks the estimation window.
-EXTRA = [c for c in ["ext_reserves", "interbank_net_bal"] if c in P.columns]
+EXTRA = [c for c in ["ext_reserves", "interbank_net_bal", "fx_depreciation_mom", "FII_proxy"] if c in P.columns]
 hist = P[["date", "inflation_yoy", "fx_ngn_usd", "fx_depreciation_yoy", "FII", "LII", *EXTRA, "ESI", "election_window",
           "in_model_sample"]].copy()
 hist = hist.dropna(subset=["inflation_yoy", "fx_ngn_usd", "FII", "LII"], how="all")
@@ -34,8 +52,8 @@ BASE_K = -7
 EST = S.loc[CFG["estimation_start"] + "-01":CFG["estimation_end"] + "-01"]
 votes = EST.index[EST.election_month == 1]
 gap = lambda t: min(abs((t.year - d.year) * 12 + t.month - d.month) for d in votes)
-EXTRA_EVENTS = {k: v for k, v in {"ibl": ("interbank_net_bal", "level"), "res": ("ext_reserves", "logpct")}.items()
-                if v[0] in S.columns}
+EXTRA_EVENTS = {k: v for k, v in {"ibl": ("interbank_net_bal", "level"), "res": ("ext_reserves", "logpct"),
+                                   "fiip": ("FII_proxy", "level")}.items() if v[0] in S.columns}
 ev_rows = []
 for key, (col, how) in EXTRA_EVENTS.items():
     s = EST[col].dropna()
@@ -89,6 +107,38 @@ for key, (col, how) in WATCH.items():
 pd.DataFrame(watch, columns=["variable", "k", "date", "value"]).round(4).to_csv(OUT / "watch_next.csv", index=False)
 pd.DataFrame({"vote_month": [vote.strftime("%Y-%m-%d")], "vote_date": [vote_date.strftime("%Y-%m-%d")],
               "cycle": [str(vote.year)]}).to_csv(OUT / "next_vote.csv", index=False)
+
+# Daily official naira rate (CBN central rate, US dollar) from January 2025 to the latest day published, including
+# the current, incomplete month: the monthly panel stops at the last complete month and would hide recent turns.
+fxd = pd.DataFrame(json.loads((ROOT / "data" / "raw" / "cbn" / "api_exchange_rates_daily.json").read_text(encoding="utf-8")))
+fxd = fxd[fxd.currency.str.strip().str.upper() == "US DOLLAR"]
+fxd = fxd.assign(date=pd.to_datetime(fxd.ratedate, errors="coerce"), rate=pd.to_numeric(fxd.centralrate, errors="coerce"))
+fxd = fxd.dropna(subset=["date", "rate"]).groupby("date").rate.mean().sort_index()
+fxd = fxd[(fxd.index >= "2025-01-01") & (fxd.index <= pd.Timestamp.today().normalize())]
+fxd.rename("rate").reset_index().assign(date=lambda d: d.date.dt.strftime("%Y-%m-%d")).round(4) \
+    .to_csv(OUT / "fx_daily.csv", index=False)
+
+# Election-pressure scenarios for the Projection tab: start from the latest published month and add, for each past
+# cycle, the change it showed from the same point of its own cycle (inflation in points, the naira in log percent).
+# They show what past elections did next; they are not model forecasts.
+EV = pd.read_csv(RES / "event_paths.csv")
+CYC = ["2003", "2007", "2011", "2015", "2019", "2023"]
+scen = []
+for v, col, var, how in [("infl", "inflation_yoy", "inflation", "level"), ("fx", "fx_ngn_usd", "fx", "logpct")]:
+    s = S[col].dropna()
+    t0 = s.index[-1]
+    k0 = (t0.year - vote.year) * 12 + t0.month - vote.month
+    if k0 > 6:
+        continue
+    e = EV[(EV.variable == var) & EV.series.isin(CYC)].pivot(index="k", columns="series", values="value")
+    for k in range(k0, 7):
+        d = e.loc[k] - e.loc[k0]
+        paths = s[t0] + d if how == "level" else s[t0] * np.exp(d / 100)
+        row = {"variable": v, "k": k, "date": (vote + pd.DateOffset(months=k)).strftime("%Y-%m-%d"),
+               "avg": paths.mean(), "low": paths.min(), "high": paths.max()}
+        row.update({f"c{c}": paths[c] for c in CYC})
+        scen.append(row)
+pd.DataFrame(scen).round(4).to_csv(OUT / "scenarios.csv", index=False)
 
 for f in sorted(OUT.glob("*.csv")):
     print(f"{f.name:28s} {f.stat().st_size/1024:7.1f} KB")
