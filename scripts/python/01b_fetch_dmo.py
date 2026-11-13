@@ -6,11 +6,12 @@ at <date>"). The list page links each report as /<id>-<slug>/file, relative to t
 Output:
   data/raw/dmo/<id>.pdf                       each quarterly report, downloaded once (kept unchanged)
   data/raw/dmo/_download_log.csv              id, title, quarter-end date, file checksum
-  data/interim/dmo_public_debt_quarterly.csv  quarter-end date; external, domestic and total debt in NGN million and
-                                              US$ million; FGN and States & FCT shares where the report gives them
+  data/interim/dmo_public_debt_quarterly.csv  quarter-end date; external, domestic and total public debt (FGN, States
+                                              and FCT) in NGN million and US$ million
 
-Text is read with pdftotext (poppler, -layout). Reports whose layout does not yield the three totals are listed in
-the log with status "unparsed" and left out, rather than guessed.
+Text is read with pdftotext (poppler, -layout). Reports whose layout does not yield the totals (in practice the
+2013-2017 reports, whose columns pdftotext jumbles) are listed in the log with status "unparsed" and left out,
+rather than guessed. Every kept quarter must satisfy external + domestic = total within 1%.
 Run from the project root:  python scripts/python/01b_fetch_dmo.py
 """
 from __future__ import annotations
@@ -69,22 +70,25 @@ def totals(text: str) -> dict:
     FGN / States lines that follow each total."""
     rows = {}
     lines = [l for l in text.splitlines() if l.strip()]
+    # Units: millions as a rule; the September 2023 report uses US$ billion and NGN trillion.
+    scale_usd = 1e3 if re.search(r"US\$'?\s*Bn", text, re.I) else 1.0
+    scale_ngn = 1e6 if re.search(r"N'?\s*Trn", text, re.I) else 1.0
+    big = 100 if scale_usd == 1 else 1      # amounts in millions are above 100; in Bn/Trn they are not
     def nums(l):
-        return [float(x.replace(",", "")) for x in re.findall(NUM, l)]
+        return [float(x.replace(",", "")) for x in re.findall(NUM, l) if "%" not in x]
+    def amounts(l):
+        return [x for x in nums(re.sub(r"\d+(\.\d+)?%", "", l)) if x > big]
     for i, l in enumerate(lines):
         low = l.lower()
         for key, pat in [("external", r"total\s+external\s+debt"), ("domestic", r"total\s+domestic\s+debt"),
                          ("total", r"total\s+public\s+debt")]:
             if re.search(pat, low) and key not in rows:
-                n = [x for x in nums(l) if x > 100]
-                if len(n) >= 2:
-                    rows[key] = (n[0], n[1])
-                    if key in ("external", "domestic"):   # FGN and States lines come next (numbers may sit a line above)
-                        sub = [nums(x) for x in lines[i + 1:i + 6]]
-                        sub = [[y for y in s if y > 100] for s in sub]
-                        sub = [s for s in sub if len(s) >= 2][:2]
-                        if len(sub) == 2:
-                            rows[key + "_fgn"], rows[key + "_states"] = tuple(sub[0][:2]), tuple(sub[1][:2])
+                # the amounts sit on the label's line or, in some layouts, on one of the next three lines
+                for l2 in [l] + lines[i + 1:i + 4]:
+                    n = amounts(l2)
+                    if len(n) >= 2:
+                        rows[key] = (n[0] * scale_usd, n[1] * scale_ngn) if n[0] < n[1] else (n[0] * scale_ngn, n[1] * scale_usd)
+                        break
     return rows
 
 
@@ -108,6 +112,8 @@ def main() -> int:
         text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
                               encoding="utf-8", errors="replace").stdout
         t = totals(text)
+        if "total" not in t and "external" in t and "domestic" in t:      # total split across lines in some reports
+            t["total"] = tuple(a + b for a, b in zip(t["external"], t["domestic"]))
         ok = all(k in t for k in ("external", "domestic", "total"))
         # The two amount columns are US$ million then NGN million; the NGN amount is always the larger.
         if ok:
