@@ -20,8 +20,24 @@
       var(--color-bg);
     border-radius: 14px; padding: clamp(1rem, 3vw, 2rem);
   }
+  /* CBN corporate accent: deep green with a thin gold rule, used for the masthead band and a few accents only. */
+  .em { --cbn-green: #00573a; --cbn-green-2: #007a4d; --cbn-gold: #c9a227; }
+  .em-band { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-md); flex-wrap: wrap;
+    margin: calc(-1 * clamp(1rem, 3vw, 2rem)) calc(-1 * clamp(1rem, 3vw, 2rem)) 0; padding: .85rem clamp(1rem, 3vw, 2rem);
+    background: linear-gradient(100deg, var(--cbn-green) 0%, var(--cbn-green-2) 100%); color: #fff;
+    border-radius: 14px 14px 0 0; border-bottom: 3px solid var(--cbn-gold); }
+  .em-band-org { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .em-band-dept { margin: 0; font-size: calc(var(--cds-font-size-body) * 1.05); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .em-band-sub { margin: 0; font-size: var(--cds-font-size-caption); color: rgba(255, 255, 255, .78); }
+  .em-band-date { margin: 0; text-align: right; font-size: var(--cds-font-size-body); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .em-band-date span { display: block; font-size: var(--cds-font-size-caption); font-weight: 400; color: rgba(255, 255, 255, .78); }
+  @media (max-width: 30rem) { .em-band-date { text-align: left; } }
   .em-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 62rem; }
-  .em-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .em-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--cbn-green-2); font-weight: 500; }
+  .em-title { border-left: 4px solid var(--cbn-gold); padding-left: .6rem; }
+  .em-tab[aria-selected="true"] { color: var(--cbn-green) !important; box-shadow: inset 0 -2px 0 var(--cbn-green-2), 0 1px 3px rgba(20, 40, 30, .12) !important; }
+  .em-section-h { color: var(--cbn-green); }
+  .em-strip { border-left: 4px solid var(--cbn-green-2) !important; }
   .em-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.15; text-wrap: balance; }
   .em-lede { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 68ch; color: var(--color-fg); }
   .em .em-lede b, .em .em-num b { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -129,6 +145,20 @@
 </style>
 
 <div class="em">
+  <div class="em-band" role="banner">
+    <div class="em-band-org">
+      <p class="em-band-dept">Monetary Policy Department</p>
+      <p class="em-band-sub">Staff research dashboard · views are the authors' and not an official statement of the Central Bank of Nigeria</p>
+    </div>
+    <p class="em-band-date"><span>Today</span><time id="em-today">—</time></p>
+  </div>
+  <script>
+    (() => {
+      const t = document.getElementById('em-today'), now = new Date();
+      t.dateTime = now.toISOString().slice(0, 10);
+      t.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    })();
+  </script>
   <header class="em-head" id="top">
     <p class="em-eyebrow">Election-cycle macro surveillance · Nigeria · model estimated on monthly data, 2000–2024</p>
     <h1 class="em-title">Nigeria Election Macro Monitor</h1>
