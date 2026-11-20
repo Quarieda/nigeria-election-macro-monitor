@@ -1,17 +1,17 @@
 "spec","model","label","k","coef_infl","coef_dep","infl_q50","infl_q05","infl_q95","infl_eff_q50","infl_eff_q05","infl_eff_q95","fx_q50","fx_q05","fx_q95","fx_eff_q50","fx_eff_q05","fx_eff_q95"
-"paper","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",0,"ESI -0.10 (P>0 0.30)","ESI 0.33 (P>0 0.86)",12.215,8.442,15.824,-0.385,-1.906,1.106,1295.517,1219.168,1373.404,16.799,-10.13,46.141
-"paper","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",6,"ESI -0.10 (P>0 0.30)","ESI 0.33 (P>0 0.86)",9.692,4.505,15.161,-0.349,-1.906,1.171,1230.395,1122.075,1342.939,14.923,-12.384,43.865
-"paper","bsvars","Bayesian VAR, constant volatility (bsvars)",0,"ESI -0.21 (P>0 0.26)","ESI 0.15 (P>0 0.61)",12.586,3.993,22.185,-0.797,-2.748,1.188,1265.452,988.272,1630.187,6.092,-41.271,56.581
-"paper","bsvars","Bayesian VAR, constant volatility (bsvars)",6,"ESI -0.21 (P>0 0.26)","ESI 0.15 (P>0 0.61)",10.848,-2.05,22.745,-0.577,-2.34,1.153,1170.05,806.825,1724.196,1.536,-44.009,48.516
-"paper","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",0,"ESI -0.39 (P>0 0.15)","ESI 1.04 (P>0 0.81)",12.097,6.931,17.295,-1.344,-3.566,1.094,1297.144,1135.546,1490.019,44.317,-32.701,132.416
-"paper","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",6,"ESI -0.39 (P>0 0.15)","ESI 1.04 (P>0 0.81)",11.227,4.069,17.547,-0.811,-2.463,1.118,1206.966,1034.082,1423.502,20.243,-25.99,80.106
-"prepost","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",0,"PRE -0.14 (P>0 0.25); POST 0.04 (P>0 0.59)","PRE 0.29 (P>0 0.86); POST -0.11 (P>0 0.31)",12.157,8.646,16.13,-0.6,-2.274,0.964,1299.714,1224.757,1374.975,15.68,-8.988,45.555
-"prepost","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",6,"PRE -0.14 (P>0 0.25); POST 0.04 (P>0 0.59)","PRE 0.29 (P>0 0.86); POST -0.11 (P>0 0.31)",9.714,4.073,15.757,-0.336,-2.394,1.9,1221.529,1112.265,1350.568,3.879,-32.223,44.96
-"prepost","bsvars","Bayesian VAR, constant volatility (bsvars)",0,"PRE -0.22 (P>0 0.26); POST 0.24 (P>0 0.84)","PRE 0.17 (P>0 0.64); POST 0.31 (P>0 0.74)",12.612,3.862,22.051,-0.816,-2.854,1.202,1267.536,988.931,1629.364,6.914,-38.829,57.785
-"prepost","bsvars","Bayesian VAR, constant volatility (bsvars)",6,"PRE -0.22 (P>0 0.26); POST 0.24 (P>0 0.84)","PRE 0.17 (P>0 0.64); POST 0.31 (P>0 0.74)",12.089,-1.13,24.609,0.757,-1.981,3.54,1198.718,821.174,1762.413,18.481,-43.295,94.111
-"prepost","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",0,"PRE -0.41 (P>0 0.16); POST 0.22 (P>0 0.78)","PRE 1.16 (P>0 0.84); POST 0.64 (P>0 0.75)",12.076,7.045,17.461,-1.44,-4.083,0.99,1307.913,1141.778,1484.638,49.371,-38.172,139.951
-"prepost","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",6,"PRE -0.41 (P>0 0.16); POST 0.22 (P>0 0.78)","PRE 1.16 (P>0 0.84); POST 0.64 (P>0 0.75)",12.352,4.766,19.41,0.227,-2.904,3.386,1235.451,1027.337,1495.291,46.385,-48.182,156.768
-"paper","ols","Standard VARX (least squares, shock uncertainty only)",0,NA,NA,12.16,7.276,17.044,-1.385,NA,NA,1293.651,1137.183,1471.646,41.008,NA,NA
-"paper","ols","Standard VARX (least squares, shock uncertainty only)",6,NA,NA,11.291,5.094,17.487,-0.796,NA,NA,1201.431,1017.831,1418.148,17.554,NA,NA
-"prepost","ols","Standard VARX (least squares, shock uncertainty only)",0,NA,NA,11.969,7.067,16.871,-1.591,NA,NA,1296.747,1139.551,1475.628,46.538,NA,NA
-"prepost","ols","Standard VARX (least squares, shock uncertainty only)",6,NA,NA,12.145,5.896,18.393,0.082,NA,NA,1224.935,1036.921,1447.04,43.61,NA,NA
+"paper","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",0,"ESI -0.10 (P>0 0.30)","ESI 0.33 (P>0 0.86)",12.364,9.04,15.174,-0.385,-1.906,1.106,1295.784,1219.09,1373.301,16.801,-10.126,46.113
+"paper","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",6,"ESI -0.10 (P>0 0.30)","ESI 0.33 (P>0 0.86)",9.693,4.868,14.932,-0.349,-1.906,1.171,1230.758,1122.714,1343.436,14.993,-12.378,43.879
+"paper","bsvars","Bayesian VAR, constant volatility (bsvars)",0,"ESI -0.21 (P>0 0.26)","ESI 0.15 (P>0 0.61)",12.678,5.106,20.855,-0.797,-2.748,1.188,1263.51,987.121,1624.451,6.07,-41.263,56.621
+"paper","bsvars","Bayesian VAR, constant volatility (bsvars)",6,"ESI -0.21 (P>0 0.26)","ESI 0.15 (P>0 0.61)",10.698,-1.987,22.398,-0.577,-2.34,1.153,1172.106,804.154,1725.714,1.561,-44.004,48.33
+"paper","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",0,"ESI -0.39 (P>0 0.15)","ESI 1.04 (P>0 0.81)",12.108,7.351,16.833,-1.344,-3.566,1.094,1297.34,1135.698,1491.213,44.256,-32.711,132.458
+"paper","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",6,"ESI -0.39 (P>0 0.15)","ESI 1.04 (P>0 0.81)",11.235,4.176,17.534,-0.811,-2.463,1.118,1205.555,1032.526,1426.15,20.208,-26.022,79.968
+"prepost","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",0,"PRE -0.14 (P>0 0.25); POST 0.04 (P>0 0.59)","PRE 0.29 (P>0 0.86); POST -0.11 (P>0 0.31)",12.192,9.052,15.511,-0.6,-2.274,0.964,1299.831,1224.686,1374.686,15.682,-8.985,45.601
+"prepost","bsvars_sv","Bayesian VAR, stochastic volatility (bsvars)",6,"PRE -0.14 (P>0 0.25); POST 0.04 (P>0 0.59)","PRE 0.29 (P>0 0.86); POST -0.11 (P>0 0.31)",9.748,4.402,15.441,-0.336,-2.394,1.9,1221.587,1113.393,1351.038,3.882,-32.151,44.941
+"prepost","bsvars","Bayesian VAR, constant volatility (bsvars)",0,"PRE -0.22 (P>0 0.26); POST 0.24 (P>0 0.84)","PRE 0.17 (P>0 0.64); POST 0.31 (P>0 0.74)",12.731,5.152,20.801,-0.816,-2.854,1.202,1266.259,988.544,1623.33,6.853,-38.819,57.965
+"prepost","bsvars","Bayesian VAR, constant volatility (bsvars)",6,"PRE -0.22 (P>0 0.26); POST 0.24 (P>0 0.84)","PRE 0.17 (P>0 0.64); POST 0.31 (P>0 0.74)",11.824,-0.871,23.997,0.757,-1.981,3.54,1197.858,816.482,1756.321,18.518,-43.601,94.043
+"prepost","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",0,"PRE -0.41 (P>0 0.16); POST 0.22 (P>0 0.78)","PRE 1.16 (P>0 0.84); POST 0.64 (P>0 0.75)",12.141,7.556,17.005,-1.44,-4.083,0.99,1307.973,1141.966,1483.599,49.327,-38.107,140.243
+"prepost","signs","Bayesian VAR, hierarchical prior (bsvarSIGNs)",6,"PRE -0.41 (P>0 0.16); POST 0.22 (P>0 0.78)","PRE 1.16 (P>0 0.84); POST 0.64 (P>0 0.75)",12.363,4.714,19.259,0.227,-2.904,3.386,1235.1,1028.689,1499.353,46.472,-48.188,157.128
+"paper","ols","Standard VARX (least squares, shock uncertainty only)",0,NA,NA,12.198,7.778,16.618,-1.385,NA,NA,1293.669,1137.199,1471.667,41.009,NA,NA
+"paper","ols","Standard VARX (least squares, shock uncertainty only)",6,NA,NA,11.307,5.221,17.394,-0.796,NA,NA,1201.529,1017.915,1418.265,17.556,NA,NA
+"prepost","ols","Standard VARX (least squares, shock uncertainty only)",0,NA,NA,12.036,7.604,16.467,-1.591,NA,NA,1296.78,1139.58,1475.665,46.539,NA,NA
+"prepost","ols","Standard VARX (least squares, shock uncertainty only)",6,NA,NA,12.179,6.044,18.314,0.082,NA,NA,1225.037,1037.007,1447.16,43.614,NA,NA
