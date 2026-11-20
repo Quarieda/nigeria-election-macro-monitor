@@ -95,9 +95,21 @@ def totals(text: str) -> dict:
     return rows
 
 
+def find_pdftotext() -> str | None:
+    """pdftotext on PATH, else the copy that ships with Git for Windows."""
+    for c in [shutil.which("pdftotext"), r"C:\Program Files\Git\ucrt64\bin\pdftotext.exe",
+              r"C:\Program Files\Git\mingw64\bin\pdftotext.exe"]:
+        if c and Path(c).exists():
+            return c
+    return None
+
+
+PDFTOTEXT = find_pdftotext()
+
+
 def main() -> int:
-    if not shutil.which("pdftotext"):
-        print("pdftotext (poppler) not found; install it or add it to PATH.")
+    if not PDFTOTEXT:
+        print("pdftotext (poppler) not found; install Git for Windows or poppler, or add pdftotext to PATH.")
         return 1
     reps = list_reports()
     print(f"DMO list: {len(reps)} quarterly reports")
@@ -112,7 +124,7 @@ def main() -> int:
                 continue
             pdf.write_bytes(r.content)
             time.sleep(1)
-        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
+        text = subprocess.run([PDFTOTEXT, "-layout", str(pdf), "-"], capture_output=True, text=True,
                               encoding="utf-8", errors="replace").stdout
         t = totals(text)
         if "total" not in t and "external" in t and "domestic" in t:      # total split across lines in some reports

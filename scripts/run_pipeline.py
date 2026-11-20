@@ -59,10 +59,26 @@ def say(msg: str) -> None:
         f.write(line + "\n")
 
 
+def child_env() -> dict[str, str]:
+    """Environment for every step. Started from PowerShell or Task Scheduler, R does not always look in the user's
+    package folder (%LOCALAPPDATA%/R/win-library/<x.y>), where bsvars and bsvarSIGNs are installed, so it is passed
+    explicitly. Git for Windows' tool folders are added to PATH for pdftotext (DMO reports)."""
+    import os
+    import re as _re
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    m = _re.search(r"R-(\d+\.\d+)", str(CFG.get("rscript", "")))
+    lib = Path(os.environ.get("LOCALAPPDATA", "")) / "R" / "win-library" / (m.group(1) if m else "")
+    if m and lib.is_dir():
+        env["R_LIBS_USER"] = str(lib)
+    extra = [p for p in (r"C:\Program Files\Git\ucrt64\bin", r"C:\Program Files\Git\mingw64\bin") if Path(p).is_dir()]
+    env["PATH"] = os.pathsep.join([env.get("PATH", ""), *extra])
+    return env
+
+
 def run(label: str, cmd: list[str]) -> None:
     say(f"-> {label}")
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                       env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+                       env=child_env())
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(r.stdout + r.stderr + "\n")
     if r.returncode != 0:
@@ -110,7 +126,7 @@ def main() -> None:
     dmo_before = hashlib.sha256(dmo.read_bytes()).hexdigest() if dmo.exists() else ""
     say("-> Download DMO public debt reports")
     r = subprocess.run([py, "scripts/python/01b_fetch_dmo.py"], cwd=ROOT, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+                       encoding="utf-8", errors="replace", env=child_env())
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(r.stdout + r.stderr + "\n")
     if r.returncode != 0:
