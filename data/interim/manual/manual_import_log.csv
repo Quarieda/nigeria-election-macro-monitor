@@ -1,4 +1,5 @@
 block,where,original,used,reason
+reserves,26-Oct,5522.176013,dropped,about one tenth of the neighbouring months (dropped digit)
 faac,Jul 2023 onward,NGN billion,NGN million (x1000),unit change in the workbook from Jul 2023
 interbank,9/10/2024,9/10/2024,2024-09-10,date in m/d/yyyy format
 interbank,8-Jan-00,8-Jan-00,2026-06-04,date out of sequence; replaced by the one working day missing between its neighbours
