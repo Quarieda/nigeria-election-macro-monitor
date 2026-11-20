@@ -1,6 +1,6 @@
 # GitHub Copilot Toolbox — MCP & Skills awareness
 
-_Generated: 2026-11-17T20:03:57.669Z_
+_Generated: 2026-11-20T16:10:41.438Z_
 
 ## How to use this report
 
@@ -56,8 +56,8 @@ _None found (or no workspace open)._
 - **dbt-bigquery** — `C:\Users\LENOVO\.copilot\skills\dbt-bigquery`
   - Expert guidance for creating, modifying, and optimizing dbt pipelines
 
-- **discovering-gcp-data-assets** — `C:\Users\LENOVO\.copilot\skills\discovering-gcp-data-assets`
-  - |
+- **discover-assets** — `C:\Users\LENOVO\.copilot\skills\discover-assets`
+  - Finds and inspects data assets within Google Cloud. Use for any question
 
 - **enforcing-resource-attribution** — `C:\Users\LENOVO\.copilot\skills\enforcing-resource-attribution`
   - Enforces resource attribution for CLI commands. Use this skill whenever
