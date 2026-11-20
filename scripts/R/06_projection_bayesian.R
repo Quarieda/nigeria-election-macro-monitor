@@ -22,6 +22,16 @@
 # Run from the project root:  Rscript scripts/R/06_projection_bayesian.R
 # Each package is loaded in its own R process (loading bsvars and bsvarSIGNs together crashes R 4.6.1).
 
+# bsvars and bsvarSIGNs live in the user's package folder; started from PowerShell or Task Scheduler, R may not
+# look there, so add it (child processes inherit it through R_LIBS_USER).
+local({
+  ul <- file.path(Sys.getenv("LOCALAPPDATA"), "R", "win-library",
+                  paste(R.version$major, sub("\\..*", "", R.version$minor), sep = "."))
+  if (nzchar(Sys.getenv("LOCALAPPDATA")) && dir.exists(ul)) {
+    .libPaths(c(ul, .libPaths()))
+    Sys.setenv(R_LIBS_USER = ul)
+  }
+})
 args <- commandArgs(trailingOnly = TRUE)
 root <- normalizePath(".")
 cfg_txt <- paste(readLines(file.path(root, "config", "pipeline.json"), warn = FALSE), collapse = "\n")
