@@ -43,7 +43,22 @@ def num(s: pd.Series) -> pd.Series:
 
 # ------------------------------------------------------------------ monthly blocks (aligned with the panel's date)
 month = pd.to_datetime(raw["date"], format="%m/%d/%Y", errors="coerce")
-own = pd.to_datetime(raw["Date"], format="%b-%y", errors="coerce")       # the reserves block's own month column
+# The reserves block's own month column: "Jan-00" as typed, or "1-Jan" (year first) where Excel has reformatted it.
+_d = raw["Date"].str.strip()
+def _month(s: str):
+    a, _, b = s.partition("-")
+    yr, mon = (a, b) if a.isdigit() else (b, a)             # "1-Jan" (year first) or "Jan-01"
+    try:
+        return pd.Timestamp(2000 + int(yr), pd.Timestamp(f"1 {mon} 2000").month, 1)
+    except (ValueError, TypeError):
+        return pd.NaT
+own = pd.to_datetime(_d.map(_month))
+# Values that differ from both neighbours by a factor of about 10 are typing slips (a dropped digit); log and drop them.
+_r = num(raw["External Reserve"])
+_slip = (_r / _r.shift(1) < 0.2) & (_r / _r.shift(-1).fillna(_r.shift(1)) < 0.2)
+for i in _r.index[_slip.fillna(False)]:
+    log("reserves", _d[i], raw["External Reserve"][i], "dropped", "about one tenth of the neighbouring months (dropped digit)")
+raw.loc[_slip.fillna(False), "External Reserve"] = ""
 both = month.notna() & own.notna()
 mis = both & (month.dt.to_period("M") != own.dt.to_period("M"))
 if mis.any():
