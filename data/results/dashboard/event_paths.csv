@@ -1499,58 +1499,58 @@ res,12,Election average,0.0553
 res,12,Election min,-35.1252
 res,12,Election max,41.2895
 res,12,Normal times,19.5863
-fiip,-12,2003,-0.0538
-fiip,-12,2007,0.1903
-fiip,-12,2011,-1.5586
-fiip,-12,2015,0.2907
-fiip,-12,2019,0.7922
-fiip,-12,2023,-0.1531
-fiip,-12,Election average,-0.082
-fiip,-12,Election min,-1.5586
-fiip,-12,Election max,0.7922
-fiip,-12,Normal times,0.0034
-fiip,-11,2003,-0.0325
-fiip,-11,2007,0.1708
-fiip,-11,2011,-1.2449
-fiip,-11,2015,0.3142
-fiip,-11,2019,0.8308
-fiip,-11,2023,-0.5411
-fiip,-11,Election average,-0.0838
-fiip,-11,Election min,-1.2449
-fiip,-11,Election max,0.8308
-fiip,-11,Normal times,-0.0138
-fiip,-10,2003,-0.0166
-fiip,-10,2007,0.1417
-fiip,-10,2011,-0.888
-fiip,-10,2015,0.2408
-fiip,-10,2019,0.5557
-fiip,-10,2023,-0.0358
-fiip,-10,Election average,-0.0004
-fiip,-10,Election min,-0.888
-fiip,-10,Election max,0.5557
-fiip,-10,Normal times,-0.0213
-fiip,-9,2003,-0.0059
-fiip,-9,2007,0.1034
-fiip,-9,2011,-0.3848
-fiip,-9,2015,0.2028
-fiip,-9,2019,0.6453
-fiip,-9,2023,0.2412
-fiip,-9,Election average,0.1337
-fiip,-9,Election min,-0.3848
-fiip,-9,Election max,0.6453
-fiip,-9,Normal times,-0.0194
-fiip,-8,2003,-0.0004
-fiip,-8,2007,0.0561
-fiip,-8,2011,-0.2514
-fiip,-8,2015,-0.0639
-fiip,-8,2019,0.4895
-fiip,-8,2023,0.4348
-fiip,-8,Election average,0.1108
-fiip,-8,Election min,-0.2514
-fiip,-8,Election max,0.4895
-fiip,-8,Normal times,-0.0088
-fiip,-7,2003,0.0
-fiip,-7,2007,0.0
+fiip,-12,2003,
+fiip,-12,2007,
+fiip,-12,2011,-43.4891
+fiip,-12,2015,-10.4444
+fiip,-12,2019,-8.4805
+fiip,-12,2023,-24.5383
+fiip,-12,Election average,-21.7381
+fiip,-12,Election min,-43.4891
+fiip,-12,Election max,-8.4805
+fiip,-12,Normal times,1.789
+fiip,-11,2003,
+fiip,-11,2007,
+fiip,-11,2011,-35.2359
+fiip,-11,2015,-7.1481
+fiip,-11,2019,-6.9134
+fiip,-11,2023,-39.4213
+fiip,-11,Election average,-22.1797
+fiip,-11,Election min,-39.4213
+fiip,-11,Election max,-6.9134
+fiip,-11,Normal times,0.7927
+fiip,-10,2003,
+fiip,-10,2007,
+fiip,-10,2011,-25.2382
+fiip,-10,2015,-6.493
+fiip,-10,2019,-10.2373
+fiip,-10,2023,-21.6325
+fiip,-10,Election average,-15.9002
+fiip,-10,Election min,-25.2382
+fiip,-10,Election max,-6.493
+fiip,-10,Normal times,0.2
+fiip,-9,2003,
+fiip,-9,2007,
+fiip,-9,2011,-9.8664
+fiip,-9,2015,-3.7938
+fiip,-9,2019,-7.7272
+fiip,-9,2023,-10.3565
+fiip,-9,Election average,-7.936
+fiip,-9,Election min,-10.3565
+fiip,-9,Election max,-3.7938
+fiip,-9,Normal times,-0.0469
+fiip,-8,2003,
+fiip,-8,2007,
+fiip,-8,2011,-7.1414
+fiip,-8,2015,-1.2191
+fiip,-8,2019,-6.2515
+fiip,-8,2023,-2.5062
+fiip,-8,Election average,-4.2795
+fiip,-8,Election min,-7.1414
+fiip,-8,Election max,-1.2191
+fiip,-8,Normal times,-0.0775
+fiip,-7,2003,
+fiip,-7,2007,
 fiip,-7,2011,0.0
 fiip,-7,2015,0.0
 fiip,-7,2019,0.0
@@ -1559,193 +1559,193 @@ fiip,-7,Election average,0.0
 fiip,-7,Election min,0.0
 fiip,-7,Election max,0.0
 fiip,-7,Normal times,0.0
-fiip,-6,2003,-0.0045
-fiip,-6,2007,-0.0648
-fiip,-6,2011,0.0384
-fiip,-6,2015,-0.144
-fiip,-6,2019,-0.2551
-fiip,-6,2023,0.2559
-fiip,-6,Election average,-0.029
-fiip,-6,Election min,-0.2551
-fiip,-6,Election max,0.2559
-fiip,-6,Normal times,0.0035
-fiip,-5,2003,-0.0138
-fiip,-5,2007,-0.1384
-fiip,-5,2011,0.0408
-fiip,-5,2015,0.0032
-fiip,-5,2019,-0.6241
-fiip,-5,2023,0.1588
-fiip,-5,Election average,-0.0956
-fiip,-5,Election min,-0.6241
-fiip,-5,Election max,0.1588
-fiip,-5,Normal times,0.0013
-fiip,-4,2003,-0.0277
-fiip,-4,2007,-0.2206
-fiip,-4,2011,0.2097
-fiip,-4,2015,-0.0596
-fiip,-4,2019,-0.4053
-fiip,-4,2023,0.0349
-fiip,-4,Election average,-0.0781
-fiip,-4,Election min,-0.4053
-fiip,-4,Election max,0.2097
-fiip,-4,Normal times,0.0013
-fiip,-3,2003,-0.0461
-fiip,-3,2007,-0.3117
-fiip,-3,2011,0.8064
-fiip,-3,2015,-0.2637
-fiip,-3,2019,-0.3708
-fiip,-3,2023,-0.0991
-fiip,-3,Election average,-0.0475
-fiip,-3,Election min,-0.3708
-fiip,-3,Election max,0.8064
-fiip,-3,Normal times,0.003
-fiip,-2,2003,-0.0647
-fiip,-2,2007,-0.3987
-fiip,-2,2011,1.3442
-fiip,-2,2015,-0.1854
-fiip,-2,2019,-0.3333
-fiip,-2,2023,0.0429
-fiip,-2,Election average,0.0675
-fiip,-2,Election min,-0.3987
-fiip,-2,Election max,1.3442
-fiip,-2,Normal times,0.0121
-fiip,-1,2003,-0.0792
-fiip,-1,2007,-0.4689
-fiip,-1,2011,2.0423
-fiip,-1,2015,-0.4119
-fiip,-1,2019,-0.5243
-fiip,-1,2023,0.5768
-fiip,-1,Election average,0.1891
-fiip,-1,Election min,-0.5243
-fiip,-1,Election max,2.0423
-fiip,-1,Normal times,0.0251
-fiip,0,2003,-0.0854
-fiip,0,2007,-0.5094
-fiip,0,2011,2.0883
-fiip,0,2015,-0.4064
-fiip,0,2019,-0.8941
-fiip,0,2023,0.7564
-fiip,0,Election average,0.1582
-fiip,0,Election min,-0.8941
-fiip,0,Election max,2.0883
-fiip,0,Normal times,0.0408
-fiip,1,2003,-0.0836
-fiip,1,2007,-0.5207
-fiip,1,2011,1.7948
-fiip,1,2015,-0.8253
-fiip,1,2019,-1.1245
-fiip,1,2023,0.7943
-fiip,1,Election average,0.0058
-fiip,1,Election min,-1.1245
-fiip,1,Election max,1.7948
-fiip,1,Normal times,0.0544
-fiip,2,2003,-0.074
-fiip,2,2007,-0.5036
-fiip,2,2011,1.3763
-fiip,2,2015,-1.1154
-fiip,2,2019,-1.2048
-fiip,2,2023,-0.3574
-fiip,2,Election average,-0.3132
-fiip,2,Election min,-1.2048
-fiip,2,Election max,1.3763
-fiip,2,Normal times,0.0674
-fiip,3,2003,-0.0571
-fiip,3,2007,-0.4592
-fiip,3,2011,1.2285
-fiip,3,2015,-1.3772
-fiip,3,2019,-1.2664
-fiip,3,2023,-0.9662
-fiip,3,Election average,-0.4829
-fiip,3,Election min,-1.3772
-fiip,3,Election max,1.2285
-fiip,3,Normal times,0.0833
-fiip,4,2003,-0.033
-fiip,4,2007,-0.3889
-fiip,4,2011,1.5491
-fiip,4,2015,-1.1012
-fiip,4,2019,-1.1369
-fiip,4,2023,-0.8579
-fiip,4,Election average,-0.3281
-fiip,4,Election min,-1.1369
-fiip,4,Election max,1.5491
-fiip,4,Normal times,0.102
-fiip,5,2003,-0.0021
-fiip,5,2007,-0.2943
-fiip,5,2011,1.6814
-fiip,5,2015,-0.822
-fiip,5,2019,-1.0223
-fiip,5,2023,0.1572
-fiip,5,Election average,-0.0503
-fiip,5,Election min,-1.0223
-fiip,5,Election max,1.6814
-fiip,5,Normal times,0.1185
-fiip,6,2003,0.0352
-fiip,6,2007,-0.1772
-fiip,6,2011,1.7177
-fiip,6,2015,-0.6261
-fiip,6,2019,-0.8606
-fiip,6,2023,0.5016
-fiip,6,Election average,0.0984
-fiip,6,Election min,-0.8606
-fiip,6,Election max,1.7177
-fiip,6,Normal times,0.1417
-fiip,7,2003,0.0786
-fiip,7,2007,-0.0393
-fiip,7,2011,1.6119
-fiip,7,2015,-0.7594
-fiip,7,2019,-0.8768
-fiip,7,2023,0.7061
-fiip,7,Election average,0.1202
-fiip,7,Election min,-0.8768
-fiip,7,Election max,1.6119
-fiip,7,Normal times,0.1607
-fiip,8,2003,0.1278
-fiip,8,2007,0.1177
-fiip,8,2011,1.1881
-fiip,8,2015,-0.7163
-fiip,8,2019,-0.8798
-fiip,8,2023,0.7754
-fiip,8,Election average,0.1022
-fiip,8,Election min,-0.8798
-fiip,8,Election max,1.1881
-fiip,8,Normal times,0.1803
-fiip,9,2003,0.1824
-fiip,9,2007,0.2923
-fiip,9,2011,0.4624
-fiip,9,2015,-0.7112
-fiip,9,2019,-0.9746
-fiip,9,2023,0.9123
-fiip,9,Election average,0.0272
-fiip,9,Election min,-0.9746
-fiip,9,Election max,0.9123
-fiip,9,Normal times,0.2027
-fiip,10,2003,0.2375
-fiip,10,2007,0.4615
-fiip,10,2011,-0.358
-fiip,10,2015,-0.7424
-fiip,10,2019,-1.1283
-fiip,10,2023,0.7205
-fiip,10,Election average,-0.1349
-fiip,10,Election min,-1.1283
-fiip,10,Election max,0.7205
-fiip,10,Normal times,0.2319
-fiip,11,2003,0.2883
-fiip,11,2007,0.6047
-fiip,11,2011,-1.0585
-fiip,11,2015,-0.8789
-fiip,11,2019,-1.1352
-fiip,11,2023,0.6079
-fiip,11,Election average,-0.2619
-fiip,11,Election min,-1.1352
-fiip,11,Election max,0.6079
-fiip,11,Normal times,0.2657
-fiip,12,2003,0.3306
-fiip,12,2007,0.7026
-fiip,12,2011,-1.0101
-fiip,12,2015,-0.882
-fiip,12,2019,-1.0856
-fiip,12,2023,1.2822
-fiip,12,Election average,-0.1104
-fiip,12,Election min,-1.0856
-fiip,12,Election max,1.2822
-fiip,12,Normal times,0.2911
+fiip,-6,2003,
+fiip,-6,2007,
+fiip,-6,2011,0.0069
+fiip,-6,2015,-3.9834
+fiip,-6,2019,-1.055
+fiip,-6,2023,16.6225
+fiip,-6,Election average,2.8977
+fiip,-6,Election min,-3.9834
+fiip,-6,Election max,16.6225
+fiip,-6,Normal times,-0.1474
+fiip,-5,2003,
+fiip,-5,2007,
+fiip,-5,2011,-0.9236
+fiip,-5,2015,-10.3024
+fiip,-5,2019,0.7173
+fiip,-5,2023,18.6746
+fiip,-5,Election average,2.0415
+fiip,-5,Election min,-10.3024
+fiip,-5,Election max,18.6746
+fiip,-5,Normal times,-0.2958
+fiip,-4,2003,
+fiip,-4,2007,
+fiip,-4,2011,4.2994
+fiip,-4,2015,-14.6835
+fiip,-4,2019,-1.3024
+fiip,-4,2023,10.5719
+fiip,-4,Election average,-0.2786
+fiip,-4,Election min,-14.6835
+fiip,-4,Election max,10.5719
+fiip,-4,Normal times,-0.4611
+fiip,-3,2003,
+fiip,-3,2007,
+fiip,-3,2011,13.1057
+fiip,-3,2015,-19.9047
+fiip,-3,2019,1.5942
+fiip,-3,2023,-4.8055
+fiip,-3,Election average,-2.5026
+fiip,-3,Election min,-19.9047
+fiip,-3,Election max,13.1057
+fiip,-3,Normal times,-0.5236
+fiip,-2,2003,
+fiip,-2,2007,
+fiip,-2,2011,23.3972
+fiip,-2,2015,-18.9757
+fiip,-2,2019,1.0849
+fiip,-2,2023,5.826
+fiip,-2,Election average,2.8331
+fiip,-2,Election min,-18.9757
+fiip,-2,Election max,23.3972
+fiip,-2,Normal times,-0.2566
+fiip,-1,2003,
+fiip,-1,2007,
+fiip,-1,2011,32.6108
+fiip,-1,2015,-23.2982
+fiip,-1,2019,1.4087
+fiip,-1,2023,19.9721
+fiip,-1,Election average,7.6734
+fiip,-1,Election min,-23.2982
+fiip,-1,Election max,32.6108
+fiip,-1,Normal times,0.4282
+fiip,0,2003,
+fiip,0,2007,
+fiip,0,2011,34.316
+fiip,0,2015,-25.2184
+fiip,0,2019,-4.0905
+fiip,0,2023,21.5868
+fiip,0,Election average,6.6485
+fiip,0,Election min,-25.2184
+fiip,0,Election max,34.316
+fiip,0,Normal times,1.4544
+fiip,1,2003,
+fiip,1,2007,
+fiip,1,2011,32.3122
+fiip,1,2015,-36.5615
+fiip,1,2019,-10.5739
+fiip,1,2023,8.0266
+fiip,1,Election average,-1.6991
+fiip,1,Election min,-36.5615
+fiip,1,Election max,32.3122
+fiip,1,Normal times,2.3763
+fiip,2,2003,
+fiip,2,2007,
+fiip,2,2011,27.6844
+fiip,2,2015,-46.0421
+fiip,2,2019,-16.7054
+fiip,2,2023,-14.4327
+fiip,2,Election average,-12.3739
+fiip,2,Election min,-46.0421
+fiip,2,Election max,27.6844
+fiip,2,Normal times,3.5551
+fiip,3,2003,
+fiip,3,2007,
+fiip,3,2011,37.8924
+fiip,3,2015,-52.4923
+fiip,3,2019,-16.3474
+fiip,3,2023,-24.4304
+fiip,3,Election average,-13.8445
+fiip,3,Election min,-52.4923
+fiip,3,Election max,37.8924
+fiip,3,Normal times,5.0415
+fiip,4,2003,
+fiip,4,2007,
+fiip,4,2011,51.821
+fiip,4,2015,-40.2717
+fiip,4,2019,-10.3461
+fiip,4,2023,-12.7945
+fiip,4,Election average,-2.8978
+fiip,4,Election min,-40.2717
+fiip,4,Election max,51.821
+fiip,4,Normal times,6.8713
+fiip,5,2003,
+fiip,5,2007,
+fiip,5,2011,63.5877
+fiip,5,2015,-29.2969
+fiip,5,2019,-0.0884
+fiip,5,2023,25.1858
+fiip,5,Election average,14.8471
+fiip,5,Election min,-29.2969
+fiip,5,Election max,63.5877
+fiip,5,Normal times,8.5625
+fiip,6,2003,
+fiip,6,2007,
+fiip,6,2011,64.8634
+fiip,6,2015,-26.4341
+fiip,6,2019,4.5049
+fiip,6,2023,53.8426
+fiip,6,Election average,24.1942
+fiip,6,Election min,-26.4341
+fiip,6,Election max,64.8634
+fiip,6,Normal times,10.3875
+fiip,7,2003,
+fiip,7,2007,
+fiip,7,2011,60.2343
+fiip,7,2015,-37.4117
+fiip,7,2019,5.7108
+fiip,7,2023,63.0415
+fiip,7,Election average,22.8937
+fiip,7,Election min,-37.4117
+fiip,7,Election max,63.0415
+fiip,7,Normal times,11.942
+fiip,8,2003,
+fiip,8,2007,
+fiip,8,2011,50.6481
+fiip,8,2015,-40.2879
+fiip,8,2019,3.5887
+fiip,8,2023,57.3596
+fiip,8,Election average,17.8271
+fiip,8,Election min,-40.2879
+fiip,8,Election max,57.3596
+fiip,8,Normal times,13.3886
+fiip,9,2003,
+fiip,9,2007,
+fiip,9,2011,34.0915
+fiip,9,2015,-45.331
+fiip,9,2019,3.1704
+fiip,9,2023,46.7682
+fiip,9,Election average,9.6748
+fiip,9,Election min,-45.331
+fiip,9,Election max,46.7682
+fiip,9,Normal times,14.7695
+fiip,10,2003,
+fiip,10,2007,
+fiip,10,2011,15.712
+fiip,10,2015,-45.4894
+fiip,10,2019,-2.7092
+fiip,10,2023,50.6943
+fiip,10,Election average,4.5519
+fiip,10,Election min,-45.4894
+fiip,10,Election max,50.6943
+fiip,10,Normal times,16.5469
+fiip,11,2003,
+fiip,11,2007,
+fiip,11,2011,0.4485
+fiip,11,2015,-54.5827
+fiip,11,2019,-2.6265
+fiip,11,2023,60.9067
+fiip,11,Election average,1.0365
+fiip,11,Election min,-54.5827
+fiip,11,Election max,60.9067
+fiip,11,Normal times,18.5923
+fiip,12,2003,
+fiip,12,2007,
+fiip,12,2011,3.842
+fiip,12,2015,-56.6104
+fiip,12,2019,-6.3927
+fiip,12,2023,86.086
+fiip,12,Election average,6.7312
+fiip,12,Election min,-56.6104
+fiip,12,Election max,86.086
+fiip,12,Normal times,20.37

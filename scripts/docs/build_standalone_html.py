@@ -131,7 +131,7 @@ window.dash = (() => {
 FOOTER = f"""
 <footer class="em-footer">
   <p>Sources: Central Bank of Nigeria Annual and Quarterly Statistical Bulletins and CBN data portal (consumer prices from the National Bureau of Statistics; fiscal data from the Office of the Accountant-General of the Federation). Election dates from INEC.</p>
-  <p>Estimates: event study against normal times and VARX structural counterfactual, monthly data 2000–2024, estimated in Python and replicated in R. Standalone copy generated {built}; it works offline and contains all data shown.</p>
+  <p>Method: past elections are compared with years without an election, and the outlook comes from the study's statistical model estimated on monthly data for 2000–2024. Standalone copy generated {built}; it works offline and contains all data shown.</p>
 </footer>
 """
 

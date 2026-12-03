@@ -34,6 +34,27 @@ if {"faac", "faac_shared"} <= set(P.columns):
     ref = g_cbn[(P.date >= "2010-01-01") & (P.date <= "2024-12-01")]
     g = g_cbn.where(P.date <= "2024-12-01", g_oagf)
     P["FII_proxy"] = (g - ref.mean()) / ref.std()
+    # The same flows in plain naira for the dashboard card (dec 2026: readers found the standardised index unreadable).
+    # faac_3m: 3-month average amount, NGN billion; each source is averaged on its own before splicing, and the CBN
+    # pool only where it is genuine monthly data (2010 onwards), so past cycles start with 2011. faac_yoy: the
+    # unstandardised growth behind FII_proxy (log percent), used for the warning signal.
+    m = P.faac.where(P.get("faac_interp", 0) != 1)
+    p3, o3 = m.rolling(3).mean() / 1e3, P.faac_shared.rolling(3).mean() / 1e3
+    P["faac_3m"] = p3.where(P.date <= "2024-12-01", o3)
+    P["faac_shared_bn"] = P.faac_shared / 1e3
+    P["faac_yoy"] = g
+
+# Broad money (M3) and its parts, NGN trillion (non-bank OMO bills in NGN billion, as they were near zero in 2025), for the M3 card. OMO bills held by non-banks ("CBN bills" in the
+# monetary survey) count in M3 but are not in the panel, so they are read from the CBN money and credit feed.
+mc = ROOT / "data" / "raw" / "cbn" / "api_money_credit_monthly.json"
+if mc.exists():
+    q = pd.DataFrame(json.loads(mc.read_text(encoding="utf-8")))
+    q["date"] = pd.to_datetime(q.tyear.astype(str) + "-" + q.tmonth.astype(str) + "-01", format="%Y-%m-%d", errors="coerce")
+    q = q.dropna(subset=["date"])
+    q = q.drop_duplicates("date", keep="last").set_index("date")
+    for src, out in [("moneySupply_M3", "m3_tn"), ("cbnBills", "omo_nonbank_bn"), ("baseMoney", "base_money_tn"),
+                     ("netForeignAssets", "nfa_tn"), ("netDomesticAssets", "nda_tn")]:
+        P[out] = P.date.map(pd.to_numeric(q[src], errors="coerce") / (1e3 if out.endswith("_bn") else 1e6))
 
 # FGN finances, 12-month totals in NGN trillion (CBN monthly FGN finances; end December 2024 when CBN stopped the
 # table). Deficit is shown positive. Monitoring only.
@@ -43,8 +64,9 @@ for col, out in [("recurrent_exp", "fgn_recurrent_12m"), ("capital_exp", "fgn_ca
         P[out] = -x if col == "fiscal_balance" else x
 
 # History runs to the latest complete month (monitoring); in_model_sample marks the estimation window.
-EXTRA = [c for c in ["ext_reserves", "interbank_net_bal", "fx_depreciation_mom", "FII_proxy", "fgn_recurrent_12m",
-                     "fgn_capital_12m", "fgn_deficit_12m"] if c in P.columns]
+EXTRA = [c for c in ["ext_reserves", "interbank_net_bal", "fx_depreciation_mom", "FII_proxy", "faac_3m",
+                     "faac_shared_bn", "faac_yoy", "m3_tn", "omo_nonbank_bn", "base_money_tn", "nfa_tn", "nda_tn",
+                     "fgn_recurrent_12m", "fgn_capital_12m", "fgn_deficit_12m"] if c in P.columns]
 hist = P[["date", "inflation_yoy", "fx_ngn_usd", "fx_depreciation_yoy", "FII", "LII", *EXTRA, "ESI", "election_window",
           "in_model_sample"]].copy()
 hist = hist.dropna(subset=["inflation_yoy", "fx_ngn_usd", "FII", "LII"], how="all")
@@ -61,7 +83,7 @@ EST = S.loc[CFG["estimation_start"] + "-01":CFG["estimation_end"] + "-01"]
 votes = EST.index[EST.election_month == 1]
 gap = lambda t: min(abs((t.year - d.year) * 12 + t.month - d.month) for d in votes)
 EXTRA_EVENTS = {k: v for k, v in {"ibl": ("interbank_net_bal", "level"), "res": ("ext_reserves", "logpct"),
-                                   "fiip": ("FII_proxy", "level")}.items() if v[0] in S.columns}
+                                   "fiip": ("faac_3m", "logpct")}.items() if v[0] in S.columns}
 ev_rows = []
 for key, (col, how) in EXTRA_EVENTS.items():
     s = EST[col].dropna()
