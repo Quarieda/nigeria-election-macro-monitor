@@ -322,8 +322,8 @@ window.dash = (() => {
       <div class="em-howto"><b>What to look for.</b> Read down the panels month by month: did capital outflows or faster money growth come before a weaker naira and higher inflation? Hover over any month to see all the figures together.</div>
       <div class="em-chart" data-draw="runup" data-source="history next_vote" style="min-height:620px">—</div>
       <ul class="em-legend">
-        <li><span class="em-sw c0"></span>Official rate</li><li><span class="em-sw c1" style="border-top-style:solid"></span>BDC rate</li>
-        <li><span class="em-sw box" style="background:#257de0"></span>Capital inflow</li><li><span class="em-sw box" style="background:#e8730c"></span>Capital outflow</li><li><span class="em-sw box" style="background:#159e6a"></span>Net capital flow</li><li><span class="em-sw" style="border-color:var(--color-fg)"></span>Net flow trend (3-month average)</li>
+        <li><span class="em-sw" style="border-color:#6a4ce2"></span>Inflation</li><li><span class="em-sw" style="border-color:#1f6fd1"></span>Official rate</li><li><span class="em-sw" style="border-color:#b8323c"></span>BDC rate</li>
+        <li><span class="em-sw box" style="background:#0e8fb0"></span>Capital inflow</li><li><span class="em-sw box" style="background:#e8730c"></span>Capital outflow</li><li><span class="em-sw box" style="background:#c2378a"></span>Net capital flow</li><li><span class="em-sw" style="border-color:var(--color-fg)"></span>Net flow trend (3-month average)</li><li><span class="em-sw" style="border-color:#9a7000"></span>Broad money (M3) growth</li>
       </ul>
     </article>
   </section>
@@ -1163,10 +1163,10 @@ window.dash = (() => {
     }));
   };
   EM.RUNUP_PANELS = [
-    { title: 'Inflation, % year on year', lines: [['infl', 'var(--em-now)']], fmt: (v) => EM.f(v) + '%' },
-    { title: 'Naira per US dollar, monthly average', lines: [['fx', 'var(--em-c0)'], ['bdc', 'var(--em-c1)']], fmt: (v) => '₦' + EM.f(v, 0), end: (t) => d3.utcFormat('%b')(t) + ' avg' },
-    { title: 'Capital flows, US$ bn a month (outflows below zero)', groups: [['cin', '#257de0'], ['cout', '#e8730c'], ['cnet', '#159e6a']], lines: [['c3', 'var(--color-fg)']], h: 170, ticks: 6, fmt: (v) => (v < 0 ? '−$' : '$') + EM.f(Math.abs(v)) + 'bn', zero: true },
-    { title: 'Broad money (M3), % growth on a year earlier', lines: [['m3g', 'var(--em-now)']], fmt: (v) => EM.f(v) + '%' },
+    { title: 'Inflation, % year on year', lines: [['infl', '#6a4ce2']], fmt: (v) => EM.f(v) + '%' },
+    { title: 'Naira per US dollar, monthly average', lines: [['fx', '#1f6fd1'], ['bdc', '#b8323c']], fmt: (v) => '₦' + EM.f(v, 0), end: (t) => d3.utcFormat('%b')(t) + ' avg' },
+    { title: 'Capital flows, US$ bn a month (outflows below zero)', groups: [['cin', '#0e8fb0'], ['cout', '#e8730c'], ['cnet', '#c2378a']], lines: [['c3', 'var(--color-fg)']], h: 170, ticks: 6, fmt: (v) => (v < 0 ? '−$' : '$') + EM.f(Math.abs(v)) + 'bn', zero: true },
+    { title: 'Broad money (M3), % growth on a year earlier', lines: [['m3g', '#9a7000']], fmt: (v) => EM.f(v) + '%' },
   ];
   dash.draw('runup', (el) => {
     const D = EM.runup(); if (!D || !D.length) { EM.fail(el); return; }
@@ -1235,14 +1235,14 @@ window.dash = (() => {
         hl.attr('x1', x(d.t)).attr('x2', x(d.t)).attr('opacity', 1);
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
         tip.show(x(d.t) * sb.width / W + (sb.left - box.left), py * sb.height / H, EM.M(d.t), [
-          ['var(--em-now)', 'Inflation', v('infl', (n) => EM.f(n) + '%')],
-          ['var(--em-c0)', 'Official rate', v('fx', (n) => '₦' + EM.f(n, 0))],
-          ['var(--em-c1)', 'BDC rate', v('bdc', (n) => '₦' + EM.f(n, 0))],
-          ['#257de0', 'Capital inflow', v('cin', EM.RUNUP_PANELS[2].fmt)],
+          ['#6a4ce2', 'Inflation', v('infl', (n) => EM.f(n) + '%')],
+          ['#1f6fd1', 'Official rate', v('fx', (n) => '₦' + EM.f(n, 0))],
+          ['#b8323c', 'BDC rate', v('bdc', (n) => '₦' + EM.f(n, 0))],
+          ['#0e8fb0', 'Capital inflow', v('cin', EM.RUNUP_PANELS[2].fmt)],
           ['#e8730c', 'Capital outflow', v('cout', (n) => EM.RUNUP_PANELS[2].fmt(-n))],
-          ['#159e6a', 'Net capital flow', v('cnet', EM.RUNUP_PANELS[2].fmt)],
+          ['#c2378a', 'Net capital flow', v('cnet', EM.RUNUP_PANELS[2].fmt)],
           ['var(--color-fg)', 'Net flow, 3-month average', v('c3', EM.RUNUP_PANELS[2].fmt)],
-          ['var(--em-now)', 'M3 growth', v('m3g', (n) => EM.f(n) + '%')],
+          ['#9a7000', 'M3 growth', v('m3g', (n) => EM.f(n) + '%')],
           [null, 'M3', v('m3', (n) => '₦' + EM.f(n, 2) + 'tn')]]);
       })
       .on('pointerleave', () => { tip.hide(); hl.attr('opacity', 0); });
