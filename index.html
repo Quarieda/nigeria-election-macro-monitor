@@ -1163,7 +1163,7 @@ window.dash = (() => {
   };
   EM.RUNUP_PANELS = [
     { title: 'Inflation, % year on year', lines: [['infl', 'var(--em-now)']], fmt: (v) => EM.f(v) + '%' },
-    { title: 'Naira per US dollar, monthly average', lines: [['fx', 'var(--em-c0)'], ['bdc', 'var(--em-c1)']], fmt: (v) => '₦' + EM.f(v, 0) },
+    { title: 'Naira per US dollar, monthly average', lines: [['fx', 'var(--em-c0)'], ['bdc', 'var(--em-c1)']], fmt: (v) => '₦' + EM.f(v, 0), end: (t) => d3.utcFormat('%b')(t) + ' avg' },
     { title: 'Net foreign-exchange flow, US$ bn a month (below zero = net outflow)', bars: 'flow', lines: [['flow3', 'var(--em-now)']], fmt: (v) => (v < 0 ? '−$' : '$') + EM.f(Math.abs(v)) + 'bn', zero: true },
     { title: 'Broad money (M3), % growth on a year earlier', lines: [['m3g', 'var(--em-now)']], fmt: (v) => EM.f(v) + '%' },
   ];
@@ -1203,7 +1203,7 @@ window.dash = (() => {
         const e = pts[pts.length - 1];
         g.append('circle').attr('cx', x(e.t)).attr('cy', y(e[k])).attr('r', 3.5).style('fill', col).style('stroke', '#fff').style('stroke-width', 1.5);
         g.append('text').attr('class', 'em-tick').attr('x', x(e.t) + 7).attr('y', y(e[k])).attr('dy', '0.32em').style('font-weight', 600)
-          .text(`${p.fmt(e[k])} ${d3.utcFormat('%b %y')(e.t)}`);
+          .text(`${p.fmt(e[k])} ${p.end ? p.end(e.t) : d3.utcFormat('%b %y')(e.t)}`);
       }
     });
     /* base month and vote, across all panels */
