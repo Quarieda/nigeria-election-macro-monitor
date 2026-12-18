@@ -350,7 +350,7 @@ window.dash = (() => {
     <article class="em-card">
       <h2 class="em-h">What this tells us</h2>
       <ul class="em-list" data-draw="pastsum" data-source="windows"><li>—</li></ul>
-      <p class="em-note">Some of the largest moves came from policy decisions taken around elections (fuel prices in 2003, devaluation in 2015, exchange-rate unification in 2023). We cannot tell whether the election caused them or whether they were timed around the vote. Either way, the months after an election are when the risk is greatest.</p>
+      <p class="em-note">Some of the largest moves came from policy decisions taken around elections (fuel prices in 2003, devaluation in 2014–15, the end of the petrol subsidy and exchange-rate unification in 2023). We cannot tell whether the election caused them or whether they were timed around the vote. Either way, the months after an election are when the risk is greatest.</p>
     </article>
   </section>
 
@@ -381,7 +381,7 @@ window.dash = (() => {
       <h2 class="em-h">Why the two views differ</h2>
       <ul class="em-list">
         <li>The model forecast carries forward the fall in inflation and the steadier naira since early 2025. It finds that election spending itself has a small effect that cannot be measured precisely.</li>
-        <li>The model cannot see one-off decisions such as fuel-price or electricity-tariff changes, or an exchange-rate adjustment held back until after the vote. In past elections, these decisions caused most of the pressure after the vote.</li>
+        <li>The model cannot see one-off decisions such as fuel-price or electricity-tariff changes, or an exchange-rate adjustment held back until after the vote. In past elections, most of the pressure after the vote came in the years when such decisions were taken.</li>
         <li>Read the model line as the outlook <b>if no such shocks happen</b>, and the "past elections repeat" line as the <b>risk case</b>. Policy should plan for the risk case while hoping for the model case.</li>
       </ul>
     </article>
@@ -474,10 +474,10 @@ window.dash = (() => {
       <li>Sources: Central Bank of Nigeria data portal and statistical bulletins (consumer prices from the National Bureau of Statistics), the Office of the Accountant-General of the Federation (FAAC) and INEC (election dates; 2027 date from INEC's revised timetable of February 2026). BDC rates are hand-compiled; the rate for 18 December 2026 (₦1,530) is dealers' reported selling rate that morning, with no separate figure by city. The latest rate reported for both Lagos and Abuja was ₦1,531, on 16 December. Data as published up to <span data-draw="asof" data-source="fx_daily">—</span>.</li>
       <li>Changes in the naira and in reserves are shown in plain percent. Averages across elections are geometric averages.</li>
       <li>Foreign-exchange flows come from the CBN's table of foreign exchange flows through the Nigerian economy (Quarterly Statistical Bulletin, Table D.23): all foreign currency through the CBN and through banks and other autonomous sources, including oil receipts, so they are broader than investment flows. Unlike the other cards, they are compared as levels (three-month average net inflow), because they are published about five months late.</li>
-      <li>Capital flows in the run-up chart are hand-compiled daily inflows and outflows, in US dollars, from April 2025, added up for each complete month (the current month appears once it ends). The net flow trend is the three-month average of the monthly net flow.</li>
+      <li>Capital flows in the run-up chart are hand-compiled daily inflows and outflows, in US dollars, from April 2025, added up for each complete month (the current month appears once it ends). The net flow trend is the three-month average of the monthly net flow. For 8 January 2026 only the net flow (−$32.9 million) was recorded, so that month's inflow and outflow do not add up exactly to its net flow.</li>
       <li>"Years without an election" means the same calendar span starting from months at least a year away from any vote.</li>
       <li>"Money injected into the economy" combines money-supply growth with the net cash injected or withdrawn through open market operations and Treasury bills. "Government revenue shared (FAAC)" stands in for federal spending, whose monthly data stop in December 2024. It is shown in naira: the amount shared by the Office of the Accountant-General (from 2025) and, for past elections, the CBN's distributable Federation Account pool (2010–2024). Changes are measured within each source on three-month averages, so the two sources are never compared directly.</li>
-      <li>Broad money (M3) follows the Monetary Policy Department note of 2 December 2026 on the recent increase in M3. M3 and OMO bills held by non-banks update with each CBN release; the 2026 benchmark (11.47%), the revised end-December 2025 base and the breakdown of the rise come from that note.</li>
+      <li>Broad money (M3) follows the Monetary Policy Department note of 2 December 2026 on the recent increase in M3. M3 and OMO bills held by non-banks update with each CBN release; the 2026 benchmark (11.47%), the revised end-December 2025 base and the breakdown of the rise come from that note. M3 growth on a year earlier, in the run-up chart, uses the data portal's figures, which do not carry that revision; the portal has no M3 figure for March 2026.</li>
       <li>The forecast uses the study's statistical model (a Bayesian vector autoregression estimated on 2000–2024 data), with 1,000 simulations to measure uncertainty.</li>
     </ul>
   </details>
@@ -578,7 +578,7 @@ window.dash = (() => {
     inflation: { title: 'Prices (inflation)', note: 'How much prices are up on a year earlier.' },
     fx: { title: 'The naira against the dollar', note: 'Official exchange rate, monthly average.' },
     res: { title: 'Foreign reserves', note: 'The CBN\'s stock of foreign currency, which it uses to steady the naira.' },
-    ibl: { title: 'Banks\' spare cash at the CBN', note: 'Cash banks hold at the CBN beyond their needs. Large amounts can spill into demand for dollars and goods. Daily data start in late 2009, so the comparison uses the 2011–2023 elections.' },
+    ibl: { title: 'Banks\' spare cash at the CBN', note: 'Banks\' daily opening balances at the CBN. Money they place in the CBN\'s Standing Deposit Facility is not included. Large amounts can spill into demand for dollars and goods. Daily data start in late 2009, so the comparison uses the 2011–2023 elections.' },
     lii: { title: 'Money injected into the economy', note: 'Money-supply growth plus cash injected or withdrawn through CBN and Treasury-bill operations.' },
     fiip: { title: 'Government revenue shared (FAAC)', note: 'Federation Account revenue shared each month among the federal, state and local governments. It stands in for government spending, whose monthly data stop in December 2024. Changes use three-month averages to smooth out one-off months; monthly data start in 2010, so the comparison uses the 2011–2023 elections.' },
     flow: { title: 'Foreign-exchange flows', note: 'All foreign currency coming into and leaving Nigeria through the CBN and banks, including oil receipts, not only investment. Published about five months late; monthly data start in 2008, so the comparison uses the 2011–2023 elections.' },
@@ -590,9 +590,9 @@ window.dash = (() => {
     const A = Math.abs(r.avg);
     switch (v) {
       case 'inflation': { const lv = EM.hv('inflation_yoy', r.date), bl = EM.hv('inflation_yoy', b.toISOString());
-        return [EM.f(lv) + '%', `in ${Mon}`,
-          `Inflation was ${EM.f(lv)}% in ${Mon}, ${r.value < 0 ? 'down' : 'up'} ${EM.f(Math.abs(r.value))} percentage points since ${Bm} (${EM.f(bl)}%).`,
-          `At the same stage of past elections, inflation had typically ${r.avg < 0 ? 'fallen' : 'risen'} by ${EM.f(A)} points.`]; }
+        return [EM.f(lv, 2) + '%', `in ${Mon}`,
+          `Inflation was ${EM.f(lv, 2)}% in ${Mon}, ${r.value < 0 ? 'down' : 'up'} ${EM.f(Math.abs(r.value), 2)} percentage points since ${Bm} (${EM.f(bl, 2)}%).`,
+          `At the same stage of past elections, inflation had typically ${r.avg < 0 ? 'fallen' : 'risen'} by ${EM.f(A, 2)} points.`]; }
       case 'fx': { const lv = EM.hv('fx_ngn_usd', r.date), bl = EM.hv('fx_ngn_usd', b.toISOString());
         return ['₦' + EM.f(lv, 0), `per US dollar, ${Mon}`,
           `The naira averaged ₦${EM.f(lv, 0)} per dollar in ${Mon}. It is ${EM.f(Math.abs(r.value))}% ${r.value >= 0 ? 'weaker' : 'stronger'} than in ${Bm} (₦${EM.f(bl, 0)}).`,
@@ -624,7 +624,7 @@ window.dash = (() => {
   };
   EM.MEAN = {
     inflation: { red: 'Prices are rising faster than at this point before any past election.', amber: 'This is within what past elections showed at this stage.', green: 'Price pressure is lower than at this point before any past election.' },
-    fx: { red: 'The naira is under more pressure than at this point before any past election.', amber: 'The naira\'s move is within what past elections showed at this stage.', green: 'The naira is steadier than at this point before any past election.' },
+    fx: { red: 'The naira is under more pressure than at this point before any past election.', amber: 'The naira\'s move is within what past elections showed at this stage.', green: 'The naira has held up better than at this point before any past election.' },
     res: { red: 'Reserves are weaker than at this point before any past election, leaving a thinner buffer.', amber: 'The reserve buffer is in line with past elections at this stage.', green: 'Reserves have grown more than before any past election, a stronger buffer for the naira.' },
     ibl: { red: 'Banks hold more spare cash than at this point before any past election, which could add pressure on prices and the naira.', amber: 'Banks\' spare cash is within what past elections showed at this stage.', green: 'Banks hold less spare cash than at this point before any past election.' },
     lii: { red: 'More money is being injected than before any past election.', amber: 'Money injection is within what past elections showed at this stage.', green: 'Less money is being injected than before any past election.' },
@@ -653,7 +653,7 @@ window.dash = (() => {
     todo.forEach(([c, v]) => EM.watchChart(c, v, ev, wr)); /* draw after layout so widths are final */
   });
 
-  EM.UNITS = { inflation: (x) => EM.sgn(x) + ' pts', fx: (x) => EM.sgn(x) + '%', res: (x) => EM.sgn(x) + '%', ibl: (x) => (x < 0 ? '−' : '+') + '₦' + EM.f(Math.abs(x), 0) + 'bn', lii: (x) => EM.sgn(x, 2), fiip: (x) => EM.sgn(x) + '%', flow: (x) => (x < 0 ? '−' : '') + '$' + EM.f(Math.abs(x)) + 'bn' };
+  EM.UNITS = { inflation: (x) => EM.sgn(x, 2) + ' pts', fx: (x) => EM.sgn(x) + '%', res: (x) => EM.sgn(x) + '%', ibl: (x) => (x < 0 ? '−' : '+') + '₦' + EM.f(Math.abs(x), 0) + 'bn', lii: (x) => EM.sgn(x, 2), fiip: (x) => EM.sgn(x) + '%', flow: (x) => (x < 0 ? '−' : '') + '$' + EM.f(Math.abs(x)) + 'bn' };
   EM.watchChart = (el, v, ev, wr) => {
     const R = ev.filter((r) => r.variable === v && +r.k <= 6).map((r) => ({ k: +r.k, s: String(r.series), y: EM.cv(v, EM.num(r.value)) })).filter((d) => !Number.isNaN(d.y));
     const by = d3.group(R, (d) => d.s);
@@ -731,7 +731,7 @@ window.dash = (() => {
   dash.draw('fxsay', (el) => {
     const f = EM.fxs('rate'), p = EM.premium(); if (!f) { el.textContent = '—'; return; }
     let s = `On ${d3.utcFormat('%-d %B')(f.last.t)} the official rate was ₦${EM.f(f.last.r, 0)} per dollar, ${EM.f(Math.abs(f.d30))}% ${f.d30 >= 0 ? 'weaker' : 'stronger'} than a month earlier and ${EM.f(f.sinceLow)}% weaker than its ${f.last.t.getUTCFullYear()} best of ₦${EM.f(f.low.r, 0)} (${d3.utcFormat('%-d %B')(f.low.t)}).`;
-    if (p) s += ` At bureaux de change a dollar cost ₦${EM.f(p.b, 0)}, ${EM.f(p.p)}% more than at the official rate.`;
+    if (p) s += ` At bureaux de change a dollar cost ₦${EM.f(p.b, 0)}${+p.t !== +f.last.t ? ` on ${d3.utcFormat('%-d %B')(p.t)}` : ''}, ${EM.f(p.p)}% more than at the ${+p.t > +f.last.t ? 'latest ' : ''}official rate.`;
     el.textContent = s;
   });
   dash.draw('fxdaily', (el) => {
@@ -884,7 +884,7 @@ window.dash = (() => {
       const up = fx.d30 >= 0.05, dn = fx.d30 <= -0.05, p = EM.premium();
       let s = `<b>The naira ${up ? 'is weakening' : dn ? 'is strengthening' : 'is broadly stable'}:</b> ₦${EM.f(fx.last.r, 0)} per dollar on ${d3.utcFormat('%-d %B')(fx.last.t)}, `
         + `${up || dn ? `<b style="color:var(${up ? '--amber' : '--green'})">${EM.f(Math.abs(fx.d30))}% ${up ? 'weaker' : 'stronger'}</b> than a month earlier` : 'almost unchanged from a month earlier'}`
-        + `${p ? `, with the bureau de change rate ${EM.f(p.p)}% above the official rate` : ''}.`;
+        + `${p ? `, with the bureau de change rate${+p.t !== +fx.last.t ? ` on ${d3.utcFormat('%-d %B')(p.t)}` : ''} ${EM.f(p.p)}% above ${+p.t > +fx.last.t ? 'it' : 'the official rate'}` : ''}.`;
       const fa = EM.win('fx', 'after_vote');
       if (fa) {
         const c = Math.round(fa.cycles_above_normal), n = Math.round(fa.cycles), e = +fa.excess;
@@ -964,11 +964,11 @@ window.dash = (() => {
   };
   EM.CONTEXT = {
     '2003': 'Pump prices were raised in June 2003, two months after the vote, and inflation rose sharply.',
-    '2007': 'The naira was held close to its pre-election level.',
+    '2007': 'The naira was almost unchanged before the vote and gained about 3% in the six months after it.',
     '2011': '—',
     '2015': 'The naira was devalued in November 2014 and February 2015, before the March vote.',
     '2019': 'The naira was held close to its pre-election level.',
-    '2023': 'The exchange rate was unified in June 2023, four months after the vote; inflation rose through the rest of the year.',
+    '2023': 'The petrol subsidy ended in May 2023 and the exchange rate was unified in June, four months after the vote; inflation rose through the rest of the year.',
   };
   dash.draw('cycletable', (tb) => {
     tb.replaceChildren(); if (!EM.rows('windows')) return; const W = EM.wrows();
@@ -986,7 +986,7 @@ window.dash = (() => {
     ul.replaceChildren(); if (!EM.rows('windows')) return;
     const ib = EM.win('inflation', 'build_up'), ia = EM.win('inflation', 'after_vote'), fb = EM.win('fii', 'build_up'), xa = EM.win('fx', 'after_vote');
     const li = (h) => ul.append(EM.el('li', { html: h }));
-    li(`<b>Before the vote, prices are usually held down.</b> Inflation rose faster than usual in only ${Math.round(ib.cycles_above_normal)} of ${Math.round(ib.cycles)} elections, often because fuel prices, tariffs and the exchange rate were kept steady.`);
+    li(`<b>Before the vote, inflation usually rises less than in other years.</b> Inflation rose faster than usual in only ${Math.round(ib.cycles_above_normal)} of ${Math.round(ib.cycles)} elections. One likely reason is that fuel-price, tariff and exchange-rate changes tend to be put off until after the vote.`);
     li(`<b>After the vote, the pressure comes back.</b> In ${Math.round(ia.cycles_above_normal)} of ${Math.round(ia.cycles)} elections inflation rose faster than usual over the next six months, by ${EM.f(+ia.excess)} percentage points more on average.`);
     const fc = Math.round(fb.cycles_above_normal);
     li(`<b>${fc >= 4 ? 'Government spending picks up ahead of the vote.' : 'Government spending shows no consistent pre-election pattern.'}</b> Spending grew faster than usual before the vote in ${fc} of ${Math.round(fb.cycles)} elections.`);
@@ -1057,7 +1057,7 @@ window.dash = (() => {
       .on('pointermove', (ev) => {
         const [px] = d3.pointer(ev); const d = D[bis(D, x.invert(px))]; if (!d) return;
         const isObs = !Number.isNaN(d.obs), yv = isObs ? d.obs : d.y;
-        const lines = [[isObs ? c0 : cn, isObs ? 'Published' : 'Model forecast', EM.pf(v, yv)]];
+        const lines = [[isObs ? c0 : cn, isObs ? 'Published' : 'Model forecast', isObs && v === 'infl' ? EM.f(yv, 2) + '%' : EM.pf(v, yv)]];
         if (!isObs) lines.push([null, 'Likely range', `${EM.pf(v, d.q05)} to ${EM.pf(v, d.q95)}`]);
         const sc = S.find((s) => s.k === d.k); if (sc && !isObs) lines.push([c1, 'If past elections repeat', EM.pf(v, sc.avg)]);
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
@@ -1081,7 +1081,7 @@ window.dash = (() => {
     const out = [];
     const inf = EM.hlast('inflation_yoy');
     if (inf) { const p = inf.rows[inf.rows.length - 2]; const ch = inf.v - +p.inflation_yoy;
-      out.push({ name: 'Inflation turning up', latest: `${EM.f(inf.v)}% in ${EM.m(inf.t)} (${EM.sgn(ch)} pts on the month)`, amber: 'Rises at all', red: 'Rises by more than 0.5 pts', lvl: EM.lvl(ch, EM.TRIG.infl),
+      out.push({ name: 'Inflation turning up', latest: `${EM.f(inf.v, 2)}% in ${EM.m(inf.t)} (${EM.sgn(ch, 2)} pts on the month)`, amber: 'Rises at all', red: 'Rises by more than 0.5 pts', lvl: EM.lvl(ch, EM.TRIG.infl),
         why: 'The first sign that held-back price pressure is returning.' }); }
     const f = EM.fxs('rate');
     if (f) out.push({ name: 'Naira weakening (official)', latest: `${EM.sgn(f.d30)}% over 30 days to ${d3.utcFormat('%-d %b')(f.last.t)}`, amber: 'Over 2% weaker', red: 'Over 5% weaker', lvl: EM.lvl(f.d30, EM.TRIG.fx30),
@@ -1122,7 +1122,7 @@ window.dash = (() => {
     const ia = EM.win('inflation', 'after_vote'), vm = EM.vm();
     box.replaceChildren(EM.el('h2', {}, 'Bottom line'));
     const nRed = wn.filter((r) => r.tone === 'pressure').length;
-    box.append(EM.el('p', { html: `<b>Today:</b> ${nr ? `<b style="color:var(--red)">${nr} of ${sig.length} warning signals are red</b>` : 'no warning signal is red'}${na ? `, and ${na} ${na === 1 ? 'is' : 'are'} amber` : ''}. ${nRed ? `${nRed} indicator${nRed === 1 ? ' shows' : 's show'} more pressure than at this point before any past election.` : 'No indicator shows more pressure than at this point before past elections.'}` }));
+    box.append(EM.el('p', { html: `<b>Today:</b> ${nr ? `<b style="color:var(--red)">${nr} of ${sig.length} warning signals are red</b>` : 'no warning signal is red'}${na ? `, and ${na} ${na === 1 ? 'is' : 'are'} amber` : ''}. ${nRed ? `${nRed} indicator${nRed === 1 ? ' shows' : 's show'} more pressure than at this point before any past election.` : 'No indicator shows more pressure than the highest seen at this point before past elections.'}` }));
     if (ia && vm) box.append(EM.el('p', { html: `<b>The main risk lies ahead:</b> in ${Math.round(ia.cycles_above_normal)} of ${Math.round(ia.cycles)} past elections, inflation rose faster than usual in the six months after the vote, by ${EM.f(+ia.excess)} percentage points more on average. For 2027 that is <b>${EM.M(d3.utcMonth.offset(vm, 1))} to ${EM.M(d3.utcMonth.offset(vm, 6))}</b>.` }));
     box.append(EM.el('p', { html: '<b>What to do:</b> absorb election-related cash before the vote, keep the naira orderly with reserves rather than holding it fixed, agree with the fiscal side to spread out post-election price adjustments, and be ready to tighten if inflation turns up.' }));
   });
@@ -1137,7 +1137,7 @@ window.dash = (() => {
     const c = (r) => `${Math.round(r.cycles_above_normal)} of ${Math.round(r.cycles)}`;
     const xt = EM.wrows().filter((x) => x.variable === 'fx' && x.segment === 'after_vote' && x.cycle !== 'All').reduce((a, x) => (+x.excess > +a.excess ? x : a));
     el.innerHTML = {
-      1: `<b>What history shows:</b> government spending grew faster than usual before the vote in ${c(fb)} elections, and money injection was higher in ${c(lb)}. Inflation was usually held down (faster than usual in only ${c(ib)}).`,
+      1: `<b>What history shows:</b> government spending grew faster than usual before the vote in ${c(fb)} elections, and money injection was higher in ${c(lb)}. Inflation usually rose less than in other years (faster than usual in only ${c(ib)}).`,
       2: `<b>What history shows:</b> held-back adjustments arrived soon after the vote: fuel prices two months after the 2003 vote, exchange-rate unification four months after the 2023 vote. The naira weakened more than usual after the vote in ${c(xa)} elections, but the largest case, ${xt.cycle}, was very large (${EM.sgn(+xt.excess, 0)}% against other years).`,
       3: `<b>What history shows:</b> by six months after the vote, inflation had risen faster than usual in ${c(ia)} elections, by ${EM.f(+ia.excess)} percentage points more on average.`,
     }[p];
@@ -1163,7 +1163,7 @@ window.dash = (() => {
     }));
   };
   EM.RUNUP_PANELS = [
-    { title: 'Inflation, % year on year', lines: [['infl', '#6a4ce2']], fmt: (v) => EM.f(v) + '%' },
+    { title: 'Inflation, % year on year', lines: [['infl', '#6a4ce2']], fmt: (v) => EM.f(v, 2) + '%', tick: (v) => EM.f(v, 0) + '%' },
     { title: 'Naira per US dollar, monthly average', lines: [['fx', '#1f6fd1'], ['bdc', '#b8323c']], fmt: (v) => '₦' + EM.f(v, 0), end: (t) => d3.utcFormat('%b')(t) + ' avg' },
     { title: 'Capital flows, US$ bn a month (outflows below zero)', groups: [['cin', '#0e8fb0'], ['cout', '#e8730c'], ['cnet', '#c2378a']], lines: [['c3', 'var(--color-fg)']], h: 170, ticks: 6, fmt: (v) => (v < 0 ? '−$' : '$') + EM.f(Math.abs(v)) + 'bn', zero: true },
     { title: 'Broad money (M3), % growth on a year earlier', lines: [['m3g', '#9a7000']], fmt: (v) => EM.f(v) + '%' },
@@ -1191,7 +1191,7 @@ window.dash = (() => {
       g.selectAll('line.gl').data(y.ticks(3)).join('line').attr('class', (d) => (p.zero && d === 0 ? 'em-zero' : 'em-grid-line'))
         .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
       g.selectAll('text.yl').data(y.ticks(3)).join('text').attr('class', 'em-tick').attr('text-anchor', 'end').attr('dy', '0.32em')
-        .attr('x', m.l - 6).attr('y', (d) => y(d)).text(p.fmt);
+        .attr('x', m.l - 6).attr('y', (d) => y(d)).text(p.tick || p.fmt);
       if (p.groups) {      /* grouped bars: one slot per series inside each month, side by side */
         const n = p.groups.length, bw = Math.max(1.5, (step * 0.84) / n);
         p.groups.forEach(([gk, gc], j) => {
@@ -1235,7 +1235,7 @@ window.dash = (() => {
         hl.attr('x1', x(d.t)).attr('x2', x(d.t)).attr('opacity', 1);
         const box = el.getBoundingClientRect(), sb = svg.node().getBoundingClientRect();
         tip.show(x(d.t) * sb.width / W + (sb.left - box.left), py * sb.height / H, EM.M(d.t), [
-          ['#6a4ce2', 'Inflation', v('infl', (n) => EM.f(n) + '%')],
+          ['#6a4ce2', 'Inflation', v('infl', (n) => EM.f(n, 2) + '%')],
           ['#1f6fd1', 'Official rate', v('fx', (n) => '₦' + EM.f(n, 0))],
           ['#b8323c', 'BDC rate', v('bdc', (n) => '₦' + EM.f(n, 0))],
           ['#0e8fb0', 'Capital inflow', v('cin', EM.RUNUP_PANELS[2].fmt)],
@@ -1270,7 +1270,7 @@ window.dash = (() => {
 
 
 <footer class="em-footer">
-  <p>Sources: Central Bank of Nigeria Annual and Quarterly Statistical Bulletins and CBN data portal (consumer prices from the National Bureau of Statistics; fiscal data from the Office of the Accountant-General of the Federation). Election dates from INEC.</p>
+  <p>Sources: Central Bank of Nigeria Annual and Quarterly Statistical Bulletins and CBN data portal (consumer prices from the National Bureau of Statistics; shared Federation Account revenue from the Office of the Accountant-General of the Federation). Election dates from INEC.</p>
   <p>Method: past elections are compared with years without an election, and the outlook comes from the study's statistical model estimated on monthly data for 2000–2024. Standalone copy generated 18 December 2026; it works offline and contains all data shown.</p>
 </footer>
 
